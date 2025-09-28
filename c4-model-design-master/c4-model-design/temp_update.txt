@@ -1,0 +1,1867 @@
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class AIComponentsDiagram
+    {
+        private readonly C4 c4;
+
+        // Components del AI Service
+        public Component AIController { get; private set; }
+        public Component ContentGenerator { get; private set; }
+        public Component PrioritizationEngine { get; private set; }
+        public Component GrokIntegration { get; private set; }
+        public Component ModelTrainingService { get; private set; }
+        public Component AIMetricsService { get; private set; }
+        public Component AIRepository { get; private set; }
+
+        public AIComponentsDiagram(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddElements();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddElements()
+        {
+            // Buscar el contenedor AI Service
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var aiService = scrumPlatform.Containers.First(c => c.Name == "AI Integration Service");
+
+            // Crear componentes del AI Service
+            AIController = aiService.AddComponent(
+                "AI Controller",
+                "API endpoints para funcionalidades de IA",
+                "FastAPI Controller"
+            );
+
+            ContentGenerator = aiService.AddComponent(
+                "Content Generator",
+                "Generación automática de historias de usuario y contenido Scrum",
+                "Python Service"
+            );
+
+            PrioritizationEngine = aiService.AddComponent(
+                "Prioritization Engine",
+                "Algoritmos de priorización de backlog usando ML",
+                "Python Service"
+            );
+
+            GrokIntegration = aiService.AddComponent(
+                "Grok Integration",
+                "Integración con modelos de lenguaje Grok",
+                "Python Service"
+            );
+
+            ModelTrainingService = aiService.AddComponent(
+                "Model Training Service",
+                "Entrenamiento y fine-tuning de modelos de IA",
+                "Python Service"
+            );
+
+            AIMetricsService = aiService.AddComponent(
+                "AI Metrics Service",
+                "Métricas y análisis de rendimiento de IA",
+                "Python Service"
+            );
+
+            AIRepository = aiService.AddComponent(
+                "AI Repository",
+                "Acceso a datos de IA, modelos y entrenamientos",
+                "SQLAlchemy"
+            );
+        }
+
+        private void AddRelationships()
+        {
+            // Obtener contenedores relacionados
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var aiDatabase = scrumPlatform.Containers.First(c => c.Name == "AI Database");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var projectService = scrumPlatform.Containers.First(c => c.Name == "Project Management Service");
+            var scrumArtifactsService = scrumPlatform.Containers.First(c => c.Name == "Scrum Artifacts Service");
+            
+            // Obtener sistema externo
+            var grokAI = c4.Model.SoftwareSystems.First(s => s.Name == "Grok AI");
+
+            // Relaciones entre componentes del AI Service
+            // Controller -> Services internos
+            AIController.Uses(ContentGenerator, "Solicita generación de contenido automático");
+            AIController.Uses(PrioritizationEngine, "Ejecuta algoritmos de priorización");
+            AIController.Uses(GrokIntegration, "Integra con modelos Grok para consultas complejas");
+            AIController.Uses(ModelTrainingService, "Gestiona entrenamiento de modelos");
+            AIController.Uses(AIMetricsService, "Obtiene métricas de rendimiento de IA");
+
+            // Services -> Repository
+            ContentGenerator.Uses(AIRepository, "Almacena contenido generado y templates");
+            PrioritizationEngine.Uses(AIRepository, "Almacena algoritmos y resultados de priorización");
+            GrokIntegration.Uses(AIRepository, "Almacena logs de integración y prompts");
+            ModelTrainingService.Uses(AIRepository, "Gestiona modelos y datos de entrenamiento");
+            AIMetricsService.Uses(AIRepository, "Almacena métricas de rendimiento");
+
+            // Services internos se comunican entre sí
+            ContentGenerator.Uses(GrokIntegration, "Utiliza modelos Grok para generación avanzada");
+            PrioritizationEngine.Uses(ModelTrainingService, "Utiliza modelos entrenados para priorización");
+            ModelTrainingService.Uses(AIMetricsService, "Evalúa rendimiento de modelos entrenados");
+            AIMetricsService.Uses(ContentGenerator, "Mide calidad de contenido generado");
+            AIMetricsService.Uses(PrioritizationEngine, "Evalúa efectividad de priorización");
+
+            // Relación con la base de datos AI
+            AIRepository.Uses(aiDatabase, "Lee y escribe datos especializados de IA", "SQLAlchemy/PostgreSQL");
+
+            // Relación con el API Gateway
+            apiGateway.Uses(AIController, "Envía solicitudes de servicios de IA", "HTTP/REST");
+
+            // Relaciones con otros servicios
+            AIController.Uses(projectService, "Obtiene contexto de proyectos para generación", "HTTP/REST");
+            AIController.Uses(scrumArtifactsService, "Obtiene artefactos Scrum para análisis", "HTTP/REST");
+
+            // Relación con sistema externo
+            GrokIntegration.Uses(grokAI, "Consulta modelos de lenguaje Grok", "HTTPS/REST");
+
+            // Relaciones adicionales para flujos completos
+            ModelTrainingService.Uses(GrokIntegration, "Fine-tuning de modelos usando Grok");
+            ContentGenerator.Uses(PrioritizationEngine, "Genera contenido considerando prioridades");
+        }
+
+        private void ApplyStyles()
+        {
+            Styles styles = c4.ViewSet.Configuration.Styles;
+
+            // Solo estilos específicos únicos para el AI Integration Service
+            // Los estilos básicos (Component) ya están definidos en otros diagramas de componentes
+
+            // Estilos específicos para Python/FastAPI (únicos para AI Service)
+            styles.Add(new ElementStyle("FastAPI Controller") { 
+                Background = "#009688", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Python Service") { 
+                Background = "#3776ab", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("SQLAlchemy") { 
+                Background = "#d71e28", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+
+            // Estilos específicos para funcionalidades de IA (únicos de este servicio)
+            styles.Add(new ElementStyle("Content Generation") { 
+                Background = "#9c27b0", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Prioritization Engine") { 
+                Background = "#f44336", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("AI Integration") { 
+                Background = "#ff9800", 
+                Color = "#000000",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Model Training") { 
+                Background = "#4caf50", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("AI Metrics") { 
+                Background = "#2196f3", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+        }
+
+        private void CreateView()
+        {
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var aiService = scrumPlatform.Containers.First(c => c.Name == "AI Integration Service");
+            
+            var componentView = c4.ViewSet.CreateComponentView(
+                aiService,
+                "AIComponents",
+                "Componentes del servicio de AI Integration con base de datos especializada"
+            );
+
+            // Agregar todos los componentes del AI Service
+            componentView.AddAllComponents();
+            
+            // Agregar elementos externos relacionados
+            var aiDatabase = scrumPlatform.Containers.First(c => c.Name == "AI Database");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var projectService = scrumPlatform.Containers.First(c => c.Name == "Project Management Service");
+            var scrumArtifactsService = scrumPlatform.Containers.First(c => c.Name == "Scrum Artifacts Service");
+            var grokAI = c4.Model.SoftwareSystems.First(s => s.Name == "Grok AI");
+            
+            componentView.Add(aiDatabase);
+            componentView.Add(apiGateway);
+            componentView.Add(projectService);
+            componentView.Add(scrumArtifactsService);
+            componentView.Add(grokAI);
+
+            // Agregar relaciones entre los elementos
+
+        }
+    }
+}
+using System;
+using Structurizr;
+using Structurizr.Api;
+
+namespace c4_model_design
+{
+    public class C4
+    {
+        private readonly long workspaceId = 106497;
+        private readonly string apiKey = "3d3aba41-e0e3-4d94-8f02-eccacbcaf634";
+        private readonly string apiSecret = "02b8f996-b306-4ffe-afa0-c10f63a362fc";
+
+        public StructurizrClient StructurizrClient { get; }
+        public Workspace Workspace { get; }
+        public Model Model { get; }
+        public ViewSet ViewSet { get; }
+
+        public C4()
+        {
+            string workspaceName = "ManageWise";
+            string workspaceDescription = "C4 Model for Agile Project Management Platform - Centralized + AI Database Architecture";
+            StructurizrClient = new StructurizrClient(apiKey, apiSecret);
+            Workspace = new Workspace(workspaceName, workspaceDescription);
+            Model = Workspace.Model;
+            ViewSet = Workspace.Views;
+        }
+
+        public void Generate()
+        {
+            // Crear diagramas
+            LandscapeDiagram landscapeDiagram = new LandscapeDiagram(this);
+            ContextDiagram contextDiagram = new ContextDiagram(this);
+            ContainerDiagram containerDiagram = new ContainerDiagram(this);
+            IAMComponentsDiagram iamComponentsDiagram = new IAMComponentsDiagram(this);
+            ProfileComponents profileComponents = new ProfileComponents(this);
+            SubscriptionComponents subscriptionComponents = new SubscriptionComponents(this);
+            ProjectComponents projectComponents = new ProjectComponents(this);
+            NotificationComponentsDiagram notificationComponentsDiagram = new NotificationComponentsDiagram(this);
+            AIComponentsDiagram aiComponentsDiagram = new AIComponentsDiagram(this);
+            DeploymentDiagram deploymentDiagram = new DeploymentDiagram(this);
+
+
+
+            // Generar diagramas
+            landscapeDiagram.Generate();
+            contextDiagram.Generate();
+            containerDiagram.Generate();
+            iamComponentsDiagram.Generate();
+            profileComponents.Generate();
+            subscriptionComponents.Generate();
+            projectComponents.Generate();
+            notificationComponentsDiagram.Generate();
+            aiComponentsDiagram.Generate();
+            deploymentDiagram.Generate();
+
+            // Subir el espacio de trabajo a Structurizr
+            // StructurizrClient.PutWorkspace(workspaceId, Workspace); // Comentado para evitar generar JSON
+            
+            Console.WriteLine("C4 Model generated successfully (without uploading to Structurizr)");
+        }
+    }
+}
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class ContainerDiagram
+    {
+        private readonly C4 c4;
+
+        // Frontend containers
+        public Container LandingPage { get; private set; }
+        public Container WebApp { get; private set; }
+        public Container MobileApp { get; private set; }
+
+        // Backend containers
+        public Container ApiGateway { get; private set; }
+        public Container IamService { get; private set; }
+        public Container ProfileService { get; private set; }
+        public Container SubscriptionService { get; private set; }
+        public Container ProjectService { get; private set; }
+        public Container ScrumArtifactsService { get; private set; }
+        public Container AiService { get; private set; }
+        public Container NotificationService { get; private set; }
+
+        // Databases
+        public Container CentralDatabase { get; private set; }
+        public Container AiDatabase { get; private set; }
+        public Container MessageQueue { get; private set; }
+
+        public ContainerDiagram(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddElements();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddElements()
+        {
+            // Obtener el sistema principal
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+
+            // Frontend containers
+            LandingPage = scrumPlatform.AddContainer(
+                "Landing Page",
+                "Página de aterrizaje para marketing y registro",
+                "Next.js"
+            );
+            LandingPage.AddTags("Landing Page");
+
+            WebApp = scrumPlatform.AddContainer(
+                "Web Application",
+                "Aplicación web responsive para gestión de proyectos Scrum",
+                "Next.js, React"
+            );
+            WebApp.AddTags("Web Browser");
+
+            MobileApp = scrumPlatform.AddContainer(
+                "Mobile Application",
+                "Aplicación móvil nativa para acceso desde dispositivos móviles",
+                "React Native"
+            );
+            MobileApp.AddTags("Mobile App");
+
+            // Backend containers
+            ApiGateway = scrumPlatform.AddContainer(
+                "API Gateway",
+                "Punto de entrada único para todas las APIs, maneja autenticación y enrutamiento",
+                "Spring Cloud Gateway"
+            );
+            ApiGateway.AddTags("API Gateway");
+
+            IamService = scrumPlatform.AddContainer(
+                "IAM Service",
+                "Gestiona autenticación, autorización y control de acceso",
+                "Spring Boot, Spring Security, OAuth 2.0, JWT"
+            );
+
+            ProfileService = scrumPlatform.AddContainer(
+                "Profile Service",
+                "Gestiona perfiles de usuario y preferencias",
+                "Spring Boot"
+            );
+
+            SubscriptionService = scrumPlatform.AddContainer(
+                "Subscription Service",
+                "Gestiona suscripciones, planes y pagos",
+                "Spring Boot"
+            );
+
+            ProjectService = scrumPlatform.AddContainer(
+                "Project Management Service",
+                "Gestiona proyectos, equipos y elementos básicos de gestión",
+                "Spring Boot"
+            );
+
+            ScrumArtifactsService = scrumPlatform.AddContainer(
+                "Scrum Artifacts Service",
+                "Servicio especializado en la gestión completa de artefactos Scrum",
+                "Spring Boot"
+            );
+
+            AiService = scrumPlatform.AddContainer(
+                "AI Integration Service",
+                "Servicio de inteligencia artificial para autocompletado y generación de contenido",
+                "FastAPI, Python"
+            );
+
+            NotificationService = scrumPlatform.AddContainer(
+                "Notification Service",
+                "Gestiona notificaciones push y en tiempo real",
+                "Spring Boot"
+            );
+
+            // Databases and infrastructure
+            CentralDatabase = scrumPlatform.AddContainer(
+                "Centralized Database",
+                "Base de datos principal que almacena todos los datos transaccionales",
+                "PostgreSQL"
+            );
+            CentralDatabase.AddTags("Database");
+
+            AiDatabase = scrumPlatform.AddContainer(
+                "AI Database",
+                "Base de datos especializada para IA: modelos entrenados, datasets, logs",
+                "PostgreSQL"
+            );
+            AiDatabase.AddTags("Database");
+
+            MessageQueue = scrumPlatform.AddContainer(
+                "Message Queue",
+                "Cola de mensajes para comunicación asíncrona",
+                "ActiveMQ"
+            );
+            MessageQueue.AddTags("Message Broker");
+        }
+
+        private void AddRelationships()
+        {
+            // Obtener actores y sistemas externos
+            var teamLeader = c4.Model.People.First(p => p.Name == "Team Leader");
+            var teamMember = c4.Model.People.First(p => p.Name == "Team Member");
+            var googleMeet = c4.Model.SoftwareSystems.First(s => s.Name == "Google Meet");
+            var firebase = c4.Model.SoftwareSystems.First(s => s.Name == "Firebase Cloud Messaging");
+            var grokAI = c4.Model.SoftwareSystems.First(s => s.Name == "Grok AI");
+            var emailProvider = c4.Model.SoftwareSystems.First(s => s.Name == "Email Provider");
+
+            // Relationships - Users to frontend
+            teamLeader.Uses(WebApp, "Usa para gestionar proyectos");
+            teamLeader.Uses(MobileApp, "Accede desde dispositivos móviles");
+            teamLeader.Uses(LandingPage, "Visita para registro e información");
+            
+            teamMember.Uses(WebApp, "Gestiona backlog del producto");
+            teamMember.Uses(MobileApp, "Revisa y prioriza desde móvil");
+            teamMember.Uses(LandingPage, "Visita para registro e información");
+
+            // Relationships - Frontend communication
+            LandingPage.Uses(WebApp, "Redirige usuarios y comparte información de registro", "HTTPS/REST");
+            LandingPage.Uses(MobileApp, "Redirige usuarios y comparte información de registro", "HTTPS/REST");
+
+            // Relationships - Frontend to backend
+            WebApp.Uses(ApiGateway, "Realiza llamadas API", "HTTPS/REST");
+            MobileApp.Uses(ApiGateway, "Realiza llamadas API", "HTTPS/REST");
+
+            // Relationships - API Gateway to services
+            ApiGateway.Uses(IamService, "Autentica y autoriza", "HTTP/REST");
+            ApiGateway.Uses(ProfileService, "Gestiona perfiles", "HTTP/REST");
+            ApiGateway.Uses(SubscriptionService, "Gestiona suscripciones", "HTTP/REST");
+            ApiGateway.Uses(ProjectService, "Gestiona proyectos", "HTTP/REST");
+            ApiGateway.Uses(ScrumArtifactsService, "Gestiona artefactos Scrum", "HTTP/REST");
+            ApiGateway.Uses(AiService, "Servicios de IA", "HTTP/REST");
+            ApiGateway.Uses(NotificationService, "Gestiona notificaciones", "HTTP/REST");
+
+            // Relationships - Services to centralized database
+            IamService.Uses(CentralDatabase, "Lee y escribe datos de usuarios, roles y permisos", "JDBC");
+            ProfileService.Uses(CentralDatabase, "Lee y escribe perfiles y preferencias", "JDBC");
+            SubscriptionService.Uses(CentralDatabase, "Lee y escribe suscripciones y pagos", "JDBC");
+            ProjectService.Uses(CentralDatabase, "Lee y escribe proyectos, épicas, historias y tareas", "JDBC");
+            ScrumArtifactsService.Uses(CentralDatabase, "Lee y escribe todos los artefactos Scrum", "JDBC");
+            NotificationService.Uses(CentralDatabase, "Lee y escribe notificaciones e historial", "JDBC");
+
+            // Relationships - AI Service to AI database
+            AiService.Uses(AiDatabase, "Lee y escribe modelos de IA, datasets y métricas", "SQLAlchemy/PostgreSQL");
+
+            // Relationships - Services to cache and messaging
+            ProfileService.Uses(MessageQueue, "Publica eventos de cambio de plan", "JMS");
+            ProjectService.Uses(MessageQueue, "Publica eventos de proyecto", "JMS");
+            NotificationService.Uses(MessageQueue, "Consume eventos para notificaciones", "JMS");
+
+            // Relationships - Services to external systems
+            ProjectService.Uses(googleMeet, "Crea reuniones para ceremonias", "Google Meet API");
+            NotificationService.Uses(firebase, "Envía notificaciones push", "Firebase API");
+            AiService.Uses(grokAI, "Consulta modelos de IA", "HTTPS/REST");
+            IamService.Uses(emailProvider, "Envía correo de restablecimiento de contraseña", "SMTP/REST");
+
+            // Relationships - Inter-service communication
+            ProjectService.Uses(AiService, "Solicita generación de contenido", "HTTP/REST");
+            SubscriptionService.Uses(ProjectService, "Valida límites de plan", "HTTP/REST");
+            IamService.Uses(ProfileService, "Valida permisos de perfil", "HTTP/REST");
+            ProjectService.Uses(ScrumArtifactsService, "Consulta artefactos Scrum", "HTTP/REST");
+            ScrumArtifactsService.Uses(ProjectService, "Obtiene información de proyectos", "HTTP/REST");
+            ScrumArtifactsService.Uses(AiService, "Solicita generación de contenido Scrum", "HTTP/REST");
+            ScrumArtifactsService.Uses(NotificationService, "Notifica eventos de ceremonias", "HTTP/REST");
+        }
+
+        private void ApplyStyles()
+        {
+            Styles styles = c4.ViewSet.Configuration.Styles;
+
+            // Container styles
+            styles.Add(new ElementStyle(Tags.Container) { Background = "#f8961e", Color = "#000000" });
+            
+            // API Gateway con color diferenciativo (púrpura distintivo)
+            styles.Add(new ElementStyle("API Gateway") { Background = "#6a4c93", Color = "#ffffff", Shape = Shape.RoundedBox });
+            
+            // Specific container types
+            styles.Add(new ElementStyle("Web Browser") { Background = "#264653", Color = "#ffffff", Shape = Shape.WebBrowser });
+            styles.Add(new ElementStyle("Mobile App") { Background = "#f4a261", Color = "#ffffff", Shape = Shape.MobileDevicePortrait });
+            styles.Add(new ElementStyle("Landing Page") { Background = "#2a9d8f", Color = "#ffffff" });
+            styles.Add(new ElementStyle("Database") { Background = "#d62828", Color = "#ffffff", Shape = Shape.Cylinder });
+            styles.Add(new ElementStyle("Message Broker") { Background = "#4ecdc4", Color = "#000000", Shape = Shape.Pipe });
+        }
+
+        private void CreateView()
+        {
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            
+            var containerView = c4.ViewSet.CreateContainerView(
+                scrumPlatform,
+                "Containers",
+                "Diagrama de contenedores mostrando la arquitectura de microservicios con base de datos centralizada + AI"
+            );
+
+            containerView.AddAllContainers();
+            containerView.AddAllPeople();
+            containerView.AddAllSoftwareSystems();
+        }
+    }
+}
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class ContextDiagram
+    {
+        private readonly C4 c4;
+
+        public ContextDiagram(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddRelationships();
+            CreateView();
+        }
+
+        private void AddRelationships()
+        {
+
+        }
+
+        private void CreateView()
+        {
+            // Buscar el sistema principal ya creado
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            
+            var contextView = c4.ViewSet.CreateSystemContextView(
+                scrumPlatform,
+                "SystemContext",
+                "Diagrama de contexto del sistema de gestión de proyectos Scrum"
+            );
+
+            contextView.AddAllSoftwareSystems();
+            contextView.AddAllPeople();
+        }
+    }
+}
+
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class DeploymentDiagram
+    {
+        private readonly C4 c4;
+
+        // Deployment Nodes
+        public DeploymentNode VercelNode { get; private set; }
+        public DeploymentNode AzureCloudNode { get; private set; }
+        public DeploymentNode MobileDevicesNode { get; private set; }
+
+        public DeploymentDiagram(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddElements();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddElements()
+        {
+            // Crear el entorno de producción
+            var productionEnvironment = c4.Model.AddDeploymentNode("Production", "Production Environment", "Live");
+
+            // Vercel - Hosting frontend
+            VercelNode = productionEnvironment.AddDeploymentNode(
+                "Vercel", 
+                "Hosting static sites and web apps", 
+                "Vercel"
+            );
+
+            // Landing Page en Vercel
+            var landingPageNode = VercelNode.AddDeploymentNode(
+                "Landing Page Hosting",
+                "Static site hosting for landing page",
+                "Vercel"
+            );
+
+            // Web Application en Vercel
+            var webAppNode = VercelNode.AddDeploymentNode(
+                "Web Application Hosting",
+                "Server-side rendering and static hosting",
+                "Vercel"
+            );
+
+            // Azure Cloud - Backend y bases de datos
+            AzureCloudNode = productionEnvironment.AddDeploymentNode(
+                "Azure Cloud",
+                "Microsoft Azure Platform",
+                "Azure"
+            );
+
+            // App Service para microservicios
+            var appServiceNode = AzureCloudNode.AddDeploymentNode(
+                "App Service Plan",
+                "Hosting microservices - P2V2 tier",
+                "Azure App Service"
+            );
+
+            // Bases de datos en Azure
+            var mainDatabaseNode = AzureCloudNode.AddDeploymentNode(
+                "Azure Database for PostgreSQL - Main",
+                "Centralized Managed PostgreSQL Database - GP_Standard_D4s_v3",
+                "Azure Database"
+            );
+
+            var aiDatabaseNode = AzureCloudNode.AddDeploymentNode(
+                "Azure Database for PostgreSQL - AI",
+                "AI Specialized Managed PostgreSQL Database - GP_Standard_D4s_v3",
+                "Azure Database"
+            );
+
+            // Message Queue en Azure
+            var messageQueueNode = AzureCloudNode.AddDeploymentNode(
+                "ActiveMQ Broker",
+                "Message Queue Service on Azure VM",
+                "ActiveMQ on Azure VM"
+            );
+
+            // Mobile Devices
+            MobileDevicesNode = productionEnvironment.AddDeploymentNode(
+                "Mobile Devices",
+                "End-user smartphones and tablets",
+                "Mobile Runtime"
+            );
+
+            // Obtener los contenedores del modelo
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var landingPage = scrumPlatform.Containers.First(c => c.Name == "Landing Page");
+            var webApp = scrumPlatform.Containers.First(c => c.Name == "Web Application");
+            var mobileApp = scrumPlatform.Containers.First(c => c.Name == "Mobile Application");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var iamService = scrumPlatform.Containers.First(c => c.Name == "IAM Service");
+            var profileService = scrumPlatform.Containers.First(c => c.Name == "Profile Service");
+            var subscriptionService = scrumPlatform.Containers.First(c => c.Name == "Subscription Service");
+            var projectService = scrumPlatform.Containers.First(c => c.Name == "Project Management Service");
+            var scrumArtifactsService = scrumPlatform.Containers.First(c => c.Name == "Scrum Artifacts Service");
+            var aiService = scrumPlatform.Containers.First(c => c.Name == "AI Integration Service");
+            var notificationService = scrumPlatform.Containers.First(c => c.Name == "Notification Service");
+            var centralDatabase = scrumPlatform.Containers.First(c => c.Name == "Centralized Database");
+            var aiDatabase = scrumPlatform.Containers.First(c => c.Name == "AI Database");
+            var messageQueue = scrumPlatform.Containers.First(c => c.Name == "Message Queue");
+
+            // Desplegar contenedores en los nodos correspondientes
+            landingPageNode.Add(landingPage);
+            webAppNode.Add(webApp);
+            MobileDevicesNode.Add(mobileApp);
+
+            // Desplegar microservicios en App Service
+            appServiceNode.Add(apiGateway);
+            appServiceNode.Add(iamService);
+            appServiceNode.Add(profileService);
+            appServiceNode.Add(subscriptionService);
+            appServiceNode.Add(projectService);
+            appServiceNode.Add(scrumArtifactsService);
+            appServiceNode.Add(aiService);
+            appServiceNode.Add(notificationService);
+
+            // Desplegar bases de datos
+            mainDatabaseNode.Add(centralDatabase);
+            aiDatabaseNode.Add(aiDatabase);
+
+            // Desplegar message queue
+            messageQueueNode.Add(messageQueue);
+        }
+
+        private void AddRelationships()
+        {
+            // En un deployment diagram, las relaciones entre contenedores ya están definidas
+            // en el container diagram y se heredan automáticamente cuando los contenedores
+            // están desplegados en los deployment nodes.
+            
+            // Aquí podemos agregar relaciones específicas de infraestructura si es necesario:
+            
+            // Ejemplo de relaciones de red entre deployment nodes
+            // VercelNode -> AzureCloudNode (las apps de Vercel se comunican con los servicios en Azure)
+            // MobileDevicesNode -> VercelNode (dispositivos móviles acceden a través de Vercel)
+            // MobileDevicesNode -> AzureCloudNode (dispositivos móviles pueden acceder directamente a la API)
+            
+            // Las relaciones entre los contenedores desplegados se muestran automáticamente
+            // basadas en las relaciones definidas en el Container Diagram
+        }
+
+        private void ApplyStyles()
+        {
+            Styles styles = c4.ViewSet.Configuration.Styles;
+
+            // Estilos para deployment nodes
+            styles.Add(new ElementStyle(Tags.DeploymentNode) { 
+                Background = "#6d4c41", 
+                Color = "#ffffff",
+                Shape = Shape.Box 
+            });
+
+            // Estilos específicos para diferentes tipos de deployment nodes
+            styles.Add(new ElementStyle("Vercel") { 
+                Background = "#000000", 
+                Color = "#ffffff",
+                Shape = Shape.Box 
+            });
+
+            styles.Add(new ElementStyle("Azure") { 
+                Background = "#0078d4", 
+                Color = "#ffffff",
+                Shape = Shape.Box 
+            });
+
+            styles.Add(new ElementStyle("Azure App Service") { 
+                Background = "#0078d4", 
+                Color = "#ffffff",
+                Shape = Shape.Box 
+            });
+
+            styles.Add(new ElementStyle("Azure Database") { 
+                Background = "#004578", 
+                Color = "#ffffff",
+                Shape = Shape.Cylinder 
+            });
+
+            styles.Add(new ElementStyle("Mobile Runtime") { 
+                Background = "#4caf50", 
+                Color = "#ffffff",
+                Shape = Shape.MobileDevicePortrait 
+            });
+
+            styles.Add(new ElementStyle("ActiveMQ on Azure VM") { 
+                Background = "#ff6d00", 
+                Color = "#000000",
+                Shape = Shape.Pipe 
+            });
+        }
+
+        private void CreateView()
+        {
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            
+            var deploymentView = c4.ViewSet.CreateDeploymentView(
+                scrumPlatform,
+                "ProductionDeployment",
+                "Diagrama de deployment con frontend en Vercel, backend en Azure y base de datos centralizada + AI especializada"
+            );
+
+            // Agregar todos los deployment nodes del entorno de producción
+            deploymentView.AddAllDeploymentNodes();
+
+            // Para deployment views, solo se pueden agregar deployment nodes
+            // Los sistemas externos y personas ya están relacionados a través de los containers
+            // que están desplegados en los deployment nodes
+        }
+    }
+}
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class IAMComponentsDiagram
+    {
+        private readonly C4 c4;
+
+        // Components del IAM Service
+        public Component AuthenticationController { get; private set; }
+        public Component UserManagementController { get; private set; }
+        public Component JwtService { get; private set; }
+        public Component RbacService { get; private set; }
+        public Component UserRepository { get; private set; }
+        public Component RoleRepository { get; private set; }
+
+        public IAMComponentsDiagram(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddElements();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddElements()
+        {
+            // Buscar el contenedor IAM Service
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var iamService = scrumPlatform.Containers.First(c => c.Name == "IAM Service");
+
+            // Crear componentes del IAM Service
+            AuthenticationController = iamService.AddComponent(
+                "Authentication Controller",
+                "Maneja login, registro y validación de tokens",
+                "Spring Boot Controller"
+            );
+
+            UserManagementController = iamService.AddComponent(
+                "User Management Controller",
+                "CRUD de usuarios y asignación de roles",
+                "Spring Boot Controller"
+            );
+
+            JwtService = iamService.AddComponent(
+                "JWT Service",
+                "Generación y validación de tokens JWT",
+                "Spring Security"
+            );
+
+            RbacService = iamService.AddComponent(
+                "RBAC Service",
+                "Implementa control de acceso basado en roles",
+                "Spring Security"
+            );
+
+            UserRepository = iamService.AddComponent(
+                "User Repository",
+                "Acceso a datos de usuarios en BD centralizada",
+                "Spring Data JPA"
+            );
+
+            RoleRepository = iamService.AddComponent(
+                "Role Repository",
+                "Acceso a datos de roles y permisos en BD centralizada",
+                "Spring Data JPA"
+            );
+        }
+
+        private void AddRelationships()
+        {
+            // Obtener contenedores relacionados
+            var centralDatabase = c4.Model.SoftwareSystems
+                .First(s => s.Name == "ManageWise")
+                .Containers.First(c => c.Name == "Centralized Database");
+
+            var emailProvider = c4.Model.SoftwareSystems.First(s => s.Name == "Email Provider");
+            var apiGateway = c4.Model.SoftwareSystems
+                .First(s => s.Name == "ManageWise")
+                .Containers.First(c => c.Name == "API Gateway");
+
+            // Relaciones entre componentes del IAM Service
+            AuthenticationController.Uses(JwtService, "Genera y valida tokens");
+            AuthenticationController.Uses(UserRepository, "Autentica usuarios");
+            AuthenticationController.Uses(RbacService, "Verifica permisos de acceso");
+            
+            UserManagementController.Uses(RbacService, "Asigna roles y permisos");
+            UserManagementController.Uses(UserRepository, "CRUD de usuarios");
+            UserManagementController.Uses(RoleRepository, "Consulta roles disponibles");
+            
+            RbacService.Uses(RoleRepository, "Consulta roles y permisos");
+            RbacService.Uses(UserRepository, "Obtiene roles del usuario");
+
+            // Relaciones con repositorios hacia la base de datos
+            UserRepository.Uses(centralDatabase, "Persiste y consulta datos de usuarios", "JDBC");
+            RoleRepository.Uses(centralDatabase, "Persiste y consulta datos de roles", "JDBC");
+
+            // Relación con el API Gateway (desde los controllers)
+            apiGateway.Uses(AuthenticationController, "Envía solicitudes de autenticación", "HTTP/REST");
+            apiGateway.Uses(UserManagementController, "Envía solicitudes de gestión de usuarios", "HTTP/REST");
+
+            // Relación con Email Provider para recuperación de contraseñas
+            AuthenticationController.Uses(emailProvider, "Envía correos de restablecimiento", "SMTP");
+
+            // Relaciones internas adicionales para flujos completos
+            JwtService.Uses(UserRepository, "Valida usuario asociado al token");
+            RbacService.Uses(JwtService, "Extrae claims del token para autorización");
+        }
+
+        private void ApplyStyles()
+        {
+            Styles styles = c4.ViewSet.Configuration.Styles;
+
+            // Estilos para diferentes tipos de componentes
+            styles.Add(new ElementStyle(Tags.Component) { Background = "#85bbf0", Color = "#000000" });
+            
+            // Estilos específicos por tipo de componente
+            styles.Add(new ElementStyle("Spring Boot Controller") { 
+                Background = "#1e88e5", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Spring Security") { 
+                Background = "#5e35b1", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Spring Data JPA") { 
+                Background = "#00897b", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Spring Service") { 
+                Background = "#f57c00", 
+                Color = "#000000",
+                Shape = Shape.Component 
+            });
+        }
+
+        private void CreateView()
+        {
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var iamService = scrumPlatform.Containers.First(c => c.Name == "IAM Service");
+            
+            var componentView = c4.ViewSet.CreateComponentView(
+                iamService,
+                "IAMComponents",
+                "Componentes del servicio de Identity and Access Management"
+            );
+
+            // Agregar todos los componentes del IAM Service
+            componentView.AddAllComponents();
+            
+            // Agregar elementos externos relacionados
+            var centralDatabase = scrumPlatform.Containers.First(c => c.Name == "Centralized Database");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var emailProvider = c4.Model.SoftwareSystems.First(s => s.Name == "Email Provider");
+            
+            componentView.Add(centralDatabase);
+            componentView.Add(apiGateway);
+            componentView.Add(emailProvider);
+
+            // Las relaciones se agregan automáticamente al incluir los elementos en la vista.
+        }
+    }
+}
+using Structurizr;
+
+namespace c4_model_design
+{
+    public class LandscapeDiagram
+    {
+        private readonly C4 c4;
+
+        // Actores
+        public Person TeamLeader { get; private set; }
+        public Person TeamMember { get; private set; }
+
+        // Plataforma y sistemas externos
+        public SoftwareSystem ScrumPlatform { get; private set; }
+        public SoftwareSystem GoogleMeet { get; private set; }
+        public SoftwareSystem Firebase { get; private set; }
+        public SoftwareSystem GrokAI { get; private set; }
+        public SoftwareSystem EmailProvider { get; private set; }
+
+        public LandscapeDiagram(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddElements();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddElements()
+        {
+            // Personas
+            TeamLeader = c4.Model.AddPerson(
+                "Team Leader",
+                "Gestiona proyectos y equipos Scrum en la plataforma."
+            );
+            TeamLeader.AddTags("Person");
+
+            TeamMember = c4.Model.AddPerson(
+                "Team Member",
+                "Colabora en tareas, actualiza avances y participa en ceremonias ágiles."
+            );
+            TeamMember.AddTags("Person");
+
+            // Plataforma central
+            ScrumPlatform = c4.Model.AddSoftwareSystem(
+                "ManageWise",
+                "Plataforma integral para gestión de proyectos ágiles con metodología Scrum."
+            );
+            ScrumPlatform.AddTags("Main Platform");
+
+            // Sistemas externos
+            GoogleMeet = c4.Model.AddSoftwareSystem("Google Meet", "Videoconferencias para ceremonias Scrum.");
+            GoogleMeet.AddTags("External");
+
+            Firebase = c4.Model.AddSoftwareSystem("Firebase Cloud Messaging", "Notificaciones push.");
+            Firebase.AddTags("External");
+
+            GrokAI = c4.Model.AddSoftwareSystem("Grok AI", "IA para generación de contenido y apoyo en decisiones.");
+            GrokAI.AddTags("External");
+
+            EmailProvider = c4.Model.AddSoftwareSystem("Email Provider", "Correos críticos (ej. alertas, recuperaciones).");
+            EmailProvider.AddTags("External");
+        }
+
+        private void AddRelationships()
+        {
+            // Personas con la plataforma
+            TeamLeader.Uses(ScrumPlatform, "Gestiona proyectos y supervisa al equipo.");
+            TeamMember.Uses(ScrumPlatform, "Actualiza tareas y consulta backlog.");
+
+            // Relaciones externas
+            ScrumPlatform.Uses(GoogleMeet, "Integra videollamadas para ceremonias ágiles.");
+            ScrumPlatform.Uses(Firebase, "Envía notificaciones push.");
+            ScrumPlatform.Uses(GrokAI, "Usa IA para mejorar gestión y contenido.");
+            ScrumPlatform.Uses(EmailProvider, "Envía notificaciones críticas.");
+        }
+
+        private void ApplyStyles()
+        {
+            Styles styles = c4.ViewSet.Configuration.Styles;
+
+            styles.Add(new ElementStyle("Person") { Background = "#084c61", Color = "#ffffff", Shape = Shape.Person, FontSize = 22 });
+            styles.Add(new ElementStyle("Main Platform") { Background = "#3C8243", Color = "#ffffff", Shape = Shape.RoundedBox });
+            styles.Add(new ElementStyle("External") { Background = "#999999", Color = "#ffffff", Shape = Shape.RoundedBox });
+        }
+
+        private void CreateView()
+        {
+            var landscapeView = c4.ViewSet.CreateSystemLandscapeView(
+                "Landscape",
+                "Vista general del ecosistema de ManageWise."
+            );
+
+            landscapeView.AddAllSoftwareSystems();
+            landscapeView.AddAllPeople();
+        }
+    }
+}
+
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class NotificationComponentsDiagram
+    {
+        private readonly C4 c4;
+
+        // Components del Notification Service
+        public Component NotificationController { get; private set; }
+        public Component WebSocketNotifier { get; private set; }
+        public Component PushNotifier { get; private set; }
+        public Component EmailNotifier { get; private set; }
+        public Component NotificationRepository { get; private set; }
+
+        public NotificationComponentsDiagram(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddElements();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddElements()
+        {
+            // Buscar el contenedor Notification Service
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var notificationService = scrumPlatform.Containers.First(c => c.Name == "Notification Service");
+
+            // Crear componentes del Notification Service
+            NotificationController = notificationService.AddComponent(
+                "Notification Controller",
+                "API para gestión de notificaciones",
+                "Spring Boot Controller"
+            );
+
+            WebSocketNotifier = notificationService.AddComponent(
+                "WebSocket Notifier",
+                "Notificaciones en tiempo real via WebSockets",
+                "STOMP over SockJS"
+            );
+
+            PushNotifier = notificationService.AddComponent(
+                "Push Notifier",
+                "Notificaciones push para móviles",
+                "Spring Service"
+            );
+
+            EmailNotifier = notificationService.AddComponent(
+                "Email Notifier",
+                "Notificaciones por email",
+                "Spring Service"
+            );
+
+            NotificationRepository = notificationService.AddComponent(
+                "Notification Repository",
+                "Acceso a datos de notificaciones en BD centralizada",
+                "Spring Data JPA"
+            );
+        }
+
+        private void AddRelationships()
+        {
+            // Obtener contenedores relacionados
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var centralDatabase = scrumPlatform.Containers.First(c => c.Name == "Centralized Database");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var messageQueue = scrumPlatform.Containers.First(c => c.Name == "Message Queue");
+            
+            // Obtener sistemas externos
+            var firebase = c4.Model.SoftwareSystems.First(s => s.Name == "Firebase Cloud Messaging");
+            var emailProvider = c4.Model.SoftwareSystems.First(s => s.Name == "Email Provider");
+
+            // Relaciones entre componentes del Notification Service
+            NotificationController.Uses(NotificationRepository, "CRUD de notificaciones");
+            NotificationController.Uses(WebSocketNotifier, "Envía notificaciones en tiempo real");
+            NotificationController.Uses(PushNotifier, "Solicita notificaciones push");
+            NotificationController.Uses(EmailNotifier, "Solicita notificaciones por email");
+            
+            // WebSocket Notifier usa el repository para tracking
+            WebSocketNotifier.Uses(NotificationRepository, "Registra notificaciones WebSocket enviadas");
+            
+            // Los notifiers usan el repository para histórico
+            PushNotifier.Uses(NotificationRepository, "Historial de push notifications");
+            EmailNotifier.Uses(NotificationRepository, "Historial de email notifications");
+
+            // Relación con la base de datos
+            NotificationRepository.Uses(centralDatabase, "Lee y escribe notificaciones e histórico", "JDBC");
+
+            // Relación con el API Gateway
+            apiGateway.Uses(NotificationController, "Envía solicitudes de notificaciones", "HTTP/REST");
+
+            // Relación con Message Queue (consumidor de eventos)
+            NotificationController.Uses(messageQueue, "Consume eventos para generar notificaciones", "JMS");
+
+            // Relaciones con sistemas externos
+            PushNotifier.Uses(firebase, "Envía notificaciones push", "Firebase API");
+            EmailNotifier.Uses(emailProvider, "Envía notificaciones por correo", "SMTP");
+
+            // Relaciones internas adicionales para flujos completos
+            WebSocketNotifier.Uses(NotificationController, "Consulta configuración de notificaciones");
+            
+            // Los notifiers se comunican entre sí para notificaciones multi-canal
+            PushNotifier.Uses(EmailNotifier, "Envía notificación por email si push falla");
+            EmailNotifier.Uses(PushNotifier, "Complementa notificación por email con push");
+
+            // Relación con otros servicios a través del API Gateway (ya definida en container diagram)
+            // Aquí podemos agregar relaciones específicas a nivel de componente si es necesario
+        }
+
+        private void ApplyStyles()
+        {
+            Styles styles = c4.ViewSet.Configuration.Styles;
+
+            // Solo estilos específicos únicos para el Notification Service
+            // Los estilos básicos (Component, Spring Boot Controller, Spring Service, Spring Data JPA)
+            // ya están definidos en otros diagramas de componentes
+
+            // Estilos específicos para STOMP/WebSocket
+            styles.Add(new ElementStyle("STOMP over SockJS") { 
+                Background = "#7b1fa2", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+
+            // Estilos específicos para tipos de notificación (únicos de este servicio)
+            styles.Add(new ElementStyle("WebSocket Notifier") { 
+                Background = "#ff6f00", 
+                Color = "#000000",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Push Notifier") { 
+                Background = "#43a047", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Email Notifier") { 
+                Background = "#e53935", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+        }
+
+        private void CreateView()
+        {
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var notificationService = scrumPlatform.Containers.First(c => c.Name == "Notification Service");
+            
+            var componentView = c4.ViewSet.CreateComponentView(
+                notificationService,
+                "NotificationComponents",
+                "Componentes del servicio de Notification"
+            );
+
+            // Agregar todos los componentes del Notification Service
+            componentView.AddAllComponents();
+            
+            // Agregar elementos externos relacionados
+            var centralDatabase = scrumPlatform.Containers.First(c => c.Name == "Centralized Database");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var messageQueue = scrumPlatform.Containers.First(c => c.Name == "Message Queue");
+            var firebase = c4.Model.SoftwareSystems.First(s => s.Name == "Firebase Cloud Messaging");
+            var emailProvider = c4.Model.SoftwareSystems.First(s => s.Name == "Email Provider");
+            
+            componentView.Add(centralDatabase);
+            componentView.Add(apiGateway);
+            componentView.Add(messageQueue);
+            componentView.Add(firebase);
+            componentView.Add(emailProvider);
+
+
+        }
+    }
+}
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class ProfileComponents
+    {
+        private readonly C4 c4;
+
+        // Components del Profile Service
+        public Component ProfileController { get; private set; }
+        public Component PreferencesController { get; private set; }
+        public Component WebSocketHandler { get; private set; }
+        public Component ProfileRepository { get; private set; }
+
+        public ProfileComponents(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddElements();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddElements()
+        {
+            // Buscar el contenedor Profile Service
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var profileService = scrumPlatform.Containers.First(c => c.Name == "Profile Service");
+
+            // Crear componentes del Profile Service
+            ProfileController = profileService.AddComponent(
+                "Profile Controller",
+                "CRUD de perfiles de usuario",
+                "Spring Boot Controller"
+            );
+            ProfileController.AddTags("Profile Controller");
+
+            PreferencesController = profileService.AddComponent(
+                "Preferences Controller",
+                "Gestión de preferencias y configuraciones",
+                "Spring Boot Controller"
+            );
+            PreferencesController.AddTags("Profile Controller");
+
+            WebSocketHandler = profileService.AddComponent(
+                "WebSocket Handler",
+                "Sincronización en tiempo real de preferencias",
+                "STOMP over SockJS"
+            );
+            WebSocketHandler.AddTags("WebSocket Handler");
+
+            ProfileRepository = profileService.AddComponent(
+                "Profile Repository",
+                "Acceso a datos de perfiles en BD centralizada",
+                "Spring Data JPA"
+            );
+            ProfileRepository.AddTags("Profile Repository");
+        }
+
+        private void AddRelationships()
+        {
+            // Obtener contenedores relacionados
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var centralDatabase = scrumPlatform.Containers.First(c => c.Name == "Centralized Database");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var messageQueue = scrumPlatform.Containers.First(c => c.Name == "Message Queue");
+            var iamService = scrumPlatform.Containers.First(c => c.Name == "IAM Service");
+
+            // Relaciones entre componentes del Profile Service
+            ProfileController.Uses(ProfileRepository, "CRUD de perfiles");
+            PreferencesController.Uses(ProfileRepository, "Gestiona preferencias");
+            
+            // WebSocket Handler se comunica con los controllers y repository
+            WebSocketHandler.Uses(ProfileRepository, "Sincroniza preferencias en tiempo real");
+            WebSocketHandler.Uses(PreferencesController, "Notifica cambios de preferencias");
+            
+            // Los controllers notifican cambios via WebSocket
+            ProfileController.Uses(WebSocketHandler, "Notifica cambios de perfil");
+            PreferencesController.Uses(WebSocketHandler, "Notifica cambios de preferencias");
+
+            // Relación con la base de datos
+            ProfileRepository.Uses(centralDatabase, "Lee y escribe perfiles y preferencias", "JDBC");
+
+            // Relación con el API Gateway
+            apiGateway.Uses(ProfileController, "Envía solicitudes de gestión de perfiles", "HTTP/REST");
+            apiGateway.Uses(PreferencesController, "Envía solicitudes de preferencias", "HTTP/REST");
+
+            // Relación con Message Queue para eventos de cambio de plan
+            ProfileController.Uses(messageQueue, "Publica eventos de cambio de plan de suscripción", "JMS");
+
+            // Relación con IAM Service para validación de permisos
+            ProfileController.Uses(iamService, "Valida permisos de acceso al perfil", "HTTP/REST");
+            PreferencesController.Uses(iamService, "Valida permisos para modificar preferencias", "HTTP/REST");
+
+            // Relaciones adicionales para flujos completos
+            WebSocketHandler.Uses(ProfileController, "Solicita información de perfil para sincronización");
+        }
+
+        private void ApplyStyles()
+        {
+            Styles styles = c4.ViewSet.Configuration.Styles;
+
+            // Estilos específicos para componentes del Profile Service
+            styles.Add(new ElementStyle("Profile Controller") { 
+                Background = "#1e88e5", 
+                Color = "#ffffff",
+                Shape = Shape.RoundedBox 
+            });
+            
+            styles.Add(new ElementStyle("WebSocket Handler") { 
+                Background = "#7b1fa2", 
+                Color = "#ffffff",
+                Shape = Shape.RoundedBox 
+            });
+            
+            styles.Add(new ElementStyle("Profile Repository") { 
+                Background = "#00897b", 
+                Color = "#ffffff",
+                Shape = Shape.Cylinder 
+            });
+        }
+
+        private void CreateView()
+        {
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var profileService = scrumPlatform.Containers.First(c => c.Name == "Profile Service");
+            
+            var componentView = c4.ViewSet.CreateComponentView(
+                profileService,
+                "ProfileComponents",
+                "Componentes del servicio de Profile and Preferences"
+            );
+
+            // Agregar todos los componentes del Profile Service
+            componentView.AddAllComponents();
+            
+            // Agregar elementos externos relacionados
+            var centralDatabase = scrumPlatform.Containers.First(c => c.Name == "Centralized Database");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var messageQueue = scrumPlatform.Containers.First(c => c.Name == "Message Queue");
+            var iamService = scrumPlatform.Containers.First(c => c.Name == "IAM Service");
+            
+            componentView.Add(centralDatabase);
+            componentView.Add(apiGateway);
+            componentView.Add(messageQueue);
+            componentView.Add(iamService);
+
+
+        }
+    }
+}
+namespace c4_model_design
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            C4 c4 = new C4();
+            c4.Generate();
+        }
+    }
+}
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class ProjectComponents
+    {
+        private readonly C4 c4;
+
+        // Components del Project Service
+        public Component ProjectController { get; private set; }
+        public Component EpicController { get; private set; }
+        public Component UserStoryController { get; private set; }
+        public Component TaskController { get; private set; }
+        public Component ProjectManagementService { get; private set; }
+        public Component ReportingService { get; private set; }
+        public Component EstimationService { get; private set; }
+        public Component ProjectRepository { get; private set; }
+        public Component BacklogRepository { get; private set; }
+
+        public ProjectComponents(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddElements();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddElements()
+        {
+            // Buscar el contenedor Project Service
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var projectService = scrumPlatform.Containers.First(c => c.Name == "Project Management Service");
+
+            // Crear componentes del Project Service
+            ProjectController = projectService.AddComponent(
+                "Project Controller",
+                "CRUD de proyectos y equipos",
+                "Spring Boot Controller"
+            );
+
+            EpicController = projectService.AddComponent(
+                "Epic Controller",
+                "Gestión de épicas",
+                "Spring Boot Controller"
+            );
+
+            UserStoryController = projectService.AddComponent(
+                "User Story Controller",
+                "Gestión de historias de usuario",
+                "Spring Boot Controller"
+            );
+
+            TaskController = projectService.AddComponent(
+                "Task Controller",
+                "Gestión de tareas",
+                "Spring Boot Controller"
+            );
+
+            ProjectManagementService = projectService.AddComponent(
+                "Project Management Service",
+                "Lógica de negocio para gestión de proyectos",
+                "Spring Service"
+            );
+
+            ReportingService = projectService.AddComponent(
+                "Reporting Service",
+                "Generación de reportes básicos de proyecto",
+                "Spring Service"
+            );
+
+            EstimationService = projectService.AddComponent(
+                "Estimation Service",
+                "Gestión de story points y estimaciones",
+                "Spring Service"
+            );
+
+            ProjectRepository = projectService.AddComponent(
+                "Project Repository",
+                "Acceso a datos de proyectos en BD centralizada",
+                "Spring Data JPA"
+            );
+
+            BacklogRepository = projectService.AddComponent(
+                "Backlog Repository",
+                "Acceso a datos de backlog básico en BD centralizada",
+                "Spring Data JPA"
+            );
+        }
+
+        private void AddRelationships()
+        {
+            // Obtener contenedores relacionados
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var centralDatabase = scrumPlatform.Containers.First(c => c.Name == "Centralized Database");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var messageQueue = scrumPlatform.Containers.First(c => c.Name == "Message Queue");
+            var aiService = scrumPlatform.Containers.First(c => c.Name == "AI Integration Service");
+            var scrumArtifactsService = scrumPlatform.Containers.First(c => c.Name == "Scrum Artifacts Service");
+            var subscriptionService = scrumPlatform.Containers.First(c => c.Name == "Subscription Service");
+            var googleMeet = c4.Model.SoftwareSystems.First(s => s.Name == "Google Meet");
+
+            // Relaciones entre componentes del Project Service
+            // Controllers -> Services
+            ProjectController.Uses(ProjectManagementService, "Ejecuta lógica de negocio para proyectos");
+            EpicController.Uses(ProjectManagementService, "Ejecuta lógica de negocio para épicas");
+            UserStoryController.Uses(ProjectManagementService, "Ejecuta lógica de negocio para user stories");
+            TaskController.Uses(ProjectManagementService, "Ejecuta lógica de negocio para tareas");
+
+            // Controllers -> Repositories
+            ProjectController.Uses(ProjectRepository, "CRUD de proyectos");
+            EpicController.Uses(BacklogRepository, "Gestión de épicas");
+            UserStoryController.Uses(BacklogRepository, "Gestión de historias de usuario");
+            TaskController.Uses(BacklogRepository, "Gestión de tareas");
+
+            // Services -> Repositories
+            ProjectManagementService.Uses(ProjectRepository, "Acceso a datos de proyectos");
+            ProjectManagementService.Uses(BacklogRepository, "Acceso a datos de backlog");
+            ReportingService.Uses(ProjectRepository, "Genera reportes de proyectos");
+            ReportingService.Uses(BacklogRepository, "Genera reportes de backlog");
+            EstimationService.Uses(BacklogRepository, "Gestiona estimaciones");
+
+            // Services internos
+            ProjectManagementService.Uses(ReportingService, "Genera reportes automáticos");
+            ProjectManagementService.Uses(EstimationService, "Calcula estimaciones");
+            EstimationService.Uses(ProjectManagementService, "Actualiza métricas de proyecto");
+
+            // Relación con la base de datos
+            ProjectRepository.Uses(centralDatabase, "Lee y escribe datos de proyectos", "JDBC");
+            BacklogRepository.Uses(centralDatabase, "Lee y escribe datos de backlog", "JDBC");
+
+            // Relación con el API Gateway
+            apiGateway.Uses(ProjectController, "Envía solicitudes de gestión de proyectos", "HTTP/REST");
+            apiGateway.Uses(EpicController, "Envía solicitudes de gestión de épicas", "HTTP/REST");
+            apiGateway.Uses(UserStoryController, "Envía solicitudes de gestión de user stories", "HTTP/REST");
+            apiGateway.Uses(TaskController, "Envía solicitudes de gestión de tareas", "HTTP/REST");
+
+            // Relación con Message Queue
+            ProjectController.Uses(messageQueue, "Publica eventos de proyecto", "JMS");
+            ProjectManagementService.Uses(messageQueue, "Publica eventos de cambios importantes", "JMS");
+
+            // Relaciones con otros servicios
+            ProjectController.Uses(aiService, "Solicita generación de contenido automático", "HTTP/REST");
+            ProjectManagementService.Uses(aiService, "Solicita priorización automática", "HTTP/REST");
+            ProjectController.Uses(subscriptionService, "Valida límites de plan", "HTTP/REST");
+            ProjectController.Uses(scrumArtifactsService, "Consulta artefactos Scrum relacionados", "HTTP/REST");
+
+            // Relación con sistema externo
+            ProjectController.Uses(googleMeet, "Crea reuniones para ceremonias", "Google Meet API");
+
+            // Relaciones adicionales para flujos completos
+            EstimationService.Uses(ProjectController, "Notifica cambios en estimaciones");
+            ReportingService.Uses(ProjectController, "Entrega reportes generados");
+        }
+
+        private void ApplyStyles()
+        {
+            Styles styles = c4.ViewSet.Configuration.Styles;
+
+            // Solo estilos específicos únicos para el Project Management Service
+            // Los estilos básicos (Component, Spring Boot Controller, Spring Service, Spring Data JPA)
+            // ya están definidos en otros diagramas de componentes
+
+            // Estilos específicos para funcionalidades de proyecto (únicos de este servicio)
+            styles.Add(new ElementStyle("Project Management") { 
+                Background = "#3949ab", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Reporting") { 
+                Background = "#43a047", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+            
+            styles.Add(new ElementStyle("Estimation") { 
+                Background = "#8e24aa", 
+                Color = "#ffffff",
+                Shape = Shape.Component 
+            });
+        }
+
+        private void CreateView()
+        {
+            var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
+            var projectService = scrumPlatform.Containers.First(c => c.Name == "Project Management Service");
+            
+            var componentView = c4.ViewSet.CreateComponentView(
+                projectService,
+                "ProjectComponents",
+                "Componentes del servicio de Project Management"
+            );
+
+            // Agregar todos los componentes del Project Service
+            componentView.AddAllComponents();
+            
+            // Agregar elementos externos relacionados
+            var centralDatabase = scrumPlatform.Containers.First(c => c.Name == "Centralized Database");
+            var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
+            var messageQueue = scrumPlatform.Containers.First(c => c.Name == "Message Queue");
+            var aiService = scrumPlatform.Containers.First(c => c.Name == "AI Integration Service");
+            var scrumArtifactsService = scrumPlatform.Containers.First(c => c.Name == "Scrum Artifacts Service");
+            var subscriptionService = scrumPlatform.Containers.First(c => c.Name == "Subscription Service");
+            var googleMeet = c4.Model.SoftwareSystems.First(s => s.Name == "Google Meet");
+            
+            componentView.Add(centralDatabase);
+            componentView.Add(apiGateway);
+            componentView.Add(messageQueue);
+            componentView.Add(aiService);
+            componentView.Add(scrumArtifactsService);
+            componentView.Add(subscriptionService);
+            componentView.Add(googleMeet);
+
+
+        }
+    }
+}
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class ScrumArtifactsComponents
+    {
+        private readonly C4 c4;
+
+        // Componentes internos del Scrum Artifacts Service
+        public Component ArtifactsController { get; private set; }
+        public Component ArtifactsManager { get; private set; }
+        public Component ArtifactsRepository { get; private set; }
+        public Component ProjectServiceClient { get; private set; }
+        public Component AiServiceClient { get; private set; }
+        public Component NotificationServiceClient { get; private set; }
+
+        public ScrumArtifactsComponents(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddComponents();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddComponents()
+        {
+            var scrumArtifactsService = c4.Model.SoftwareSystems
+                .First(s => s.Name == "ManageWise")
+                .Containers.First(c => c.Name == "Scrum Artifacts Service");
+
+            ArtifactsController = scrumArtifactsService.AddComponent(
+                "Artifacts Controller",
+                "Expone endpoints REST para gestión de artefactos Scrum",
+                "Spring MVC REST Controller"
+            );
+
+            ArtifactsManager = scrumArtifactsService.AddComponent(
+                "Artifacts Manager",
+                "Contiene la lógica de negocio para crear, actualizar y consultar artefactos",
+                "Spring Service"
+            );
+
+            ArtifactsRepository = scrumArtifactsService.AddComponent(
+                "Artifacts Repository",
+                "Accede a la base de datos centralizada para CRUD de artefactos Scrum",
+                "Spring Data JPA Repository"
+            );
+
+            ProjectServiceClient = scrumArtifactsService.AddComponent(
+                "Project Service Client",
+                "Consulta información de proyectos desde Project Management Service",
+                "HTTP Client / REST API"
+            );
+
+            AiServiceClient = scrumArtifactsService.AddComponent(
+                "AI Service Client",
+                "Solicita generación de contenido Scrum al AI Integration Service",
+                "HTTP Client / REST API"
+            );
+
+            NotificationServiceClient = scrumArtifactsService.AddComponent(
+                "Notification Service Client",
+                "Envía notificaciones de eventos de ceremonias al Notification Service",
+                "HTTP Client / REST API"
+            );
+        }
+
+        private void AddRelationships()
+        {
+            ArtifactsController.Uses(ArtifactsManager, "Gestiona operaciones sobre artefactos");
+            ArtifactsManager.Uses(ArtifactsRepository, "Lee y escribe artefactos Scrum");
+            ArtifactsManager.Uses(ProjectServiceClient, "Consulta información de proyectos");
+            ArtifactsManager.Uses(AiServiceClient, "Solicita generación de contenido");
+            ArtifactsManager.Uses(NotificationServiceClient, "Notifica eventos de ceremonias");
+
+            var centralDb = c4.Model.SoftwareSystems
+                .First(s => s.Name == "ManageWise")
+                .Containers.First(c => c.Name == "Centralized Database");
+
+            ArtifactsRepository.Uses(centralDb, "CRUD sobre artefactos Scrum", "JDBC");
+        }
+
+        private void ApplyStyles()
+        {
+            var styles = c4.ViewSet.Configuration.Styles;
+
+            styles.Add(new ElementStyle(Tags.Component) { Background = "#f4a261", Color = "#000000" });
+            styles.Add(new ElementStyle("Controller") { Background = "#264653", Color = "#ffffff", Shape = Shape.RoundedBox });
+            styles.Add(new ElementStyle("Manager") { Background = "#2a9d8f", Color = "#ffffff", Shape = Shape.RoundedBox });
+            styles.Add(new ElementStyle("Repository") { Background = "#d62828", Color = "#ffffff", Shape = Shape.Cylinder });
+            styles.Add(new ElementStyle("Client") { Background = "#4ecdc4", Color = "#000000", Shape = Shape.RoundedBox });
+        }
+
+        private void CreateView()
+        {
+            var scrumArtifactsService = c4.Model.SoftwareSystems
+                .First(s => s.Name == "ManageWise")
+                .Containers.First(c => c.Name == "Scrum Artifacts Service");
+
+            var componentView = c4.ViewSet.CreateComponentView(
+                scrumArtifactsService,
+                "ScrumArtifactsComponents",
+                "Diagrama de componentes internos del Scrum Artifacts Service"
+            );
+
+            componentView.AddAllComponents();
+        }
+    }
+}
+
+using Structurizr;
+using System.Linq;
+
+namespace c4_model_design
+{
+    public class SubscriptionComponents
+    {
+        private readonly C4 c4;
+
+        // Componentes internos del Subscription Service
+        public Component SubscriptionController { get; private set; }
+        public Component SubscriptionManager { get; private set; }
+        public Component SubscriptionRepository { get; private set; }
+        public Component PaymentClient { get; private set; }
+        public Component ProjectServiceClient { get; private set; }
+
+        public SubscriptionComponents(C4 c4)
+        {
+            this.c4 = c4;
+        }
+
+        public void Generate()
+        {
+            AddComponents();
+            AddRelationships();
+            ApplyStyles();
+            CreateView();
+        }
+
+        private void AddComponents()
+        {
+            var subscriptionService = c4.Model.SoftwareSystems
+                .First(s => s.Name == "ManageWise")
+                .Containers.First(c => c.Name == "Subscription Service");
+
+            SubscriptionController = subscriptionService.AddComponent(
+                "Subscription Controller",
+                "Expone endpoints REST para gestionar suscripciones y planes",
+                "Spring MVC REST Controller"
+            );
+            SubscriptionController.AddTags("Subscription Controller");
+
+            SubscriptionManager = subscriptionService.AddComponent(
+                "Subscription Manager",
+                "Contiene la lógica de negocio de suscripciones y validaciones",
+                "Spring Service"
+            );
+            SubscriptionManager.AddTags("Subscription Manager");
+
+            SubscriptionRepository = subscriptionService.AddComponent(
+                "Subscription Repository",
+                "Accede a la base de datos centralizada para CRUD de suscripciones",
+                "Spring Data JPA Repository"
+            );
+            SubscriptionRepository.AddTags("Subscription Repository");
+
+            PaymentClient = subscriptionService.AddComponent(
+                "Payment Client",
+                "Gestiona pagos y facturación a través de proveedores externos",
+                "HTTP Client / REST API"
+            );
+            PaymentClient.AddTags("Subscription Client");
+
+            ProjectServiceClient = subscriptionService.AddComponent(
+                "Project Service Client",
+                "Consulta límites y restricciones de proyectos asociados a suscripciones",
+                "HTTP Client / REST API"
+            );
+            ProjectServiceClient.AddTags("Subscription Client");
+        }
+
+        private void AddRelationships()
+        {
+            SubscriptionController.Uses(SubscriptionManager, "Gestiona operaciones de suscripción");
+            SubscriptionManager.Uses(SubscriptionRepository, "Lee y escribe datos de suscripciones");
+            SubscriptionManager.Uses(PaymentClient, "Procesa pagos");
+            SubscriptionManager.Uses(ProjectServiceClient, "Consulta límites de proyectos");
+
+            var centralDb = c4.Model.SoftwareSystems
+                .First(s => s.Name == "ManageWise")
+                .Containers.First(c => c.Name == "Centralized Database");
+
+            SubscriptionRepository.Uses(centralDb, "CRUD sobre suscripciones", "JDBC");
+        }
+
+        private void ApplyStyles()
+        {
+            var styles = c4.ViewSet.Configuration.Styles;
+
+            styles.Add(new ElementStyle("Subscription Controller") { Background = "#264653", Color = "#ffffff", Shape = Shape.RoundedBox });
+            styles.Add(new ElementStyle("Subscription Manager") { Background = "#2a9d8f", Color = "#ffffff", Shape = Shape.RoundedBox });
+            styles.Add(new ElementStyle("Subscription Repository") { Background = "#d62828", Color = "#ffffff", Shape = Shape.Cylinder });
+            styles.Add(new ElementStyle("Subscription Client") { Background = "#4ecdc4", Color = "#000000", Shape = Shape.RoundedBox });
+        }
+
+        private void CreateView()
+        {
+            var subscriptionService = c4.Model.SoftwareSystems
+                .First(s => s.Name == "ManageWise")
+                .Containers.First(c => c.Name == "Subscription Service");
+
+            var componentView = c4.ViewSet.CreateComponentView(
+                subscriptionService,
+                "SubscriptionComponents",
+                "Diagrama de componentes internos del Subscription Service"
+            );
+
+            componentView.AddAllComponents();
+        }
+    }
+}
+
