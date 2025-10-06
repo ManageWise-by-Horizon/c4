@@ -12,6 +12,9 @@ namespace c4_model_design
         public Component SprintBacklogController { get; private set; }
         public Component IncrementController { get; private set; }
         public Component DefinitionOfDoneController { get; private set; }
+        public Component EpicController { get; private set; }
+        public Component UserStoryController { get; private set; }
+        public Component TaskController { get; private set; }
 
         // Controllers para ceremonias Scrum
         public Component SprintController { get; private set; }
@@ -25,6 +28,7 @@ namespace c4_model_design
         public Component SprintBacklogService { get; private set; }
         public Component IncrementService { get; private set; }
         public Component DefinitionOfDoneService { get; private set; }
+        public Component EstimationService { get; private set; }
 
         // Services para métricas y análisis Scrum
         public Component BurndownService { get; private set; }
@@ -52,6 +56,7 @@ namespace c4_model_design
         public Component MetricsRepository { get; private set; }
         public Component ImpedimentRepository { get; private set; }
         public Component CeremoniesRepository { get; private set; }
+        public Component BacklogRepository { get; private set; }
 
         public ScrumArtifactsComponentsDiagram(C4 c4)
         {
@@ -94,6 +99,24 @@ namespace c4_model_design
             DefinitionOfDoneController = scrumArtifactsService.AddComponent(
                 "Definition of Done Controller",
                 "Gestión de criterios de aceptación y DoD",
+                "Spring Boot Controller"
+            );
+
+            EpicController = scrumArtifactsService.AddComponent(
+                "Epic Controller",
+                "Gestión de épicas",
+                "Spring Boot Controller"
+            );
+
+            UserStoryController = scrumArtifactsService.AddComponent(
+                "User Story Controller",
+                "Gestión de historias de usuario",
+                "Spring Boot Controller"
+            );
+
+            TaskController = scrumArtifactsService.AddComponent(
+                "Task Controller",
+                "Gestión de tareas",
                 "Spring Boot Controller"
             );
 
@@ -152,6 +175,12 @@ namespace c4_model_design
                 "Lógica de negocio para DoD",
                 "Spring Service"
             );
+
+            EstimationService = scrumArtifactsService.AddComponent(
+               "Estimation Service",
+               "Gestión de story points y estimaciones",
+               "Spring Service"
+           );
 
             // Services para métricas y análisis Scrum
             BurndownService = scrumArtifactsService.AddComponent(
@@ -267,7 +296,13 @@ namespace c4_model_design
 
             CeremoniesRepository = scrumArtifactsService.AddComponent(
                 "Ceremonies Repository",
-                "Acceso a datos de ceremonias Scrum en BD centralizada",
+                "Acceso a datos de ceremonias (planning, review, etc.)",
+                "Spring Data JPA"
+            );
+
+            BacklogRepository = scrumArtifactsService.AddComponent(
+                "Backlog Repository",
+                "Acceso a datos de backlog (épicas, US, tareas)",
                 "Spring Data JPA"
             );
         }
@@ -283,85 +318,80 @@ namespace c4_model_design
             var notificationService = managewise.Containers.First(c => c.Name == "Notification Service");
             var googleMeet = c4.Model.SoftwareSystems.First(s => s.Name == "Google Meet");
 
+            // Relaciones con API Gateway
+            apiGateway.Uses(ProductBacklogController, "Gestiona Product Backlog", "HTTP/REST");
+            apiGateway.Uses(SprintBacklogController, "Gestiona Sprint Backlog", "HTTP/REST");
+            apiGateway.Uses(IncrementController, "Gestiona incrementos", "HTTP/REST");
+            apiGateway.Uses(DefinitionOfDoneController, "Gestiona DoD", "HTTP/REST");
+            apiGateway.Uses(SprintController, "Gestiona Sprints", "HTTP/REST");
+            apiGateway.Uses(SprintPlanningController, "Gestiona Sprint Planning", "HTTP/REST");
+            apiGateway.Uses(DailyStandupController, "Gestiona Daily Standups", "HTTP/REST");
+            apiGateway.Uses(SprintReviewController, "Gestiona Sprint Reviews", "HTTP/REST");
+            apiGateway.Uses(RetrospectiveController, "Gestiona Retrospectivas", "HTTP/REST");
+            apiGateway.Uses(EpicController, "Gestiona Épicas", "HTTP/REST");
+            apiGateway.Uses(UserStoryController, "Gestiona User Stories", "HTTP/REST");
+            apiGateway.Uses(TaskController, "Gestiona Tareas", "HTTP/REST");
+
             // Relaciones Controllers -> Services
-            ProductBacklogController.Uses(ProductBacklogService, "Gestiona Product Backlog");
-            SprintBacklogController.Uses(SprintBacklogService, "Gestiona Sprint Backlog");
-            IncrementController.Uses(IncrementService, "Gestiona incrementos");
-            DefinitionOfDoneController.Uses(DefinitionOfDoneService, "Gestiona DoD");
-            
-            SprintController.Uses(SprintBacklogService, "Gestiona sprints");
-            SprintPlanningController.Uses(SprintPlanningService, "Facilita planning");
-            DailyStandupController.Uses(DailyStandupService, "Gestiona daily standups");
-            SprintReviewController.Uses(SprintReviewService, "Gestiona sprint reviews");
-            RetrospectiveController.Uses(RetrospectiveService, "Gestiona retrospectivas");
+            ProductBacklogController.Uses(ProductBacklogService, "Ejecuta lógica de negocio");
+            SprintBacklogController.Uses(SprintBacklogService, "Ejecuta lógica de negocio");
+            IncrementController.Uses(IncrementService, "Ejecuta lógica de negocio");
+            DefinitionOfDoneController.Uses(DefinitionOfDoneService, "Ejecuta lógica de negocio");
+            SprintController.Uses(SprintBacklogService, "Gestiona ciclo de vida de sprints");
+            SprintPlanningController.Uses(SprintPlanningService, "Inicia y gestiona planning");
+            DailyStandupController.Uses(DailyStandupService, "Registra estado diario");
+            SprintReviewController.Uses(SprintReviewService, "Gestiona demos y feedback");
+            RetrospectiveController.Uses(RetrospectiveService, "Registra y analiza retrospectivas");
+            EpicController.Uses(ProductBacklogService, "Gestiona épicas");
+            UserStoryController.Uses(ProductBacklogService, "Gestiona user stories");
+            TaskController.Uses(SprintBacklogService, "Gestiona tareas");
 
             // Relaciones Services -> Repositories
-            ProductBacklogService.Uses(ProductBacklogRepository, "Acceso a Product Backlog");
-            SprintBacklogService.Uses(SprintBacklogRepository, "Acceso a Sprint Backlog");
-            IncrementService.Uses(IncrementRepository, "Acceso a incrementos");
-            DefinitionOfDoneService.Uses(ProductBacklogRepository, "Acceso a criterios DoD");
-            
-            BurndownService.Uses(SprintRepository, "Genera burndown charts");
-            BurndownService.Uses(MetricsRepository, "Almacena métricas burndown");
-            VelocityService.Uses(SprintRepository, "Calcula velocidad");
-            VelocityService.Uses(MetricsRepository, "Almacena velocidad histórica");
-            SprintMetricsService.Uses(MetricsRepository, "Métricas de sprint");
-            TeamPerformanceService.Uses(MetricsRepository, "Métricas de equipo");
-            
-            SprintPlanningService.Uses(SprintRepository, "Facilita planning");
-            SprintPlanningService.Uses(ProductBacklogRepository, "Selecciona items");
-            DailyStandupService.Uses(SprintRepository, "Tracking daily progress");
-            DailyStandupService.Uses(ImpedimentService, "Registra impedimentos");
-            SprintReviewService.Uses(IncrementRepository, "Presenta incrementos");
-            RetrospectiveService.Uses(RetrospectiveRepository, "Gestiona retrospectivas");
-            
-            ImpedimentService.Uses(ImpedimentRepository, "Tracking impedimentos");
-            ScrumEventsService.Uses(CeremoniesRepository, "Coordina ceremonias");
-            ScrumMetricsService.Uses(MetricsRepository, "Métricas Scrum avanzadas");
+            ProductBacklogService.Uses(ProductBacklogRepository, "Acceso a datos de Product Backlog");
+            ProductBacklogService.Uses(BacklogRepository, "Acceso a datos de Épicas, US y Tareas");
+            SprintBacklogService.Uses(SprintBacklogRepository, "Acceso a datos de Sprint Backlog");
+            SprintBacklogService.Uses(BacklogRepository, "Acceso a datos de Tareas");
+            IncrementService.Uses(IncrementRepository, "Acceso a datos de incrementos");
+            DefinitionOfDoneService.Uses(ProductBacklogRepository, "Acceso a datos de DoD");
+            SprintPlanningService.Uses(SprintRepository, "Acceso a datos de Sprints");
+            SprintPlanningService.Uses(ProductBacklogRepository, "Consulta Product Backlog");
+            DailyStandupService.Uses(SprintBacklogRepository, "Actualiza estado de tareas");
+            SprintReviewService.Uses(IncrementRepository, "Valida incrementos");
+            RetrospectiveService.Uses(RetrospectiveRepository, "Acceso a datos de retrospectivas");
+            BurndownService.Uses(MetricsRepository, "Acceso a datos de métricas");
+            VelocityService.Uses(MetricsRepository, "Acceso a datos de métricas");
+            SprintMetricsService.Uses(MetricsRepository, "Acceso a datos de métricas");
+            TeamPerformanceService.Uses(MetricsRepository, "Acceso a datos de métricas");
+            ImpedimentService.Uses(ImpedimentRepository, "Acceso a datos de impedimentos");
+            ScrumEventsService.Uses(CeremoniesRepository, "Acceso a datos de ceremonias");
+            EstimationService.Uses(BacklogRepository, "Gestiona estimaciones");
 
             // Relaciones entre Services
-            ProductBacklogService.Uses(SprintPlanningService, "Prepara items para planning");
-            SprintBacklogService.Uses(DailyStandupService, "Proporciona contexto para standups");
-            IncrementService.Uses(SprintReviewService, "Prepara incrementos para demo");
-            ImpedimentService.Uses(ScrumEventsService, "Notifica impedimentos críticos");
+            ProductBacklogService.Uses(VelocityService, "Consulta velocidad para predicciones");
+            SprintBacklogService.Uses(BurndownService, "Actualiza datos para gráfico burndown");
+            SprintPlanningService.Uses(EstimationService, "Utiliza estimaciones para planning");
+            DailyStandupService.Uses(ImpedimentService, "Reporta y gestiona impedimentos");
+            RetrospectiveService.Uses(TeamPerformanceService, "Analiza rendimiento del equipo");
+            ScrumMetricsService.Uses(BurndownService, "Agrega datos de burndown");
+            ScrumMetricsService.Uses(VelocityService, "Agrega datos de velocidad");
+            ScrumMetricsService.Uses(SprintMetricsService, "Agrega métricas de sprint");
 
-            // Relación con la base de datos
-            ProductBacklogRepository.Uses(centralDatabase, "Persiste datos de Product Backlog", "JDBC");
-            SprintBacklogRepository.Uses(centralDatabase, "Persiste datos de Sprint Backlog", "JDBC");
-            SprintRepository.Uses(centralDatabase, "Persiste datos de sprints", "JDBC");
-            IncrementRepository.Uses(centralDatabase, "Persiste datos de incrementos", "JDBC");
-            RetrospectiveRepository.Uses(centralDatabase, "Persiste datos de retrospectivas", "JDBC");
-            MetricsRepository.Uses(centralDatabase, "Persiste métricas Scrum", "JDBC");
-            ImpedimentRepository.Uses(centralDatabase, "Persiste datos de impedimentos", "JDBC");
-            CeremoniesRepository.Uses(centralDatabase, "Persiste datos de ceremonias", "JDBC");
+            // Relaciones con la Base de Datos
+            ProductBacklogRepository.Uses(centralDatabase, "Lee/escribe en Product Backlog", "JDBC");
+            SprintBacklogRepository.Uses(centralDatabase, "Lee/escribe en Sprint Backlog", "JDBC");
+            SprintRepository.Uses(centralDatabase, "Lee/escribe en Sprints", "JDBC");
+            IncrementRepository.Uses(centralDatabase, "Lee/escribe en Incrementos", "JDBC");
+            RetrospectiveRepository.Uses(centralDatabase, "Lee/escribe en Retrospectivas", "JDBC");
+            MetricsRepository.Uses(centralDatabase, "Lee/escribe en Métricas", "JDBC");
+            ImpedimentRepository.Uses(centralDatabase, "Lee/escribe en Impedimentos", "JDBC");
+            CeremoniesRepository.Uses(centralDatabase, "Lee/escribe en Ceremonias", "JDBC");
+            BacklogRepository.Uses(centralDatabase, "Lee/escribe en Backlog", "JDBC");
 
-            // Relación con el API Gateway
-            apiGateway.Uses(ProductBacklogController, "Gestión de Product Backlog", "HTTP/REST");
-            apiGateway.Uses(SprintBacklogController, "Gestión de Sprint Backlog", "HTTP/REST");
-            apiGateway.Uses(IncrementController, "Gestión de incrementos", "HTTP/REST");
-            apiGateway.Uses(DefinitionOfDoneController, "Gestión de DoD", "HTTP/REST");
-            apiGateway.Uses(SprintController, "Gestión de sprints", "HTTP/REST");
-            apiGateway.Uses(SprintPlanningController, "Gestión de planning", "HTTP/REST");
-            apiGateway.Uses(DailyStandupController, "Gestión de standups", "HTTP/REST");
-            apiGateway.Uses(SprintReviewController, "Gestión de reviews", "HTTP/REST");
-            apiGateway.Uses(RetrospectiveController, "Gestión de retrospectivas", "HTTP/REST");
-
-            // Relaciones con otros servicios
-            ProductBacklogController.Uses(aiService, "Solicita generación de contenido Scrum", "HTTP/REST");
-            SprintPlanningController.Uses(aiService, "Solicita asistencia en estimaciones", "HTTP/REST");
-            RetrospectiveController.Uses(aiService, "Solicita análisis de retrospectivas", "HTTP/REST");
-            
-            SprintController.Uses(notificationService, "Notifica eventos de ceremonias", "HTTP/REST");
-            DailyStandupController.Uses(notificationService, "Notifica recordatorios de standup", "HTTP/REST");
-            
-            SprintController.Uses(projectService, "Obtiene información de proyectos", "HTTP/REST");
-            ProductBacklogController.Uses(projectService, "Consulta backlog del proyecto", "HTTP/REST");
-
-            // Relación con sistema externo
-            SprintPlanningController.Uses(googleMeet, "Crea reuniones de planning", "Google Meet API");
-            DailyStandupController.Uses(googleMeet, "Crea reuniones de daily", "Google Meet API");
-            SprintReviewController.Uses(googleMeet, "Crea reuniones de review", "Google Meet API");
-            RetrospectiveController.Uses(googleMeet, "Crea reuniones de retrospective", "Google Meet API");
+            // Relaciones con otros contenedores
+            ProductBacklogService.Uses(aiService, "Usa IA para priorización y sugerencias", "HTTP/REST");
+            SprintPlanningService.Uses(projectService, "Consulta información de proyectos", "HTTP/REST");
+            ScrumEventsService.Uses(notificationService, "Envía notificaciones de eventos", "JMS");
+            ScrumMetricsService.Uses(projectService, "Obtiene datos de proyectos para métricas", "HTTP/REST");
         }
 
         private void ApplyStyles()
@@ -404,6 +434,10 @@ namespace c4_model_design
                 Color = "#000000",
                 Shape = Shape.Component 
             });
+
+            // Estilos para Repositories
+            styles.Add(new ElementStyle("Scrum Repository") { Background = "#b71c1c", Color = "#ffffff", Shape = Shape.Component });
+            styles.Add(new ElementStyle("Estimation") { Background = "#8e24aa", Color = "#ffffff", Shape = Shape.Component });
         }
 
         private void CreateView()
@@ -431,10 +465,23 @@ namespace c4_model_design
             
             componentView.Add(centralDatabase);
             componentView.Add(apiGateway);
-            componentView.Add(projectService);
             componentView.Add(aiService);
             componentView.Add(notificationService);
-            componentView.Add(googleMeet);
+            componentView.Add(projectService);
+
+            // Aplicar tags para estilos
+            var components = scrumArtifactsService.Components;
+            foreach (var component in components)
+            {
+                if (component.Technology == "Spring Boot Controller")
+                    component.AddTags("Spring Boot Controller");
+                if (component.Technology == "Spring Service")
+                    component.AddTags("Spring Service");
+                if (component.Technology == "Spring Data JPA")
+                    component.AddTags("Scrum Repository");
+            }
+
+            EstimationService.AddTags("Estimation");
         }
     }
 }

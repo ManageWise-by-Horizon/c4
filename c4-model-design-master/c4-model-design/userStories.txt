@@ -1,0 +1,2234 @@
+Epic / User Story ID 	Título 	Descripción 	Criterios de Aceptación 	Relacionado con (Epic ID) 
+EP001 	Landing Page 	Como visitante, quiero explorar una página de inicio atractiva y clara, para entender el propósito de Horizon y acceder rápidamente a sus funcionalidades clave.	-	EP001
+EP002 	IAM 	Como usuario, quiero gestionar mi identidad y acceso de forma segura, para autenticarme y utilizar las funcionalidades de Horizon según mis permisos.	-	EP002
+EP003 	Profile and Preferences 	Como usuario autenticado, quiero crear y personalizar mi perfil y preferencias, para adaptar la experiencia de Horizon a mis necesidades y roles.	-	EP003
+EEP004 	Subscriptions and Payments 	Como usuario, quiero gestionar mi suscripción y pagos, para acceder a funcionalidades premium de Horizon según el plan elegido.	-	EP004
+EP005 	Project Management 	Como Scrum Master o Product Owner, quiero gestionar proyectos de manera eficiente, para planificar, asignar recursos y seguir el progreso de mis equipos en Horizon.	-	EP005
+EP006 	AI Integration 	Como Scrum Master, Product Owner o Developer, quiero utilizar un asistente de IA conversacional, para automatizar la planificación, generación de artefactos y asignación de tareas en proyectos Scrum.	-	EP006
+EP007 	Scrum Artifacts 	
+Como miembro del equipo Scrum, quiero crear y gestionar artefactos Scrum (backlogs, sprints, user stories, tasks), para estructurar y avanzar en los proyectos de manera efectiva.
+	-	EP007
+US001 	Ver introducción atractiva 	Como visitante, quiero ver una introducción atractiva del proyecto, para captar mi interés y entender el propósito del sitio.	Escenario 1: Dado que un visitante accede al sitio web, Cuando carga la página principal, Entonces se muestra una introducción clara y atractiva que describe el propósito del proyecto. Escenario 2: Dado que un visitante accede al sitio web, Cuando visualiza la introducción, Entonces el contenido es conciso, con un máximo de 100 palabras. Escenario 3: Dado que un visitante accede al sitio web, Cuando visualiza la introducción, Entonces el contenido está disponible en el idioma seleccionado por el usuario.	EP001
+US002 	Ingresar a la plataforma desde un CTA visible 	Como visitante, quiero acceder a la plataforma a través de un CTA visible, para comenzar a explorar sus funcionalidades rápidamente.	Escenario 1: Dado que un visitante está en la página principal, Cuando interactúa con el CTA visible, Entonces es redirigido a la plataforma sin errores. Escenario 2: Dado que un visitante no está autenticado, Cuando interactúa con el CTA, Entonces se le solicita iniciar sesión o registrarse antes de acceder. Escenario 3: Dado que un visitante está autenticado, Cuando interactúa con el CTA, Entonces accede directamente a la plataforma.	EP001
+US003 	Conocer las funcionalidades clave 	Como visitante, quiero conocer las funcionalidades clave del proyecto, para entender cómo puede beneficiarme.	Escenario 1: Dado que un visitante accede al sitio web, Cuando navega a la sección de funcionalidades, Entonces se presentan al menos tres funcionalidades clave con descripciones claras. Escenario 2: Dado que un visitante visualiza las funcionalidades, Cuando lee las descripciones, Entonces cada funcionalidad incluye un título, descripción breve y un ejemplo de uso. Escenario 3: Dado que un visitante cambia el idioma, Cuando visualiza las funcionalidades, Entonces las descripciones se muestran en el idioma seleccionado.	EP001
+US004 	Visualizar los beneficios del proyecto 	Como visitante, quiero visualizar los beneficios del proyecto, para evaluar si satisface mis necesidades.	Escenario 1: Dado que un visitante accede al sitio web, Cuando navega a la sección de beneficios, Entonces se muestran al menos tres beneficios con descripciones claras. Escenario 2: Dado que un visitante visualiza los beneficios, Cuando lee las descripciones, Entonces cada beneficio está acompañado de un ícono o imagen representativa. Escenario 3: Dado que un visitante cambia el idioma, Cuando visualiza los beneficios, Entonces las descripciones se muestran en el idioma seleccionado.	EP001
+US005 	Conocer a los miembros del equipo 	Como visitante, quiero conocer a los miembros del equipo, para confiar en la experiencia detrás del proyecto.	Escenario 1: Dado que un visitante accede al sitio web, Cuando navega a la sección de equipo, Entonces se muestra una lista de al menos tres miembros con nombre, cargo y breve descripción. Escenario 2: Dado que un visitante visualiza la sección de equipo, Cuando revisa la información, Entonces cada miembro tiene una foto profesional asociada. Escenario 3: Dado que un visitante cambia el idioma, Cuando visualiza la sección de equipo, Entonces las descripciones se muestran en el idioma seleccionado.	EP001
+US006 	Visualizar un video del producto  	Como visitante, quiero visualizar un video del producto, para entender cómo funciona de manera visual.	Escenario 1: Dado que un visitante accede al sitio web, Cuando navega a la sección del video, Entonces se muestra un video incrustado que se reproduce sin errores. Escenario 2: Dado que un visitante visualiza el video, Cuando lo reproduce, Entonces el video tiene una duración máxima de 2 minutos. Escenario 3: Dado que un visitante tiene una conexión lenta, Cuando carga el video, Entonces se muestra un mensaje de carga hasta que el video esté listo.	EP001
+US007 	Conocer las opciones de membresía 	Como visitante, quiero conocer las opciones de membresía, para decidir cuál se adapta a mis necesidades.	Escenario 1: Dado que un visitante accede al sitio web, Cuando navega a la sección de membresías, Entonces se muestran al menos dos opciones de membresía con precios y beneficios. Escenario 2: Dado que un visitante visualiza las membresías, Cuando selecciona una opción, Entonces se destacan los beneficios exclusivos de esa membresía. Escenario 3: Dado que un visitante cambia el idioma, Cuando visualiza las membresías, Entonces las descripciones se muestran en el idioma seleccionado.	EP001
+US008 	Enviar un mensaje al equipo Horizon 	Como visitante, quiero enviar un mensaje al equipo Horizon, para resolver dudas o enviar comentarios.	Escenario 1: Dado que un visitante accede al formulario de contacto, Cuando completa y envía el formulario con datos válidos, Entonces recibe una confirmación de envío exitoso. Escenario 2: Dado que un visitante envía un formulario incompleto, Cuando intenta enviarlo, Entonces se muestra un mensaje de error indicando los campos requeridos. Escenario 3: Dado que un visitante envía un formulario, Cuando el envío es exitoso, Entonces el equipo recibe el mensaje en un sistema backend.	EP001
+US009 	Contactar al equipo de Horizon 	Como visitante, quiero contactar al equipo de Horizon, para obtener soporte o información adicional.	Escenario 1: Dado que un visitante accede a la sección de contacto, Cuando visualiza la información, Entonces se muestran al menos dos métodos de contacto (correo y teléfono). Escenario 2: Dado que un visitante selecciona un método de contacto, Cuando interactúa con él, Entonces se abre la aplicación correspondiente (correo o llamada). Escenario 3: Dado que un visitante cambia el idioma, Cuando visualiza la sección de contacto, Entonces la información se muestra en el idioma seleccionado.	EP001
+US010 	Acceder a plataforma de descarga 	Como visitante, quiero acceder a una plataforma de descarga, para obtener recursos o aplicaciones del proyecto.	Escenario 1: Dado que un visitante accede al sitio web, Cuando navega a la sección de descargas, Entonces se muestra un enlace funcional a la plataforma de descarga. Escenario 2: Dado que un visitante no está autenticado, Cuando intenta acceder a la descarga, Entonces se le solicita iniciar sesión o registrarse. Escenario 3: Dado que un visitante está autenticado, Cuando accede a la plataforma, Entonces puede descargar los recursos sin errores.	EP001
+US011 	Conocer testimonios de usuarios 	Como visitante, quiero conocer testimonios de usuarios, para evaluar la credibilidad del proyecto.	Escenario 1: Dado que un visitante accede al sitio web, Cuando navega a la sección de testimonios, Entonces se muestran al menos tres testimonios con nombre y comentario. Escenario 2: Dado que un visitante visualiza los testimonios, Cuando revisa la información, Entonces los testimonios son auténticos y no genéricos. Escenario 3: Dado que un visitante cambia el idioma, Cuando visualiza los testimonios, Entonces los comentarios se muestran en el idioma seleccionado.	EP001
+US012 	Visualizar información útil en el footer 	Como visitante, quiero visualizar información útil en el footer, para acceder rápidamente a enlaces importantes.	Escenario 1: Dado que un visitante accede al sitio web, Cuando visualiza el footer, Entonces se muestran enlaces a políticas, contacto y redes sociales. Escenario 2: Dado que un visitante interactúa con un enlace del footer, Cuando lo selecciona, Entonces se redirige a la página correspondiente sin errores. Escenario 3: Dado que un visitante cambia el idioma, Cuando visualiza el footer, Entonces la información se muestra en el idioma seleccionado.	EP001
+US013 	Implementar diseño responsivo 	Como visitante, quiero que el sitio web sea responsivo, para navegar cómodamente desde cualquier dispositivo.	Escenario 1: Dado que un visitante accede al sitio desde un dispositivo móvil, Cuando navega por las secciones, Entonces el contenido se adapta al tamaño de la pantalla sin errores. Escenario 2: Dado que un visitante accede desde una tablet, Cuando visualiza el sitio, Entonces los elementos se reorganizan para una experiencia óptima. Escenario 3: Dado que un visitante accede desde un escritorio, Cuando navega, Entonces el diseño aprovecha el espacio disponible sin distorsiones.	EP001
+US014 	Cambiar el idioma de la página 	Como visitante, quiero cambiar el idioma de la página, para navegar en mi idioma preferido.	Escenario 1: Dado que un visitante accede al sitio web, Cuando selecciona un idioma disponible, Entonces todo el contenido se muestra en el idioma elegido. Escenario 2: Dado que un visitante cambia el idioma, Cuando navega por las secciones, Entonces no se muestran textos en el idioma anterior. Escenario 3: Dado que un visitante selecciona un idioma no disponible, Cuando intenta cambiarlo, Entonces se muestra un mensaje indicando los idiomas soportados.	EP001
+US015	Registrar usuario	Como usuario nuevo, quiero registrarme  para acceder de manera segura a las funcionalidades de gestión de proyectos. 	Escenario 1: Registro exitoso 
+
+Dado que el usuario ingresa a la página de registro en la aplicación web, 
+
+Cuando complete todos los campos obligatorios con datos válidos y pulse el botón "Registrar", 
+
+Entonces el sistema deberá crear la cuenta y mostrar un mensaje de confirmación de registro exitoso. 
+
+Escenario 2: Registro con datos incompletos 
+
+Dado que el usuario está en el formulario de registro en la aplicación web, 
+
+Cuando deje campos obligatorios vacíos e intente enviar el formulario, 
+
+Entonces el sistema deberá mostrar mensajes de error indicando los campos que faltan por completar. 
+
+Escenario 3: Registro con datos inválidos  
+
+Dado que el usuario está registrándose en la aplicación web, 
+
+Cuando ingrese datos inválidos (ejemplo: correo con formato incorrecto o contraseña débil), 
+
+Entonces el sistema deberá rechazar el registro y mostrar mensajes de validación correspondientes.  
+
+Escenario 4: Registro con usuario ya existente 
+
+Dado que el usuario intenta registrarse en la aplicación web, 
+
+Cuando utilice un correo electrónico que ya esté asociado a una cuenta, 
+
+Entonces el sistema deberá impedir el registro y notificar que el correo ya está en uso.	EP002
+US016	Iniciar sesión	Como usuario registrado, quiero iniciar sesión para acceder a mi cuenta y gestionar mis proyectos. 	Escenario 1: Inicio de sesión exitoso
+
+Dado que el usuario se encuentra en la página de inicio de sesión de la aplicación web,
+
+Cuando ingrese credenciales válidas (correo y contraseña correctos) y pulse en el botón "Iniciar sesión",
+
+Entonces el sistema deberá autenticar al usuario y redirigirlo al panel principal de la aplicación.
+
+Escenario 2: Credenciales inválidas
+
+Dado que el usuario se encuentra en la página de inicio de sesión de la aplicación web,
+
+Cuando ingrese credenciales incorrectas (correo o contraseña inválidos),
+
+Entonces el sistema deberá rechazar el acceso y mostrar un mensaje de error indicando que los datos no son correctos.
+
+Escenario 3: Campos obligatorios vacíos
+
+Dado que el usuario se encuentra en el formulario de inicio de sesión,
+
+Cuando intente iniciar sesión dejando el correo o la contraseña en blanco,
+
+Entonces el sistema deberá mostrar un mensaje de validación solicitando completar los campos requeridos.
+
+Escenario 4: Usuario no registrado
+
+Dado que el usuario se encuentra en la página de inicio de sesión,
+
+Cuando intente acceder con un correo que no esté registrado en la base de datos,
+
+Entonces el sistema deberá rechazar el acceso y mostrar un mensaje indicando que no existe una cuenta asociada a ese correo.	EP002
+US017	Recperar contraseña	Como usuario, quiero restablecer mi contraseña para recuperar el acceso a mi cuenta en caso de olvido. 	Escenario 1: Solicitud de restablecimiento exitosa
+
+Dado que el usuario está en la página de inicio de sesión,
+
+Cuando seleccione la opción "¿Olvidaste tu contraseña?", ingrese un correo válido registrado y confirme la solicitud,
+
+Entonces el sistema deberá enviar un enlace de restablecimiento de contraseña al correo proporcionado.
+
+Escenario 2: Correo no registrado
+
+Dado que el usuario selecciona la opción "¿Olvidaste tu contraseña?",
+
+Cuando ingrese un correo electrónico que no esté asociado a ninguna cuenta,
+
+Entonces el sistema deberá rechazar la solicitud y mostrar un mensaje indicando que no existe una cuenta con ese correo.
+
+Escenario 3: Campos vacíos
+
+Dado que el usuario intenta restablecer su contraseña,
+
+Cuando no ingrese ningún correo electrónico y pulse en "Enviar",
+
+Entonces el sistema deberá mostrar un mensaje de validación solicitando completar el campo de correo.
+
+Escenario 4: Restablecimiento exitoso
+
+Dado que el usuario recibió el correo con el enlace de restablecimiento,
+
+Cuando acceda al enlace, ingrese una nueva contraseña válida y confirme el cambio,
+
+Entonces el sistema deberá actualizar la contraseña y permitir que el usuario inicie sesión con la nueva credencial.	EP002
+US018	Cerrar Sesión	Como usuario, quiero cerrar sesión  para proteger mis datos y evitar accesos no autorizados. 	Escenario 1: Cierre de sesión exitoso
+
+Dado que el usuario ha iniciado sesión en la aplicación web,
+
+Cuando seleccione la opción "Cerrar sesión" en el menú de usuario,
+
+Entonces el sistema deberá finalizar la sesión y redirigir al usuario a la página de inicio de sesión.
+
+Escenario 2: Acceso bloqueado tras cierre de sesión
+
+Dado que el usuario cerró sesión correctamente en la aplicación web,
+
+Cuando intente acceder nuevamente a páginas internas del sistema mediante la URL directa,
+
+Entonces el sistema deberá redirigirlo automáticamente a la página de inicio de sesión para autenticarse nuevamente.
+
+Escenario 3: Cierre de sesión por inactividad
+
+Dado que el usuario ha iniciado sesión en la aplicación web,
+
+Cuando permanezca inactivo durante un tiempo prolongado definido por políticas de seguridad,
+
+Entonces el sistema deberá cerrar la sesión automáticamente y mostrar un mensaje indicando que la sesión expiró.	EP002
+TS019 	Crear cuenta de usuario mediante RESTful API	Como desarrollador, quiero implementar el endpoint POST /api/users/sign-in para autenticar usuarios y emitir un JWT firmado, para permitir sesiones seguras.	Escenario 1: Registro exitoso
+
+Dado que un usuario envía una petición POST /users con datos válidos (nombre, correo y contraseña),
+
+Cuando la API procesa la solicitud,
+
+Entonces debe devolver 201 Created con los datos del usuario creado (sin exponer la contraseña).
+
+Escenario 2: Datos inválidos
+
+Dado que un usuario envía una petición POST /users con datos incompletos o inválidos,
+
+Cuando la API procesa la solicitud,
+
+Entonces debe devolver 400 Bad Request con un mensaje de error claro.
+
+Escenario 3: Correo ya registrado
+
+Dado que un usuario intenta registrarse con un correo existente en el sistema,
+
+Cuando la API procesa la solicitud,
+
+Entonces debe devolver 409 Conflict con un mensaje que indique que el correo ya está en uso.	EP002
+TS020	Implementar endpoint POST de autenticación con JWT	Como desarrollador, quiero implementar el endpoint POST /api/users/sign-in para autenticar usuarios y emitir un JWT firmado, para permitir sesiones seguras.	Escenario 1: Autenticación exitosa
+
+Dado que un usuario envía una petición POST /auth/login con correo y contraseña correctos,
+
+Cuando la API procesa la solicitud,
+
+Entonces debe devolver 200 OK con el token JWT y los datos básicos del usuario.
+
+Escenario 2: Credenciales incorrectas
+
+Dado que un usuario envía una petición POST /auth/login con correo o contraseña incorrectos,
+
+Cuando la API procesa la solicitud,
+
+Entonces debe devolver 401 Unauthorized con un mensaje de error.
+
+Escenario 3: Token con expiración
+
+Dado que el sistema genera un JWT,
+
+Cuando la API lo entrega al usuario,
+
+Entonces el token debe incluir una fecha de expiración configurada.	EP002
+US021	Crear perfil	Como visitante, quiero crear un perfil, para acceder a las funcionalidades personalizadas de la plataforma.	Escenario 1: Dado que un visitante accede al formulario de registro, Cuando completa y envía el formulario con datos válidos (nombre, correo, contraseña), Entonces recibe una confirmación de creación exitosa y puede iniciar sesión. Escenario 2: Dado que un visitante envía un formulario con un correo ya registrado, Cuando intenta crear el perfil, Entonces recibe un mensaje de error indicando que el correo ya está en uso. Escenario 3: Dado que un visitante envía un formulario incompleto, Cuando intenta enviarlo, Entonces recibe un mensaje de error indicando los campos requeridos.	EP003
+US022	Editar datos de perfil	Como usuario autenticado, quiero editar los datos de mi perfil, para mantener mi información actualizada.	Escenario 1: Dado que un usuario autenticado accede a la sección de edición de perfil, Cuando actualiza los datos válidos (nombre, correo, contraseña), Entonces los cambios se guardan correctamente y se refleja la nueva información. Escenario 2: Dado que un usuario autenticado intenta actualizar con un correo ya registrado por otro usuario, Cuando envía los cambios, Entonces recibe un mensaje de error indicando que el correo ya está en uso. Escenario 3: Dado que un usuario autenticado envía datos inválidos (como un correo sin formato correcto), Cuando intenta guardar, Entonces recibe un mensaje de error especificando el problema.	EP003
+US023	Visualizar perfil de usuario	Como usuario autenticado, quiero visualizar mi perfil, para verificar mi información registrada.	Escenario 1: Dado que un usuario autenticado accede a la sección de perfil, Cuando visualiza la información, Entonces se muestran los datos actuales (nombre, correo, fecha de registro) correctamente. Escenario 2: Dado que un usuario autenticado cambia el idioma, Cuando visualiza su perfil, Entonces la información se muestra en el idioma seleccionado. Escenario 3: Dado que un usuario no autenticado intenta acceder a la sección de perfil, Cuando lo intenta, Entonces es redirigido a la página de inicio de sesión.	EP003
+US024	Recibir notificaciones de cambios en perfil	Como usuario autenticado, quiero recibir notificaciones de cambios en mi perfil, para estar informado sobre actualizaciones realizadas.	Escenario 1: Dado que un usuario autenticado edita su perfil, Cuando los cambios se guardan correctamente, Entonces recibe una notificación confirmando la actualización. Escenario 2: Dado que un usuario autenticado cambia su contraseña, Cuando el cambio se completa, Entonces recibe una notificación específica sobre el cambio de contraseña. Escenario 3: Dado que un usuario autenticado tiene las notificaciones desactivadas, Cuando edita su perfil, Entonces no recibe ninguna notificación.	EP003
+US025	Acceder a centro de notificaciones	Como usuario autenticado, quiero acceder a un centro de notificaciones, para revisar todas mis notificaciones en un solo lugar.	Escenario 1: Dado que un usuario autenticado accede al centro de notificaciones, Cuando visualiza la lista, Entonces se muestran todas las notificaciones recientes ordenadas por fecha. Escenario 2: Dado que un usuario autenticado accede al centro de notificaciones, Cuando no hay notificaciones nuevas, Entonces se muestra un mensaje indicando que no hay notificaciones. Escenario 3: Dado que un usuario autenticado cambia el idioma, Cuando accede al centro de notificaciones, Entonces las notificaciones se muestran en el idioma seleccionado.	EP003
+US026	Visualizar notificaciones de actividad por proyecto	Como usuario autenticado, quiero visualizar notificaciones de actividad por proyecto, para estar al tanto de las actualizaciones relevantes.	Escenario 1: Dado que un usuario autenticado participa en un proyecto, Cuando se genera una actividad relevante (como una nueva tarea asignada), Entonces recibe una notificación específica del proyecto. Escenario 2: Dado que un usuario autenticado visualiza las notificaciones, Cuando filtra por proyecto, Entonces solo se muestran las notificaciones relacionadas con ese proyecto. Escenario 3: Dado que un usuario autenticado tiene las notificaciones de proyectos desactivadas, Cuando se genera una actividad, Entonces no recibe notificaciones relacionadas.	EP003
+US027	Gestionar preferencia de vista de notificaciones 	Como usuario autenticado, quiero gestionar mis preferencias de vista de notificaciones, para personalizar cómo y cuándo las recibo.	Escenario 1: Dado que un usuario autenticado accede a la configuración de notificaciones, Cuando selecciona recibir notificaciones por correo, Entonces las notificaciones se envían al correo registrado. Escenario 2: Dado que un usuario autenticado desactiva las notificaciones push, Cuando se genera una actividad, Entonces no recibe notificaciones push en la plataforma. Escenario 3: Dado que un usuario autenticado guarda cambios en las preferencias, Cuando visualiza la configuración, Entonces los cambios se reflejan correctamente.	EP003
+US028	Eliminar cuenta	Como usuario autenticado, quiero eliminar mi cuenta, para retirar mi información de la plataforma.	Escenario 1: Dado que un usuario autenticado accede a la opción de eliminar cuenta, Cuando confirma la eliminación, Entonces la cuenta se elimina y no puede iniciar sesión nuevamente. Escenario 2: Dado que un usuario autenticado intenta eliminar su cuenta sin confirmar, Cuando envía la solicitud, Entonces recibe un mensaje solicitando confirmación. Escenario 3: Dado que un usuario autenticado elimina su cuenta, Cuando el proceso se completa, Entonces recibe una notificación confirmando la eliminación.	EP003
+US029	Crear Hoja de vida	Como usuario autenticado, quiero crear una hoja de vida, para presentarla a oportunidades laborales dentro de la plataforma.	Escenario 1: Dado que un usuario autenticado accede al formulario de hoja de vida, Cuando completa y envía los datos válidos (experiencia, educación, habilidades), Entonces la hoja de vida se genera correctamente. Escenario 2: Dado que un usuario autenticado envía un formulario incompleto, Cuando intenta guardarlo, Entonces recibe un mensaje de error indicando los campos requeridos. Escenario 3: Dado que un usuario autenticado genera una hoja de vida, Cuando la visualiza, Entonces se muestra en un formato profesional y descargable.	EP003
+TS030	Implementar un endpoint POST para crear un perfil	Como desarrollador, quiero implementar un endpoint POST para crear un perfil, para permitir el registro de usuarios desde aplicaciones externas.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/profiles con un cuerpo JSON válido (nombre, correo, contraseña), Cuando la solicitud es procesada, Entonces recibe un código 201 y un mensaje de confirmación. Escenario 2: Dado que un desarrollador envía una solicitud POST con un correo ya registrado, Cuando la solicitud es procesada, Entonces recibe un error 409 con mensaje "Correo ya registrado". Escenario 3: Dado que un desarrollador envía una solicitud POST con datos incompletos, Cuando la solicitud es procesada, Entonces recibe un error 400 con mensaje "Datos incompletos".	EP003
+TS031	Implementar un endpoint PUT para editar perfil	Como desarrollador, quiero implementar un endpoint PUT para editar un perfil, para permitir la actualización de datos desde aplicaciones externas.	Escenario 1: Dado que un desarrollador envía una solicitud PUT a /api/profiles/{id} con un token válido y datos válidos, Cuando la solicitud es procesada, Entonces recibe un código 200 y un mensaje de confirmación. Escenario 2: Dado que un desarrollador envía una solicitud PUT sin token, Cuando la solicitud es procesada, Entonces recibe un error 401 con mensaje "Autenticación requerida". Escenario 3: Dado que un desarrollador envía una solicitud PUT con un correo ya registrado por otro usuario, Cuando la solicitud es procesada, Entonces recibe un error 409 con mensaje "Correo ya registrado".	EP003
+TS032	Implementar un endpoint DELETE para eliminar cuenta	Como desarrollador, quiero implementar un endpoint DELETE para eliminar una cuenta, para permitir la eliminación de perfiles desde aplicaciones externas.	Escenario 1: Dado que un desarrollador envía una solicitud DELETE a /api/profiles/{id} con un token válido, Cuando la solicitud es procesada, Entonces recibe un código 204 y la cuenta se elimina. Escenario 2: Dado que un desarrollador envía una solicitud DELETE sin token, Cuando la solicitud es procesada, Entonces recibe un error 401 con mensaje "Autenticación requerida". Escenario 3: Dado que un desarrollador envía una solicitud DELETE con un ID de perfil inexistente, Cuando la solicitud es procesada, Entonces recibe un error 404 con mensaje "Perfil no encontrado".	EP003
+US033	Visualizar planes de suscripción 	Como usuario de Horizon, quiero visualizar los diferentes planes de suscripción disponibles y sus características para evaluar cuál se adapta mejor a mis necesidades y presupuesto.	Escenario 1: Visualización completa del catálogod
+Dado que soy un usuario registrado en Horizon
+Cuando accedo a la sección "Planes y Precios"
+Entonces veo una comparación clara entre Plan Gratuito y Plan Premium
+Y visualizo las características incluidas en cada plan
+Y veo los precios: "Gratuito: $0/mes" y "Premium: $12/mes"
+Y las limitaciones del plan gratuito están claramente marcadas
+Y puedo ver beneficios adicionales del plan premium
+Escenario 2: Plan actual resaltado
+Dado que tengo un plan activo
+Cuando visualizo el catálogo de planes
+Entonces mi plan actual aparece marcado como "Plan Actual"
+Y veo un indicador visual distintivo en mi plan
+Y el botón correspondiente muestra "Administrar" en lugar de "Seleccionar"	EP004
+US034	Seleccionar plan de suscripción  	Como usuario interesado en un plan premium, quiero seleccionar el plan de mi preferencia para proceder con el proceso de suscripción.	Escenario 1: Selección de plan premium
+Dado que estoy visualizando el catálogo de planes
+Y tengo plan gratuito activo
+Cuando hago clic en "Seleccionar" del Plan Premium
+Entonces veo un resumen del plan seleccionado
+Y visualizo el precio mensual: $12 USD
+Y puedo proceder al checkout con botón "Continuar al Pago"
+Y tengo opción de regresar para cambiar selección
+Escenario 2: Usuario ya tiene plan premium
+Dado que ya tengo plan premium activo
+Cuando intento seleccionar el Plan Premium
+Entonces veo mensaje "Ya tienes este plan activo"
+Y no se permite proceder al proceso de pago
+Y se me redirige a gestión de suscripción actual	EP004
+US035	Realizar pago de suscripción  	Como usuario que ha seleccionado un plan premium, quiero completar el pago de forma segura para activar mi suscripción y obtener acceso a las funcionalidades avanzadas.	Escenario 1: Pago exitoso
+Dado que he seleccionado el plan premium
+Cuando ingreso datos válidos de mi tarjeta de crédito en el checkout
+Y confirmo el pago de $12 USD
+Entonces Stripe procesa el pago exitosamente
+Y recibo confirmación "Pago procesado correctamente"
+Y mi suscripción se activa inmediatamente
+Y tengo acceso completo a funcionalidades premium
+Y recibo email de confirmación con detalles de la suscripción
+Escenario 2: Pago rechazado
+Dado que estoy procesando un pago
+Cuando la transacción es rechazada por el banco
+Entonces veo mensaje de error específico "Pago rechazado por entidad bancaria"
+Y se me sugiere verificar los datos ingresados
+Y puedo reintentar el proceso inmediatamente
+Y mi plan actual permanece sin cambios	EP004
+US036	Actualizar plan  	Como usuario con plan gratuito, quiero actualizar a plan premium para acceder a funcionalidades avanzadas como IA ilimitada y dashboards predictivos.	Escenario 1: Actualización exitosa
+Dado que tengo plan gratuito activo
+Cuando accedo a "Mi Plan" y selecciono "Actualizar a Premium"
+Entonces veo información detallada del upgrade
+Y confirmo la actualización
+Y se procesa el pago automáticamente
+Y mi plan se actualiza inmediatamente a Premium
+Y tengo acceso a todas las funcionalidades premium
+Escenario 2: Límites removidos tras upgrade
+Dado que tenía límite de 10 User Stories/mes en plan gratuito
+Cuando mi upgrade a premium se completa exitosamente
+Entonces el límite de User Stories se remueve completamente
+Y puedo generar User Stories ilimitadas
+Y tengo acceso a dashboards predictivos con ML	EP004
+US037	Revocar plan 	Como usuario premium, quiero revocar mi plan premium para volver al plan gratuito y evitar futuros cobros.	Escenario 1: Revocación exitosa
+Dado que tengo plan premium activo
+Cuando accedo a gestión de suscripción y selecciono "Revocar Plan Premium"
+Y confirmo la revocación
+Entonces mi plan se cambia inmediatamente a gratuito
+Y se aplican las limitaciones correspondientes (10 User Stories/mes)
+Y no hay cobros futuros programados
+Y recibo confirmación de la revocación
+Escenario 2: Pérdida de acceso a funciones premium
+Dado que he revocado mi plan premium
+Cuando intento acceder a dashboards predictivos
+Entonces veo mensaje "Esta función requiere Plan Premium"
+Y soy redirigido a la página de planes
+Y mantengo acceso a funcionalidades básicas	EP004
+US038	Ver historial de pagos en plataforma web 	Como usuario que ha realizado pagos, quiero consultar mi historial de transacciones desde la plataforma web para llevar control de mis gastos y descargar comprobantes.	Escenario 1: Visualización de historial completo
+Dado que he realizado al menos un pago exitoso
+Cuando accedo a "Mi Cuenta" > "Historial de Pagos" desde la web
+Entonces veo lista de todas mis transacciones ordenadas por fecha
+Y cada transacción muestra: fecha, monto, estado, método de pago
+Y puedo filtrar por rango de fechas
+Y tengo opción "Descargar PDF" para cada factura
+Escenario 2: Usuario sin historial de pagos
+Dado que nunca he realizado un pago
+Cuando accedo al historial de pagos
+Entonces veo mensaje "No tienes transacciones registradas"
+Y se me sugiere "Explorar Planes Premium"
+Y tengo acceso directo al catálogo de planes	EP004
+US039	Ver historial de pagos en plataforma móvil 	Como usuario móvil que ha realizado pagos, quiero consultar mi historial de transacciones desde la aplicación móvil para revisar mis compras en cualquier momento.	Escenario 1: Historial optimizado para móvil
+Dado que he realizado pagos y uso la app móvil
+Cuando accedo a "Perfil" > "Historial de Pagos"
+Entonces veo lista adaptada a pantalla móvil
+Y cada transacción se muestra en tarjetas compactas
+Y puedo hacer swipe para ver más detalles
+Y tengo opción de compartir factura por email
+Escenario 2: Descarga móvil de comprobantes
+Dado que estoy viendo mi historial en móvil
+Cuando selecciono una transacción específica
+Entonces puedo descargar la factura PDF
+Y el archivo se guarda en la galería del dispositivo
+Y recibo notificación "Factura descargada exitosamente"	EP004
+US040	Cancelar suscripción en plataforma web 	Como usuario premium navegando desde web, quiero cancelar mi suscripción para evitar renovaciones automáticas, manteniendo acceso hasta el final del período pagado.	Escenario 1: Cancelación exitosa desde web
+Dado que tengo suscripción premium activa
+Cuando accedo a "Mi Cuenta" > "Gestionar Suscripción" desde web
+Y selecciono "Cancelar Suscripción"
+Y confirmo la cancelación en el modal de confirmación
+Entonces recibo mensaje "Suscripción cancelada exitosamente"
+Y veo "Acceso premium hasta: [fecha fin período]"
+Y no habrá renovaciones automáticas futuras
+Escenario 2: Acceso durante período restante
+Dado que he cancelado pero el período no ha vencido
+Cuando uso funcionalidades premium
+Entonces mantengo acceso completo
+Y veo banner "Suscripción cancelada - Acceso hasta [fecha]"
+Y tengo opción "Reactivar Suscripción" disponible	EP004
+US041	Cancelar suscripción en plataforma móvil 	Como usuario premium que usa la app móvil, quiero cancelar mi suscripción desde el dispositivo móvil con la misma facilidad que desde web.	Escenario 1: Cancelación móvil optimizada
+Dado que tengo suscripción premium y uso app móvil
+Cuando accedo a "Perfil" > "Suscripción"
+Y toco "Cancelar Suscripción"
+Y confirmo en el diálogo de cancelación
+Entonces la suscripción se cancela exitosamente
+Y veo notificación push "Suscripción cancelada"
+Y el estado se actualiza inmediatamente en la app
+Escenario 2: Interfaz adaptada a móvil
+Dado que estoy cancelando desde móvil
+Cuando accedo al proceso de cancelación
+Entonces veo interfaz optimizada para touch
+Y los botones son de tamaño adecuado para dedos
+Y la confirmación usa diálogos nativos del sistema
+Y recibo feedback haptic al completar la acción	EP004
+TS042	Implementar Endpoint GET para Visualizar Planes 	Como desarrollador del sistema, necesito implementar un endpoint GET que devuelva la información de todos los planes de suscripción disponibles para mostrarlos en el frontend.	Escenario 1: Endpoint exitoso
+Dado que el sistema está operativo
+Cuando se realiza GET /api/v1/subscription-plans
+Entonces se devuelve status 200 OK
+Y el response incluye array con planes disponibles
+Y cada plan contiene: id, name, price, features, limitations
+Y el tiempo de respuesta es menor a 1 segundo
+Escenario 2: Error del servidor
+Dado que existe un problema interno del sistema
+Cuando se realiza GET /api/v1/subscription-plans
+Entonces se devuelve status 500 Internal Server Error
+Y se incluye mensaje de error genérico
+Y se registra el error en logs del sistema	EP004
+TS043	Implementar Endpoint POST para Seleccionar Plan 	Como desarrollador, necesito implementar un endpoint POST que permita a los usuarios seleccionar un plan específico antes de proceder al pago.	Escenario 1: Selección válida
+Dado que el usuario está autenticado
+Cuando se realiza POST /api/v1/subscription-plans/select con plan_id válido
+Entonces se devuelve status 201 Created
+Y se crea sesión de selección temporal
+Y el response incluye detalles del plan seleccionado
+Y se genera token de sesión para checkout
+Escenario 2: Plan inválido
+Dado que se envía un plan_id que no existe
+Cuando se realiza POST /api/v1/subscription-plans/select
+Entonces se devuelve status 404 Not Found
+Y se incluye mensaje "Plan no encontrado"
+Y no se crea sesión de selección
+Escenario 3: Usuario no autenticado
+Dado que no se proporciona token de autenticación válido
+Cuando se realiza POST /api/v1/subscription-plans/select
+Entonces se devuelve status 401 Unauthorized
+Y se incluye mensaje "Token de autenticación requerido"	EP004
+TS044	Implementar Endpoint POST para Realizar Pago con Stripe 	Como desarrollador, necesito implementar la integración con Stripe para procesar pagos de suscripciones de forma segura.	Escenario 1: Pago exitoso
+Dado que el usuario tiene una sesión de checkout válida
+Cuando se realiza POST /api/v1/payments/process con payment_method de Stripe
+Entonces se procesa el pago usando Stripe API
+Y se devuelve status 200 OK con payment_intent confirmado
+Y se actualiza la suscripción del usuario en base de datos
+Y se envía webhook de confirmación
+Escenario 2: Pago rechazado por Stripe
+Dado que Stripe rechaza el pago por fondos insuficientes
+Cuando se realiza POST /api/v1/payments/process
+Entonces se devuelve status 402 Payment Required
+Y se incluye mensaje específico del error de Stripe
+Y no se actualiza la suscripción del usuario
+Escenario 3: Error de conexión con Stripe
+Dado que no hay conexión disponible con Stripe API
+Cuando se realiza POST /api/v1/payments/process
+Entonces se devuelve status 503 Service Unavailable
+Y se incluye mensaje "Servicio de pagos temporalmente no disponible"
+Y se registra el error para monitoreo	EP004
+TS045	Implementar Endpoint PUT para Upgrade de Plan 	Como desarrollador, necesito implementar un endpoint PUT que permita actualizar el plan de suscripción de un usuario de gratuito a premium.	Escenario 1: Upgrade exitoso
+Dado que el usuario tiene plan gratuito
+Cuando se realiza PUT /api/v1/users/{id}/subscription/upgrade
+Entonces se actualiza el plan a premium en base de datos
+Y se devuelve status 200 OK
+Y se actualizan los límites de funcionalidades
+Y se registra el cambio en audit log
+Escenario 2: Usuario ya tiene plan premium
+Dado que el usuario ya tiene plan premium activo
+Cuando se realiza PUT /api/v1/users/{id}/subscription/upgrade
+Entonces se devuelve status 409 Conflict
+Y se incluye mensaje "Usuario ya tiene plan premium"
+Y no se realizan cambios en la base de datos
+Escenario 3: Usuario inexistente
+Dado que se proporciona un ID de usuario no registrado
+Cuando se realiza PUT /api/v1/users/{id}/subscription/upgrade
+Entonces se devuelve status 404 Not Found
+Y se incluye mensaje "Usuario no encontrado"	EP004
+TS046	Implementar Endpoint PUT para Revocar Plan 	Como desarrollador, necesito implementar un endpoint PUT que permita revocar un plan premium y volver al plan gratuito.	Escenario 1: Revocación exitosa
+Dado que el usuario tiene plan premium
+Cuando se realiza PUT /api/v1/users/{id}/subscription/revoke
+Entonces se actualiza el plan a gratuito en base de datos
+Y se aplican limitaciones correspondientes
+Y se devuelve status 200 OK
+Y se cancela renovación automática en Stripe
+Escenario 2: Usuario ya tiene plan gratuito
+Dado que el usuario ya tiene plan gratuito
+Cuando se realiza PUT /api/v1/users/{id}/subscription/revoke
+Entonces se devuelve status 409 Conflict
+Y se incluye mensaje "Usuario ya tiene plan gratuito"
+Y no se realizan cambios
+Escenario 3: Error al cancelar en Stripe
+Dado que falla la cancelación en Stripe
+Cuando se realiza PUT /api/v1/users/{id}/subscription/revoke
+Entonces se devuelve status 502 Bad Gateway
+Y se incluye mensaje "Error al procesar cancelación"
+Y se registra el error para seguimiento manual	EP004
+TS047	Implementar Endpoint GET para Ver Historial de Pagos 	Como desarrollador, necesito implementar un endpoint GET que devuelva el historial completo de pagos de un usuario.	Escenario 1: Historial con transacciones
+Dado que el usuario está autenticado y tiene historial de pagos
+Cuando se realiza GET /api/v1/users/{id}/payments/history
+Entonces se devuelve status 200 OK
+Y el response incluye array con todas las transacciones del usuario
+Y cada transacción contiene: id, date, amount, status, invoice_url
+Y se admiten parámetros de paginación y filtros por fecha
+Escenario 2: Usuario sin historial
+Dado que el usuario no tiene transacciones registradas
+Cuando se realiza GET /api/v1/users/{id}/payments/history
+Entonces se devuelve status 204 No Content
+Y se incluye mensaje "No hay transacciones registradas"
+Escenario 3: Usuario no autorizado
+Dado que el token JWT no corresponde al usuario solicitado
+Cuando se realiza GET /api/v1/users/{id}/payments/history
+Entonces se devuelve status 403 Forbidden
+Y se incluye mensaje "No autorizado para ver este historial"	EP004
+TS048	Implementar Endpoint DELETE para Cancelar Suscripción 	Como desarrollador, necesito implementar un endpoint DELETE que permita cancelar una suscripción activa, manteniendo acceso hasta el final del período pagado.	Escenario 1: Cancelación exitosa
+Dado que el usuario tiene suscripción activa
+Cuando se realiza DELETE /api/v1/users/{id}/subscription
+Entonces se marca la suscripción como cancelada en base de datos
+Y se programa downgrade automático para fin de período
+Y se devuelve status 200 OK con fecha de fin de acceso
+Y se cancela renovación automática en Stripe
+Y se envía notificación de cancelación al usuario
+Escenario 2: Usuario sin suscripción activa
+Dado que el usuario no tiene suscripción premium activa
+Cuando se realiza DELETE /api/v1/users/{id}/subscription
+Entonces se devuelve status 404 Not Found
+Y se incluye mensaje "No hay suscripción activa para cancelar"
+Escenario 3: Error en cancelación de Stripe
+Dado que falla la cancelación en Stripe
+Cuando se realiza DELETE /api/v1/users/{id}/subscription
+Entonces se devuelve status 502 Bad Gateway
+Y se incluye mensaje "Error al cancelar suscripción en procesador de pagos"
+Y se registra para resolución manual	EP004
+US049	Crear Proyecto	Como usuario, quiero crear proyectos para organizar y dar inicio a nuevas iniciativas de manera estructurada.	Escenario 1: Creación exitosa de un proyecto
+
+Dado que el usuario se encuentra en la vista de creación de proyectos y ha completado los campos obligatorios (nombre del proyecto, descripción y fecha de inicio).
+
+Cuando presione el botón de "Crear proyecto".
+
+Entonces el sistema debe guardar el proyecto en la base de datos y mostrarlo inmediatamente en la lista de proyectos.
+
+Escenario 2: Validación de campos obligatorios
+
+Dado que el usuario se encuentra en la vista de creación de proyectos pero no completa los campos obligatorios.
+
+Cuando presione el botón de "Crear proyecto".
+
+Entonces el sistema debe mostrar un mensaje de error indicando qué campos deben ser completados.	EP005
+US050	Editar Proyecto	Como usuario, quiero modificar proyectos para actualizar información y mantenerlos alineados con los cambios de alcance.	Ecenario 1: Modificación exitosa de un proyecto
+
+Dado que el usuario accede a un proyecto existente y edita campos válidos (como nombre, descripción o fechas).
+
+Cuando presione el botón de "Guardar cambios".
+
+Entonces el sistema debe actualizar los datos en la base de datos y mostrar la versión actualizada del proyecto en la lista.
+
+Escenario 2: Validación de campos editados
+
+Dado que el usuario intenta modificar un proyecto pero deja campos obligatorios en blanco o ingresa datos inválidos (por ejemplo, fecha de fin anterior a la fecha de inicio).
+
+Cuando presione el botón de "Guardar cambios".
+
+Entonces el sistema debe mostrar un mensaje de error indicando la inconsistencia o falta de datos.	EP005
+US051	Visualizar Proyecto	Como usuario, quiero visualizar proyectos para tener un panorama claro de las iniciativas activas.	Escenario 1: Visualización de proyectos disponibles
+
+Dado que el usuario accede a la sección de proyectos en la aplicación web.
+
+Cuando el sistema cargue la información de los proyectos registrados.
+
+Entonces el usuario debe poder ver la lista de proyectos con su nombre, estado y fecha de creación.
+
+Escenario 2: Proyecto sin información registrada
+
+Dado que el usuario accede a la sección de proyectos.
+
+Cuando no existan proyectos registrados en la aplicación.
+
+Entonces el sistema debe mostrar un mensaje indicando que no hay proyectos disponibles.	EP005
+US052	Eliminar Proyecto	Como usuario, quiero eliminar proyectos para mantener mi espacio de trabajo libre de información obsoleta o innecesaria.	Escenario 1: Eliminación exitosa de un proyecto
+
+Dado que el usuario selecciona un proyecto existente en la aplicación web.
+
+Cuando presione el botón de "Eliminar" y confirme la acción en el mensaje de confirmación.
+
+Entonces el sistema debe eliminar el proyecto de la base de datos y actualizar la lista de proyectos para que ya no aparezca.
+
+Escenario 2: Cancelación de la eliminación
+
+Dado que el usuario selecciona un proyecto para eliminar.
+
+Cuando presione el botón de "Eliminar" pero cancele la acción en el mensaje de confirmación.
+
+Entonces el sistema debe mantener el proyecto en la lista sin realizar ningún cambio.	EP005
+US053	Visualizar cartera de proyectos	Como usuario, quiero visualizar proyectos para tener un panorama claro de las iniciativas activas.	Escenario 1: Visualización de proyectos disponibles
+
+Dado que el usuario accede a la sección de proyectos en la aplicación web.
+
+Cuando el sistema cargue la información de los proyectos registrados.
+
+Entonces el usuario debe poder ver la lista de proyectos con su nombre, estado y fecha de creación.
+
+Escenario 2: Proyecto sin información registrada
+
+Dado que el usuario accede a la sección de proyectos.
+
+Cuando no existan proyectos registrados en la aplicación.
+
+Entonces el sistema debe mostrar un mensaje indicando que no hay proyectos disponibles.	EP005
+US054	Filtrar proyectos  	Como usuario, quiero filtrar proyectos para localizar rápidamente los que necesito revisar.	Escenario 1: Filtrado exitoso de proyectos
+
+Dado que el usuario se encuentra en la sección de proyectos.
+
+Cuando aplique un filtro por nombre, fecha de creación o estado del proyecto.
+
+Entonces el sistema debe mostrar únicamente los proyectos que cumplan con los criterios seleccionados.
+
+Escenario 2: Filtro sin coincidencias
+
+Dado que el usuario aplica un filtro en la sección de proyectos.
+
+Cuando no existan proyectos que coincidan con los criterios de búsqueda.
+
+Entonces el sistema debe mostrar un mensaje indicando que no se encontraron resultados.	EP005
+US055	Buscar proyectos	Como usuario, quiero buscar proyectos por nombre, descripción o etiquetas, para encontrar rápidamente los proyectos en los que participo o puedo unirme.	Escenario 1: Búsqueda exitosa por nombre
+
+Dado que el usuario está en la sección de proyectos,
+Cuando ingresa el nombre completo o parcial de un proyecto en el buscador,
+Entonces el sistema deberá mostrar los proyectos que coincidan con el término ingresado.
+
+Escenario 2: Búsqueda sin resultados
+
+Dado que el usuario está en la sección de proyectos,
+Cuando ingresa un término que no coincide con ningún proyecto,
+Entonces el sistema deberá mostrar un mensaje indicando que no se encontraron proyectos.	EP005
+US056	Invitar miembros de equipo a un proyecto	Como usuario administrador del proyecto, quiero invitar nuevos miembros al equipo, para que puedan colaborar y participar en el proyecto.	Escenario 1: Invitación exitosa
+
+Dado que el usuario es administrador del proyecto,
+Cuando envía una invitación a un correo válido que no pertenece al proyecto,
+Entonces el sistema deberá registrar la invitación y notificar al usuario invitado.
+
+Escenario 2: Invitación a un usuario ya miembro
+
+Dado que el usuario es administrador del proyecto,
+Cuando intenta invitar a un usuario que ya es miembro del proyecto,
+Entonces el sistema deberá bloquear la acción y mostrar un mensaje indicando que el usuario ya pertenece al proyecto.
+
+Escenario 3: Invitación con correo inválido
+
+Dado que el usuario es administrador del proyecto,
+Cuando ingresa un correo con formato inválido,
+Entonces el sistema deberá rechazar la invitación y mostrar un mensaje indicando que el correo no es válido.	EP005
+US057	Gestionar permisos a invitado de proyecto	Como usuario administrador del proyecto, quiero asignar y modificar los permisos de los miembros invitados, para controlar qué acciones pueden realizar dentro del proyecto.	Escenario 1: Asignación de permisos exitosa
+
+Dado que el usuario es administrador del proyecto,
+Cuando asigna permisos específicos a un miembro invitado,
+Entonces el sistema deberá actualizar los permisos del usuario correctamente y reflejar los cambios en su rol dentro del proyecto.
+
+Escenario 2: Modificación de permisos existente
+
+Dado que el usuario es administrador del proyecto,
+Cuando cambia los permisos de un miembro invitado previamente asignado,
+Entonces el sistema deberá actualizar los permisos y notificar al miembro sobre los cambios realizados.
+
+Escenario 3: Eliminación de permisos
+
+Dado que el usuario es administrador del proyecto,
+Cuando revoca todos los permisos de un miembro invitado,
+Entonces el sistema deberá bloquear el acceso del usuario a las funciones restringidas del proyecto y reflejar el cambio en el historial.
+
+Escenario 4: Intento de gestión de permisos sin ser administrador
+
+Dado que un usuario no administrador intenta modificar permisos,
+Cuando intenta asignar, modificar o revocar permisos de un invitado,
+Entonces el sistema deberá bloquear la acción y mostrar un mensaje indicando que no tiene los permisos necesarios.	EP005
+US058	Eliminar miembro de equipo 	Como usuario, quiero eliminar miembros de un proyecto para mantener el equipo actualizado y evitar accesos innecesarios.	Escenario 1: Eliminación exitosa de un miembro del equipo
+
+Dado que el usuario tiene permisos de administrador en el proyecto.
+
+Cuando seleccione un miembro de la lista y confirme la eliminación.
+
+Entonces el sistema debe retirar al miembro de la lista y revocar su acceso al proyecto.
+
+Escenario 2: Confirmación antes de la eliminación
+
+Dado que el usuario selecciona la opción de eliminar un miembro.
+
+Cuando aparezca la ventana de confirmación.
+
+Entonces el sistema debe solicitar confirmación antes de proceder con la eliminación definitiva del miembro.	EP005
+US059	Gestionar tareas para miembros	Como usuario del proyecto, quiero asignar, actualizar y eliminar tareas para los miembros del equipo, para asegurar que todos sepan qué deben hacer y mantener el proyecto organizado.	Escenario 1: Asignación de tarea exitosa
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando asigna una tarea a un miembro con todos los campos requeridos completos y válidos,
+Entonces el sistema deberá registrar la tarea correctamente y notificar al miembro asignado.
+
+Escenario 2: Asignación de tarea con datos incompletos
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando intenta asignar una tarea dejando campos obligatorios en blanco,
+Entonces el sistema deberá mostrar un mensaje de validación indicando que los campos requeridos deben completarse.
+
+Escenario 3: Asignación de tarea a un miembro no existente
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando intenta asignar una tarea a un miembro que no forma parte del proyecto,
+Entonces el sistema deberá rechazar la asignación y mostrar un mensaje de error indicando que el miembro no existe en el proyecto.
+
+Escenario 4: Actualización de tarea existente
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando edita una tarea existente modificando su título, descripción o fecha de entrega,
+Entonces el sistema deberá actualizar la tarea correctamente y notificar al miembro asignado sobre los cambios.
+
+Escenario 5: Eliminación de tarea
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando elimina una tarea existente,
+Entonces el sistema deberá eliminar la tarea del proyecto y notificar al miembro asignado sobre la eliminación.
+
+Escenario 6: Intento de gestión de tarea sin permisos
+
+Dado que el usuario no tiene permisos para gestionar tareas en el proyecto,
+Cuando intenta crear, editar o eliminar una tarea,
+Entonces el sistema deberá bloquear la acción y mostrar un mensaje de error indicando que no tiene los permisos necesarios.Escenario 1: Asignación de tarea exitosa
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando asigna una tarea a un miembro con todos los campos requeridos completos y válidos,
+Entonces el sistema deberá registrar la tarea correctamente y notificar al miembro asignado.
+
+Escenario 2: Asignación de tarea con datos incompletos
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando intenta asignar una tarea dejando campos obligatorios en blanco,
+Entonces el sistema deberá mostrar un mensaje de validación indicando que los campos requeridos deben completarse.
+
+Escenario 3: Asignación de tarea a un miembro no existente
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando intenta asignar una tarea a un miembro que no forma parte del proyecto,
+Entonces el sistema deberá rechazar la asignación y mostrar un mensaje de error indicando que el miembro no existe en el proyecto.
+
+Escenario 4: Actualización de tarea existente
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando edita una tarea existente modificando su título, descripción o fecha de entrega,
+Entonces el sistema deberá actualizar la tarea correctamente y notificar al miembro asignado sobre los cambios.
+
+Escenario 5: Eliminación de tarea
+
+Dado que el usuario está en el proyecto y tiene permisos para gestionar tareas,
+Cuando elimina una tarea existente,
+Entonces el sistema deberá eliminar la tarea del proyecto y notificar al miembro asignado sobre la eliminación.
+
+Escenario 6: Intento de gestión de tarea sin permisos
+
+Dado que el usuario no tiene permisos para gestionar tareas en el proyecto,
+Cuando intenta crear, editar o eliminar una tarea,
+Entonces el sistema deberá bloquear la acción y mostrar un mensaje de error indicando que no tiene los permisos necesarios.	EP005
+US060	Visualizar un dashboard con los OKRs del proyecto	Como usuario del proyecto, quiero ver un dashboard con los OKRs (Objetivos y Resultados Clave) del proyecto, para monitorear el progreso y el desempeño del equipo de manera rápida y clara.	Escenario 1: Visualización exitosa del dashboard
+
+Dado que el usuario está en el proyecto y tiene acceso al dashboard,
+Cuando accede a la sección de OKRs,
+Entonces el sistema deberá mostrar todos los OKRs del proyecto con su estado actualizado.
+
+Escenario 2: Dashboard vacío
+
+Dado que el usuario está en el proyecto y no se han definido OKRs aún,
+Cuando accede al dashboard,
+Entonces el sistema deberá mostrar un mensaje indicando que no hay OKRs definidos y sugerir crearlos.
+
+Escenario 3: Visualización filtrada por objetivo
+
+Dado que el usuario está en el proyecto y tiene acceso al dashboard,
+Cuando aplica un filtro para ver OKRs de un área específica o de un miembro,
+Entonces el sistema deberá mostrar únicamente los OKRs que cumplen con el filtro aplicado.
+
+Escenario 4: Error al cargar dashboard
+
+Dado que el usuario está en el proyecto y accede al dashboard,
+Cuando ocurre un fallo en la carga de datos desde el servidor,
+Entonces el sistema deberá mostrar un mensaje de error indicando que no se pudieron cargar los OKRs y ofrecer reintentar.
+
+Escenario 5: Visualización de progreso de OKRs
+
+Dado que el usuario está en el proyecto y accede al dashboard,
+Cuando revisa un OKR específico,
+Entonces el sistema deberá mostrar el progreso porcentual, los resultados clave alcanzados y las metas pendientes.	EP005
+US061	Registrar Historial de cambios del proyecto	Como usuario del proyecto, quiero registrar todos los cambios realizados en el proyecto, para tener un seguimiento detallado de las modificaciones y decisiones tomadas.	Escenario 1: Registro exitoso de un cambio
+
+Dado que el usuario realiza una acción que modifica el proyecto,
+Cuando el sistema detecta la modificación,
+Entonces deberá registrar automáticamente el cambio en el historial con fecha, usuario y descripción de la acción.
+
+Escenario 2: Visualización del historial completo
+
+Dado que el usuario tiene permisos para consultar el historial,
+Cuando accede a la sección de historial de cambios,
+Entonces el sistema deberá mostrar todas las modificaciones realizadas en el proyecto ordenadas por fecha.
+
+Escenario 3: Filtro por tipo de cambio
+
+Dado que el usuario tiene permisos para consultar el historial,
+Cuando aplica un filtro por tipo de cambio (tarea, OKR, comentario, etc.),
+Entonces el sistema deberá mostrar únicamente los cambios que corresponden al filtro seleccionado.
+
+Escenario 4: Filtro por usuario
+
+Dado que el usuario tiene permisos para consultar el historial,
+Cuando aplica un filtro por usuario,
+Entonces el sistema deberá mostrar únicamente los cambios realizados por ese usuario específico.
+
+Escenario 5: Intento de acceso sin permisos
+
+Dado que el usuario no tiene permisos para ver el historial de cambios,
+Cuando intenta acceder a la sección de historial,
+Entonces el sistema deberá bloquear el acceso y mostrar un mensaje indicando que no tiene los permisos necesarios.
+
+Escenario 6: Error al registrar un cambio
+
+Dado que el usuario realiza una acción que modifica el proyecto,
+Cuando ocurre un fallo en el sistema al registrar el cambio,
+Entonces el sistema deberá mostrar un mensaje de error y reintentar registrar el cambio automáticamente o permitir al usuario intentarlo de nuevo.	EP005
+US062	Recibir notificaciones de cambios del proyecto	Como usuario del proyecto, quiero recibir notificaciones cuando se hagan cambios importantes en el proyecto, para estar siempre actualizado sin necesidad de revisar todo manualmente.	Escenario 1: Recepción de notificación por cambio de tarea
+
+Dado que un miembro del proyecto realiza un cambio en una tarea,
+Cuando el cambio se guarda correctamente en el sistema,
+Entonces el usuario deberá recibir una notificación indicando qué tarea fue modificada y qué cambio se realizó.
+
+Escenario 2: Recepción de notificación por actualización de OKR
+
+Dado que se actualiza un OKR del proyecto,
+Cuando el cambio se registra en el sistema,
+Entonces el usuario deberá recibir una notificación con la información del OKR actualizado y su progreso.
+
+Escenario 3: No hay notificación debido a error del sistema
+
+Dado que se realiza un cambio en el proyecto,
+Cuando ocurre un fallo en el envío de notificaciones,
+Entonces el sistema deberá registrar el fallo y notificar al usuario en cuanto se restablezca el servicio o permitir reintento.	EP005
+US063	Recibir notificaciones de invitación de un proyecto	Como usuario, quiero recibir notificaciones cuando sea invitado a un nuevo proyecto, para poder unirme a tiempo y colaborar con el equipo.	Escenario 1: Recepción de invitación exitosa
+
+Dado que un usuario es invitado a un proyecto por otro miembro,
+Cuando el sistema registra la invitación,
+Entonces el usuario deberá recibir una notificación indicando que ha sido invitado y quién lo invitó.
+
+Escenario 2: Aceptación de invitación
+
+Dado que el usuario recibe una invitación a un proyecto,
+Cuando acepta la invitación desde la notificación,
+Entonces el sistema deberá agregar al usuario al proyecto y actualizar su estado de miembro.
+
+Escenario 3: Rechazo de invitación
+
+Dado que el usuario recibe una invitación a un proyecto,
+Cuando rechaza la invitación desde la notificación,
+Entonces el sistema deberá registrar el rechazo y no incluir al usuario en el proyecto.
+
+Escenario 4: Invitación a un usuario ya miembro
+
+Dado que un usuario ya pertenece al proyecto,
+Cuando otro miembro intenta invitarlo nuevamente,
+Entonces el sistema deberá bloquear la invitación y mostrar un mensaje indicando que el usuario ya es miembro.	EP005
+US064	Visualizar un centro de notificaciones por proyecto	Como usuario del proyecto, quiero acceder a un centro de notificaciones que agrupe todas las alertas por proyecto, para consultar rápidamente todos los eventos importantes sin perder información.	Escenario 1: Visualización exitosa del centro de notificaciones
+
+Dado que el usuario tiene acceso al proyecto,
+Cuando ingresa al centro de notificaciones,
+Entonces el sistema deberá mostrar todas las notificaciones relacionadas con ese proyecto, ordenadas por fecha y tipo.
+
+Escenario 2: Error al cargar notificaciones
+
+Dado que el usuario intenta acceder al centro de notificaciones,
+Cuando ocurre un fallo en la carga de datos,
+Entonces el sistema deberá mostrar un mensaje de error e indicar al usuario que puede reintentar más tarde.	EP005
+TS065	Implementar endpoint POST para crear un proyecto	Como desarrollador, necesito crear un nuevo proyecto mediante la API, para registrar y gestionar la información del mismo en el sistema.	Escenario 1: Creación exitosa del proyecto
+
+Dado que el usuario envía una solicitud para crear un proyecto con todos los datos válidos,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá crear el proyecto y devolver un 201 Created con los datos del proyecto (sin exponer información sensible).
+
+Escenario 2: Creación con datos incompletos
+
+Dado que el usuario envía una solicitud para crear un proyecto dejando campos obligatorios en blanco,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request con un mensaje indicando que los campos requeridos no están completos.
+
+Escenario 3: Creación con datos inválidos
+
+Dado que el usuario envía una solicitud para crear un proyecto con datos en formato incorrecto (por ejemplo, caracteres no permitidos en el nombre),
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request con un mensaje indicando el error de validación.	EP005
+TS066	Implementar endpoint PUT para modificar un proyecto	Como desarrollador, necesito actualizar los datos de un proyecto existente mediante la API, para mantener la información del proyecto siempre actualizada.	Escenario 1: Modificación exitosa del proyecto
+
+Dado que el usuario envía una solicitud PUT con datos válidos de un proyecto existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá actualizar el proyecto y devolver un 200 OK con los datos actualizados.
+
+Escenario 2: Modificación con datos incompletos
+
+Dado que el usuario envía una solicitud PUT dejando campos obligatorios en blanco,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request con un mensaje indicando que los campos requeridos no están completos.
+
+Escenario 3: Modificación con datos inválidos
+
+Dado que el usuario envía una solicitud PUT con datos en formato incorrecto (por ejemplo, caracteres no permitidos en el nombre),
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request con un mensaje indicando el error de validación.
+
+Escenario 4: Proyecto no existente
+
+Dado que el usuario envía una solicitud PUT para modificar un proyecto que no existe,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el proyecto no fue encontrado.	EP005
+TS067	Implementar endpoint DELETE para eliminar un proyecto	Como desarrollador, necesito eliminar un proyecto mediante la API, para retirar del sistema aquellos proyectos que ya no son relevantes.	Escenario 1: Eliminación exitosa del proyecto
+
+Dado que el usuario envía una solicitud DELETE para un proyecto existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar el proyecto y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: Eliminación de proyecto inexistente
+
+Dado que el usuario envía una solicitud DELETE para un proyecto que no existe,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el proyecto no fue encontrado.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que el usuario intenta eliminar un proyecto sin tener los permisos necesarios,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP005
+TS068	Implementar endpoint GET para visualizar un proyecto	Como desarrollador, necesito consultar los detalles de un proyecto específico mediante la API, para revisar su información y estado.	Escenario 1: Visualización exitosa del proyecto
+
+Dado que el usuario envía una solicitud GET para un proyecto existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con los datos completos del proyecto.
+
+Escenario 2: Proyecto no existente
+
+Dado que el usuario envía una solicitud GET para un proyecto que no existe,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el proyecto no fue encontrado.	EP005
+TS069	Implementar endpoint GET para retornar todos los proyectos	Como desarrollador, necesito obtener un listado de todos los proyectos mediante la API, para visualizar los proyectos en los que participo o que están disponibles.	Escenario 1: Obtención exitosa de todos los proyectos
+
+Dado que el usuario envía una solicitud GET para listar todos los proyectos,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con un listado de todos los proyectos a los que el usuario tiene acceso.
+
+Escenario 2: Lista vacía de proyectos
+
+Dado que el usuario envía una solicitud GET y no tiene proyectos asignados,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con un mensaje indicando que no hay proyectos disponibles.	EP005
+TS070	Implementar endpoint POST para crear una invitación	Como desarrollador, necesito enviar una invitación a un miembro mediante la API, para que pueda unirse a un proyecto y colaborar en él.	Escenario 1: Creación exitosa de la invitación
+
+Dado que el usuario envía una solicitud POST con un correo válido de un miembro que no pertenece al proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá registrar la invitación y notificar al miembro invitado, devolviendo un 201 Created.
+
+Escenario 2: Invitación a un usuario ya miembro
+
+Dado que el usuario envía una solicitud POST para invitar a un miembro que ya pertenece al proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que el usuario ya es miembro del proyecto.
+
+Escenario 3: Invitación con correo inválido
+
+Dado que el usuario envía una solicitud POST con un correo en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando que el correo ingresado no es válido.	EP005
+TS071	Implementar endpoint POST para registrar miembro en un proyecto	Como desarrollador, necesito registrar a un miembro en un proyecto mediante la API, para añadirlo formalmente al equipo de trabajo.	Escenario 1: Registro exitoso del miembro
+
+Dado que el usuario envía una solicitud POST con los datos válidos de un miembro a un proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá agregar al miembro al proyecto y devolver un 201 Created con los datos del nuevo miembro registrado.
+
+Escenario 2: Miembro ya registrado
+
+Dado que el usuario intenta registrar un miembro que ya pertenece al proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que el miembro ya está registrado en el proyecto.
+
+Escenario 3: Datos inválidos o incompletos
+
+Dado que el usuario envía una solicitud POST con datos incompletos o inválidos,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los campos que faltan o son incorrectos.	EP005
+TS072	Implementar endpoint PUT para gestionar permisos de miembro	Como desarrollador, necesito modificar los permisos de un miembro en un proyecto mediante la API, para controlar su nivel de acceso y acciones.	Escenario 1: Actualización exitosa de permisos
+
+Dado que el usuario envía una solicitud PUT con permisos válidos para un miembro existente del proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá actualizar los permisos del miembro y devolver un 200 OK con los permisos actualizados.
+
+Escenario 2: Miembro no existe
+
+Dado que el usuario envía una solicitud PUT para un miembro que no pertenece al proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el miembro no fue encontrado.
+
+Escenario 3: Datos inválidos de permisos
+
+Dado que el usuario envía una solicitud PUT con permisos en formato incorrecto o inválido,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.
+
+Escenario 4: Acceso sin permisos
+
+Dado que un usuario que no es administrador intenta modificar los permisos de un miembro,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP005
+TS073	Implementar endpoint DELETE para eliminar un miembro de equipo	Como desarrollador, necesito eliminar a un miembro de un proyecto mediante la API, para restringir su acceso y removerlo del equipo.	Escenario 1: Eliminación exitosa del miembro
+
+Dado que el usuario envía una solicitud DELETE para un miembro existente del proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar al miembro del proyecto y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: Miembro no existente
+
+Dado que el usuario envía una solicitud DELETE para un miembro que no pertenece al proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el miembro no fue encontrado.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que un usuario que no tiene permisos de administrador intenta eliminar un miembro,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP005
+TS074	Implementar endpoint  POST para asignar tarea a miembro de equipo	Como desarrollador, necesito asignar una tarea a un miembro mediante la API, para distribuir responsabilidades dentro del proyecto.	Escenario 1: Asignación exitosa de la tarea
+
+Dado que el usuario envía una solicitud POST con datos válidos de la tarea y del miembro,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá asignar la tarea al miembro y devolver un 201 Created con los detalles de la tarea asignada.
+
+Escenario 2: Tarea ya asignada
+
+Dado que el usuario intenta asignar una tarea que ya está asignada al mismo miembro,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que la tarea ya fue asignada.
+
+Escenario 3: Miembro o tarea no existen
+
+Dado que el usuario envía una solicitud POST para asignar una tarea a un miembro o tarea que no existen,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que no se encontró el miembro o la tarea.
+
+Escenario 4: Datos inválidos
+
+Dado que el usuario envía una solicitud POST con datos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.	EP005
+TS075	Implementar endpoint DELETE para eliminar tarea a miembro de equipo	Como desarrollador, necesito eliminar una tarea asignada a un miembro mediante la API, para retirar o reubicar esa responsabilidad.	Escenario 1: Eliminación exitosa de la tarea
+
+Dado que el usuario envía una solicitud DELETE para una tarea asignada a un miembro existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar la asignación de la tarea y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: Tarea o miembro no existen
+
+Dado que el usuario envía una solicitud DELETE para una tarea o miembro que no existen,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que no se encontró la tarea o el miembro.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que un usuario que no tiene permisos intenta eliminar la asignación de la tarea,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP005
+US076	Planificar proyecto	Como Scrum Master, quiero planificar un proyecto con la guía del chatbot de IA, para estructurar objetivos, roles y timelines de manera eficiente.	Escenario 1: Dado que un Scrum Master inicia una sesión con el chatbot, Cuando ingresa un prompt describiendo el proyecto, Entonces el chatbot genera una estructura inicial con objetivos, roles y timeline. Escenario 2: Dado que un Scrum Master proporciona un prompt incompleto, Cuando lo envía, Entonces el chatbot solicita información adicional para completar la planificación. Escenario 3: Dado que un Scrum Master confirma la planificación generada, Cuando la guarda, Entonces el proyecto se registra en la plataforma con los datos proporcionados.	EP006
+US077	Generar backlog	Como Product Owner, quiero generar un backlog con el chatbot de IA, para organizar los requisitos del proyecto de forma automática.	Escenario 1: Dado que un Product Owner ingresa un prompt con los requisitos del proyecto, Cuando el chatbot procesa el prompt, Entonces genera un product backlog con ítems priorizados. Escenario 2: Dado que un Product Owner ingresa un prompt ambiguo, Cuando el chatbot lo procesa, Entonces solicita clarificaciones para mejorar la calidad del backlog. Escenario 3: Dado que un Product Owner guarda el backlog generado, Cuando lo revisa, Entonces los ítems cumplen con un puntaje ROUGE >85% respecto al prompt.	EP006
+US078	Generar sprints	Como Scrum Master, quiero generar sprints con el chatbot de IA, para planificar iteraciones basadas en el backlog.	Escenario 1: Dado que un Scrum Master selecciona un product backlog, Cuando solicita la generación de sprints al chatbot, Entonces se crean sprints con duración y tareas asignadas. Escenario 2: Dado que un Scrum Master proporciona un prompt con restricciones (e.g., duración de sprint), Cuando el chatbot genera los sprints, Entonces respeta las restricciones especificadas. Escenario 3: Dado que un Scrum Master guarda los sprints generados, Cuando los revisa, Entonces los sprints están alineados con el backlog y son editables.	EP006
+US079	Generar user stories	Como Product Owner, quiero generar user stories con el chatbot de IA, para detallar los requisitos del backlog de manera estructurada.	Escenario 1: Dado que un Product Owner ingresa un prompt con un ítem del backlog, Cuando el chatbot lo procesa, Entonces genera una user story en formato Como/Quiero/Para con criterios de aceptación. Escenario 2: Dado que un Product Owner ingresa un prompt inválido, Cuando el chatbot lo procesa, Entonces devuelve un mensaje solicitando un prompt más claro. Escenario 3: Dado que un Product Owner guarda una user story generada, Cuando la revisa, Entonces la user story cumple con un puntaje BLEU >85% respecto al ítem del backlog.	EP006
+US080	Generar tasks	Como Developer, quiero generar tasks con el chatbot de IA, para descomponer user stories en tareas accionables.	Escenario 1: Dado que un Developer selecciona una user story, Cuando solicita la generación de tasks al chatbot, Entonces se generan tareas específicas con descripciones claras. Escenario 2: Dado que un Developer proporciona un prompt con detalles adicionales, Cuando el chatbot genera las tareas, Entonces incluye los detalles en las descripciones. Escenario 3: Dado que un Developer guarda las tareas generadas, Cuando las revisa, Entonces las tareas están vinculadas a la user story correspondiente.	EP006
+US081	Definir objetivos del proyecto	Como Scrum Master, quiero definir objetivos del proyecto con el chatbot de IA, para alinear al equipo con los resultados esperados.	Escenario 1: Dado que un Scrum Master ingresa un prompt con la visión del proyecto, Cuando el chatbot lo procesa, Entonces genera objetivos SMART (específicos, medibles, alcanzables, relevantes, temporales). Escenario 2: Dado que un Scrum Master ingresa un prompt vago, Cuando el chatbot lo procesa, Entonces solicita clarificaciones para generar objetivos válidos. Escenario 3: Dado que un Scrum Master guarda los objetivos generados, Cuando los revisa, Entonces los objetivos son editables y visibles para el equipo.	EP006
+US082	Establecer timeline del proyecto	Como Scrum Master, quiero establecer un timeline del proyecto con el chatbot de IA, para planificar las fechas clave de entrega.	Escenario 1: Dado que un Scrum Master ingresa un prompt con la duración del proyecto, Cuando el chatbot lo procesa, Entonces genera un timeline con hitos y fechas clave. Escenario 2: Dado que un Scrum Master proporciona un timeline con conflictos (e.g., fechas imposibles), Cuando el chatbot lo procesa, Entonces sugiere ajustes para resolver los conflictos. Escenario 3: Dado que un Scrum Master guarda el timeline, Cuando lo revisa, Entonces el timeline es editable y compatible con el calendario del proyecto.	EP006
+US083	Limitar prompts/tokens por plan	Como usuario autenticado, quiero que los prompts/tokens estén limitados según mi plan, para gestionar mi acceso a las funcionalidades de IA.	Escenario 1: Dado que un usuario autenticado con plan gratuito envía prompts, Cuando alcanza el límite de 100 prompts/tokens, Entonces recibe un mensaje indicando que debe actualizar al plan Pro. Escenario 2: Dado que un usuario autenticado con plan Pro envía prompts, Cuando los envía, Entonces no enfrenta restricciones de tokens. Escenario 3: Dado que un usuario autenticado revisa su uso, Cuando accede al panel de uso, Entonces se muestra el conteo de prompts/tokens consumidos.	EP006
+US084	Visualizar historial de chatbot	Como usuario autenticado, quiero visualizar el historial de mis interacciones con el chatbot, para revisar y reutilizar prompts anteriores.	Escenario 1: Dado que un usuario autenticado accede al historial de chatbot, Cuando lo visualiza, Entonces se muestran todas las interacciones ordenadas por fecha. Escenario 2: Dado que un usuario autenticado selecciona una interacción previa, Cuando la edita, Entonces puede reutilizar el prompt para generar nuevos resultados. Escenario 3: Dado que un usuario autenticado cambia el idioma, Cuando visualiza el historial, Entonces las interacciones se muestran en el idioma seleccionado.	EP006
+US085	Sugerir asignación de tareas	Como Scrum Master, quiero que el chatbot sugiera la asignación de tareas, para optimizar la distribución basada en habilidades y carga de trabajo.	Escenario 1: Dado que un Scrum Master solicita la asignación de tareas, Cuando el chatbot procesa las hojas de vida y carga de trabajo, Entonces sugiere asignaciones basadas en embeddings de habilidades. Escenario 2: Dado que un Scrum Master no tiene hojas de vida registradas, Cuando solicita asignaciones, Entonces el chatbot solicita cargar las hojas de vida. Escenario 3: Dado que un Scrum Master guarda las asignaciones sugeridas, Cuando las revisa, Entonces las tareas están asignadas y son editables.	EP006
+US086	Generar reuniones de ceremonia en el calendario	Como Scrum Master, quiero generar reuniones de ceremonia en el calendario con el chatbot, para organizar eventos Scrum automáticamente.	Escenario 1: Dado que un Scrum Master solicita generar reuniones de ceremonia, Cuando el chatbot procesa el prompt, Entonces crea eventos (e.g., Daily Scrum, Sprint Planning) en el calendario del proyecto. Escenario 2: Dado que un Scrum Master proporciona fechas conflictivas, Cuando el chatbot procesa el prompt, Entonces sugiere horarios alternativos. Escenario 3: Dado que un Scrum Master guarda las reuniones generadas, Cuando las revisa, Entonces los eventos son visibles y editables en el calendario.	EP006
+TS087	Implementar endpoint POST para enviar prompt de planificación	Como desarrollador, quiero implementar un endpoint POST para enviar prompts de planificación, para permitir la generación de proyectos vía API.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/ai/plan-project con un token válido y un prompt válido, Cuando la solicitud es procesada, Entonces recibe un código 201 y un JSON con la estructura del proyecto. Escenario 2: Dado que un desarrollador envía una solicitud POST sin token, Cuando la solicitud es procesada, Entonces recibe un error 401 con mensaje "Autenticación requerida". Escenario 3: Dado que un desarrollador envía un prompt inválido, Cuando la solicitud es procesada, Entonces recibe un error 400 con mensaje "Prompt inválido".	EP006
+TS088	Implementar endpoint POST para generar proyecto con IA	Como desarrollador, quiero implementar un endpoint POST para generar un proyecto con IA, para automatizar la creación de proyectos desde aplicaciones externas.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/ai/generate-project con un token válido y datos válidos, Cuando la solicitud es procesada, Entonces recibe un código 201 y un JSON con objetivos, roles y timeline. Escenario 2: Dado que un desarrollador envía una solicitud POST con datos incompletos, Cuando la solicitud es procesada, Entonces recibe un error 400 con mensaje "Datos incompletos". Escenario 3: Dado que un desarrollador excede el límite de tokens en el plan gratuito, Cuando envía la solicitud, Entonces recibe un error 403 con mensaje "Límite de tokens excedido".	EP006
+TS089	Implementar endpoint POST para generar historias de usuario	Como desarrollador, quiero implementar un endpoint POST para generar historias de usuario, para automatizar la creación de user stories vía API.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/ai/generate-user-stories con un token válido y un ítem de backlog, Cuando la solicitud es procesada, Entonces recibe un código 201 y un JSON con user stories en formato Como/Quiero/Para. Escenario 2: Dado que un desarrollador envía una solicitud POST sin token, Cuando la solicitud es procesada, Entonces recibe un error 401 con mensaje "Autenticación requerida". Escenario 3: Dado que un desarrollador envía un ítem de backlog inválido, Cuando la solicitud es procesada, Entonces recibe un error 400 con mensaje "Ítem de backlog inválido".	EP006
+S090	Implementar endpoint POST para generar tasks	Como desarrollador, quiero implementar un endpoint POST para generar tasks, para automatizar la descomposición de user stories vía API.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/ai/generate-tasks con un token válido y una user story válida, Cuando la solicitud es procesada, Entonces recibe un código 201 y un JSON con tareas detalladas. Escenario 2: Dado que un desarrollador envía una solicitud POST sin token, Cuando la solicitud es procesada, Entonces recibe un error 401 con mensaje "Autenticación requerida". Escenario 3: Dado que un desarrollador envía una user story inválida, Cuando la solicitud es procesada, Entonces recibe un error 400 con mensaje "User story inválida".	EP006
+TS091	Implementar endpoints POST para generar tasks	Como desarrollador, quiero implementar un endpoint POST para generar tasks, para automatizar la descomposición de user stories vía API.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/ai/generate-tasks con un token válido y una user story válida, Cuando la solicitud es procesada, Entonces recibe un código 201 y un JSON con tareas detalladas. Escenario 2: Dado que un desarrollador envía una solicitud POST con un token inválido, Cuando la solicitud es procesada, Entonces recibe un error 403 con mensaje "Token no válido". Escenario 3: Dado que un desarrollador excede el límite de tokens en el plan gratuito, Cuando envía la solicitud, Entonces recibe un error 403 con mensaje "Límite de tokens excedido".	EP006
+TS092	Implementar endpoint POST para generar un sprint backlog	Como desarrollador, quiero implementar un endpoint POST para generar un sprint backlog, para automatizar la planificación de sprints vía API.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/ai/generate-sprint-backlog con un token válido y un product backlog, Cuando la solicitud es procesada, Entonces recibe un código 201 y un JSON con el sprint backlog. Escenario 2: Dado que un desarrollador envía una solicitud POST sin product backlog, Cuando la solicitud es procesada, Entonces recibe un error 400 con mensaje "Product backlog requerido". Escenario 3: Dado que un desarrollador envía una solicitud POST sin token, Cuando la solicitud es procesada, Entonces recibe un error 401 con mensaje "Autenticación requerida".	EP006
+TS093	Implementar endpoint POST para generar un product backlog	Como desarrollador, quiero implementar un endpoint POST para generar un product backlog, para automatizar la creación de backlogs vía API.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/ai/generate-product-backlog con un token válido y un prompt válido, Cuando la solicitud es procesada, Entonces recibe un código 201 y un JSON con ítems priorizados. Escenario 2: Dado que un desarrollador envía una solicitud POST con un prompt inválido, Cuando la solicitud es procesada, Entonces recibe un error 400 con mensaje "Prompt inválido". Escenario 3: Dado que un desarrollador excede el límite de tokens en el plan gratuito, Cuando envía la solicitud, Entonces recibe un error 403 con mensaje "Límite de tokens excedido".	EP006
+TS094	Implementar endpoint GET para visualizar historial de chatbot	Como desarrollador, quiero implementar un endpoint GET para visualizar el historial de chatbot, para permitir la consulta de interacciones previas vía API.	Escenario 1: Dado que un desarrollador envía una solicitud GET a /api/ai/chat-history con un token válido, Cuando la solicitud es procesada, Entonces recibe un código 200 y un JSON con el historial de interacciones. Escenario 2: Dado que un desarrollador envía una solicitud GET sin token, Cuando la solicitud es procesada, Entonces recibe un error 401 con mensaje "Autenticación requerida". Escenario 3: Dado que un desarrollador envía una solicitud GET y no hay historial, Cuando la solicitud es procesada, Entonces recibe un código 200 con un JSON vacío.	EP006
+TS095	Implementar endpoint POST para asignar tareas a miembros de forma automática	Como desarrollador, quiero implementar un endpoint POST para asignar tareas automáticamente, para optimizar la distribución de tareas vía API.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/ai/assign-tasks con un token válido y datos de tareas y hojas de vida, Cuando la solicitud es procesada, Entonces recibe un código 201 y un JSON con las asignaciones sugeridas. Escenario 2: Dado que un desarrollador envía una solicitud POST sin hojas de vida, Cuando la solicitud es procesada, Entonces recibe un error 400 con mensaje "Hojas de vida requeridas". Escenario 3: Dado que un desarrollador envía una solicitud POST sin token, Cuando la solicitud es procesada, Entonces recibe un error 401 con mensaje "Autenticación requerida".	EP006
+TS096	Implementar endpoint POST para crear una reunión en el calendario del proyecto	Como desarrollador, quiero implementar un endpoint POST para crear una reunión en el calendario del proyecto, para automatizar la programación de ceremonias Scrum vía API.	Escenario 1: Dado que un desarrollador envía una solicitud POST a /api/ai/schedule-meeting con un token válido y datos de la reunión, Cuando la solicitud es procesada, Entonces recibe un código 201 y un JSON con los detalles del evento. Escenario 2: Dado que un desarrollador envía una solicitud POST con fechas conflictivas, Cuando la solicitud es procesada, Entonces recibe un error 400 con mensaje "Conflicto de fechas". Escenario 3: Dado que un desarrollador envía una solicitud POST sin token, Cuando la solicitud es procesada, Entonces recibe un error 401 con mensaje "Autenticación requerida".	EP006
+US097	Crear User Stories	Como usuario, quiero crear user stories para registrar y organizar funcionalidades o requerimientos del producto.	Escenario 1: Creación exitosa de una user story
+
+Dado que el usuario accede al módulo de user stories dentro de un proyecto.
+
+Cuando completa los campos obligatorios (título, descripción, prioridad) y hace clic en "Crear".
+
+Entonces el sistema debe registrar la nueva user story y mostrarla en la lista del backlog del proyecto.
+
+Escenario 2: Creación de user story con campos incompletos
+
+Dado que el usuario accede al formulario de creación de user stories.
+
+Cuando intenta guardar sin llenar los campos obligatorios.
+
+Entonces el sistema debe mostrar un mensaje de error indicando los campos faltantes y no permitir la creación.
+
+Escenario 3: Validación de duplicados
+
+Dado que ya existe una user story con un título idéntico en el mismo proyecto.
+
+Cuando el usuario intenta crear otra con el mismo título.
+
+Entonces el sistema debe mostrar un mensaje indicando que ya existe y evitar duplicados.
+
+Escenario 4: Permisos de usuario
+
+Dado que un usuario con permisos limitados accede al módulo de user stories.
+
+Cuando intenta crear una nueva user story.
+
+Entonces el sistema debe rechazar la acción y mostrar un mensaje de falta de permisos.	EP007
+US098	Modificar User Stories	Como usuario, quiero modificar user stories para actualizar o corregir información relevante en su descripción.	Escenario 1: Modificación exitosa de una user story
+
+Dado que el usuario accede al detalle de una user story existente.
+
+Cuando edita los campos permitidos (título, descripción, prioridad, estimación) y guarda los cambios.
+
+Entonces el sistema debe actualizar la información y reflejarla en el backlog del proyecto.
+
+Escenario 2: Modificación con campos inválidos
+
+Dado que el usuario está editando una user story.
+
+Cuando ingresa información inválida (por ejemplo, campos vacíos obligatorios o formato incorrecto en la estimación).
+
+Entonces el sistema debe mostrar un mensaje de error y no permitir guardar hasta que se corrijan los datos.
+
+Escenario 3: Permisos de usuario
+
+Dado que un usuario con permisos limitados accede a la sección de edición de user stories.
+
+Cuando intenta guardar modificaciones.
+
+Entonces el sistema debe rechazar la acción y mostrar un mensaje de falta de permisos.	EP007
+US099	Eliminar User Stories	Como usuario, quiero eliminar user stories para depurar el backlog y mantenerlo actualizado.	Escenario 1: Eliminación exitosa de una user story
+
+Dado que el usuario accede al backlog del proyecto.
+
+Cuando selecciona una user story existente y confirma la eliminación.
+
+Entonces el sistema debe eliminarla del backlog y mostrar un mensaje de confirmación.
+
+Escenario 2: Confirmación antes de eliminar
+
+Dado que el usuario intenta eliminar una user story.
+
+Cuando da clic en la opción de eliminar.
+
+Entonces el sistema debe mostrar un cuadro de confirmación para evitar eliminaciones accidentales.
+
+Escenario 3: Cancelación de la eliminación
+
+Dado que el usuario intenta eliminar una user story.
+
+Cuando se muestra el cuadro de confirmación y el usuario selecciona “Cancelar”.
+
+Entonces el sistema no debe eliminar la user story y debe mantenerla en el backlog.
+
+Escenario 4: Permisos de usuario para eliminación
+
+Dado que un usuario sin permisos de administrador accede a una user story.
+
+Cuando intenta eliminarla.
+
+Entonces el sistema debe denegar la acción y mostrar un mensaje indicando que no tiene permisos para eliminar.	EP007
+US100	Visualización de User Stories	Como usuario, quiero visualizar user stories para consultar y dar seguimiento a los requerimientos del proyecto.	Escenario 1: Visualización general de user stories
+
+Dado que el usuario accede al módulo de User Stories.
+
+Cuando ingresa a la vista del backlog.
+
+Entonces el sistema debe mostrar la lista de todas las user stories registradas con su información básica (título, estado, prioridad).
+
+Escenario 2: Visualización de detalles de una user story
+
+Dado que el usuario se encuentra en la lista de user stories.
+
+Cuando selecciona una user story específica.
+
+Entonces el sistema debe mostrar los detalles completos de esa user story (descripción, criterios de aceptación, tareas asociadas, responsable, sprint asignado).	EP007
+US101	Creación de Épicas	Como usuario, quiero crear épicas  para agrupar user stories relacionadas bajo un objetivo común.	Escenario 1: Creación exitosa de una épica
+
+Dado que el usuario accede al módulo de épicas.
+
+Cuando completa el formulario de creación con título, descripción y prioridad.
+
+Entonces el sistema debe registrar la nueva épica y mostrarla en la lista de épicas.
+
+Escenario 2: Validación de campos obligatorios
+
+Dado que el usuario accede al formulario de creación de épicas.
+
+Cuando intenta guardar la épica sin llenar los campos obligatorios (título o descripción).
+
+Entonces el sistema debe mostrar un mensaje de error indicando los campos que faltan.
+
+Escenario 3: Creación con asignación de user stories
+
+Dado que el usuario crea una nueva épica.
+
+Cuando selecciona user stories para asociarlas desde el formulario de creación.
+
+Entonces el sistema debe registrar la épica con las user stories vinculadas.
+
+Escenario 4: Restricciones de permisos
+
+Dado que un usuario sin permisos de gestión de épicas intenta crear una.
+
+Cuando accede al formulario y presiona guardar.
+
+Entonces el sistema debe impedir la creación y mostrar un mensaje de acceso denegado.	EP007
+US102	Modificación de Épicas 	Como usuario, quiero modificar épicas para mantener actualizada su información y alinearla a los cambios del proyecto.	Escenario 1: Modificación exitosa de una épica
+
+Dado que el usuario accede a la lista de épicas.
+
+Cuando selecciona una épica existente, edita sus campos (título, descripción o prioridad) y guarda los cambios.
+
+Entonces el sistema debe actualizar la épica y mostrar la información modificada en la lista.
+
+Escenario 2: Validación de campos obligatorios
+
+Dado que el usuario accede al formulario de edición de una épica.
+
+Cuando elimina el contenido de un campo obligatorio (ejemplo: título) e intenta guardar.
+
+Entonces el sistema debe mostrar un mensaje de error indicando que el campo es obligatorio.
+
+Escenario 3: Modificación con actualización de user stories asociadas
+
+Dado que el usuario edita una épica existente.
+
+Cuando agrega o elimina user stories asociadas desde la pantalla de edición.
+
+Entonces el sistema debe reflejar los cambios en la relación entre la épica y las user stories.
+
+Escenario 4: Restricciones de permisos
+
+Dado que un usuario sin permisos de gestión de épicas intenta modificar una.
+
+Cuando accede al formulario de edición e intenta guardar cambios.
+
+Entonces el sistema debe rechazar la acción y mostrar un mensaje de acceso denegado.	EP007
+US103	Eliminación de Épicas	Como usuario, quiero eliminar épicas para limpiar el backlog cuando ya no sean relevantes.	Escenario 1: Eliminación exitosa de una épica
+
+Dado que el usuario visualiza la lista de épicas.
+
+Cuando selecciona una épica existente y confirma la opción de eliminar.
+
+Entonces el sistema debe borrar la épica y ya no mostrarla en la lista.
+
+Escenario 2: Confirmación antes de eliminar
+
+Dado que el usuario selecciona la opción de eliminar una épica.
+
+Cuando aparece un cuadro de confirmación solicitando validar la acción.
+
+Entonces el sistema solo procederá con la eliminación si el usuario confirma explícitamente.
+
+Escenario 3: Restricciones por épicas asociadas a user stories
+
+Dado que una épica tiene user stories asociadas.
+
+Cuando el usuario intenta eliminarla.
+
+Entonces el sistema debe mostrar un mensaje indicando que no puede ser eliminada mientras tenga dependencias activas.
+
+Escenario 4: Restricciones de permisos
+
+Dado que un usuario sin permisos de gestión de épicas intenta eliminarlas.
+
+Cuando selecciona la opción de eliminar.
+
+Entonces el sistema debe bloquear la acción y mostrar un mensaje de acceso denegado.	EP007
+US104	Visualización de Épicas	Como usuario, quiero visualizar épicas  para identificar y dar seguimiento a grandes objetivos del proyecto.	Escenario 1: Visualización general de épicas
+
+Dado que el usuario accede a la sección de épicas.
+
+Cuando ingresa a la vista correspondiente.
+
+Entonces el sistema debe mostrar la lista de todas las épicas registradas.
+
+Escenario 2: Visualización de detalles de una épica
+
+Dado que el usuario selecciona una épica de la lista.
+
+Cuando hace clic en ella.
+
+Entonces el sistema debe mostrar información detallada como nombre, descripción, estado y user stories asociadas.
+
+Escenario 3: Mensaje cuando no existen épicas
+
+Dado que la sección de épicas está vacía.
+
+Cuando un usuario accede a la vista.
+
+Entonces el sistema debe mostrar un mensaje indicando que no existen épicas registradas.	EP007
+US105	Creación de Tareas	Como usuario, quiero crear tareas  para descomponer user stories en actividades más pequeñas y manejables.	Escenario 1: Creación exitosa de una tarea
+
+Dado que el usuario accede a la sección de tareas dentro de un proyecto.
+
+Cuando completa el formulario con nombre, descripción, responsable, prioridad y fecha límite.
+
+Entonces el sistema debe registrar la tarea y mostrarla en la lista de tareas del proyecto.
+
+Escenario 2: Creación de tarea con campos obligatorios incompletos
+
+Dado que el usuario accede al formulario de creación de tareas.
+
+Cuando intenta guardar la tarea sin completar campos obligatorios como el nombre o el responsable.
+
+Entonces el sistema debe mostrar un mensaje de error indicando los campos faltantes.
+
+Escenario 3: Validación de fechas en la creación de tareas
+
+Dado que el usuario está registrando una tarea.
+
+Cuando ingresa una fecha límite anterior a la fecha actual.
+
+Entonces el sistema debe rechazar la creación y mostrar un mensaje de validación.	EP007
+US106	Modificación de Tareas	Como usuario, quiero modificar tareas  para actualizar su información según el avance o cambios en el proyecto.	Escenario 1: Modificación exitosa de una tarea
+
+Dado que el usuario accede a la lista de tareas de un proyecto.
+
+Cuando selecciona una tarea existente, edita sus campos (nombre, descripción, prioridad, fecha límite o responsable) y guarda los cambios.
+
+Entonces el sistema debe actualizar la información de la tarea y mostrarla con los datos modificados.
+
+Escenario 2: Modificación con campos obligatorios vacíos
+
+Dado que el usuario está editando una tarea.
+
+Cuando elimina o deja vacíos campos obligatorios como el nombre o el responsable y guarda los cambios.
+
+Entonces el sistema debe rechazar la modificación y mostrar un mensaje de error indicando los campos faltantes.
+
+Escenario 3: Validación de fechas en modificación
+
+Dado que el usuario está editando una tarea.
+
+Cuando establece una fecha límite anterior a la fecha actual.
+
+Entonces el sistema debe rechazar los cambios y mostrar un mensaje de validación.
+
+Escenario 4: Modificación restringida por permisos
+
+Dado que el usuario intenta modificar una tarea.
+
+Cuando no cuenta con los permisos necesarios (por ejemplo, no es el responsable de la tarea ni tiene rol de administrador o líder del proyecto).
+
+Entonces el sistema debe denegar la acción, bloquear la modificación y mostrar un mensaje indicando que no tiene permisos para realizar cambios en esa tarea.	EP007
+US107	Eliminación de Tareas 	Como usuario, quiero eliminar tareas  para descartar actividades obsoletas o incorrectas.	Escenario 1: Eliminación exitosa de una tarea
+
+Dado que el usuario accede al detalle de una tarea.
+
+Cuando selecciona la opción de eliminar y confirma la acción.
+
+Entonces el sistema debe eliminar la tarea de la base de datos y ya no debe aparecer en el listado del proyecto.
+
+Escenario 2: Confirmación antes de eliminar
+
+Dado que el usuario selecciona la opción de eliminar una tarea.
+
+Cuando aparece un mensaje de confirmación.
+
+Entonces el sistema debe solicitar que el usuario confirme la acción para evitar eliminaciones accidentales.
+
+Escenario 3: Eliminación cancelada por el usuario
+
+Dado que el usuario selecciona la opción de eliminar una tarea.
+
+Cuando aparece el mensaje de confirmación.
+
+Entonces si el usuario cancela la acción, la tarea debe permanecer sin cambios.
+
+Escenario 4: Tarea vinculada a un sprint activo
+
+Dado que el usuario intenta eliminar una tarea que está asociada a un sprint en curso.
+
+Cuando se realiza la acción de eliminar.
+
+Entonces el sistema debe advertir que la tarea pertenece a un sprint activo y solicitar confirmación adicional o bloquear la acción, según la configuración del proyecto.
+
+Escenario 5: Eliminación restringida por permisos
+
+Dado que el usuario intenta eliminar una tarea.
+
+Cuando no cuenta con los permisos necesarios (por ejemplo, no es responsable de la tarea ni tiene rol de administrador/líder del proyecto).
+
+Entonces el sistema debe impedir la eliminación y mostrar un mensaje indicando que no tiene permisos para realizar la acción.	EP007
+US108	Visualización de Tareas 	Como usuario, quiero visualizar tareas para dar seguimiento al progreso de las actividades del equipo.	Escenario 1: Visualización de todas las tareas del proyecto
+
+Dado que el usuario accede a la sección de tareas del proyecto.
+
+Cuando no aplica filtros.
+
+Entonces el sistema debe mostrar todas las tareas registradas con su información básica (nombre, estado, responsable, prioridad y fechas).
+
+Escenario 2: Visualización detallada de una tarea
+
+Dado que el usuario selecciona una tarea específica.
+
+Cuando accede a su vista detallada.
+
+Entonces el sistema debe mostrar información completa como descripción, responsable, estado, comentarios, historial de cambios y relaciones con épicas, user stories o sprints.
+
+Escenario 3: Error en la visualización de tareas
+
+Dado que el usuario accede a la sección de tareas.
+
+Cuando ocurre un fallo en la carga de datos.
+
+Entonces el sistema debe mostrar un mensaje de error y mantener la interfaz disponible para intentar recargar la información.	EP007
+US109	Creación de Product Backlog 	Como usuario, quiero crear un product backlog  para estructurar y centralizar todos los ítems del proyecto.	Escenario 1: Creación exitosa de un Product Backlog
+
+Dado que el usuario tiene permisos de gestión en el proyecto.
+
+Cuando ingresa a la sección de Product Backlog y completa los campos requeridos (nombre, descripción, proyecto asociado).
+
+Entonces el sistema debe crear el Product Backlog y mostrarlo en la lista de backlogs del proyecto.
+
+Escenario 2: Validación de campos obligatorios
+
+Dado que el usuario intenta crear un Product Backlog.
+
+Cuando no llena los campos obligatorios (por ejemplo, nombre del backlog).
+
+Entonces el sistema debe mostrar un mensaje de error indicando los campos faltantes y no permitir la creación hasta que estén completos.
+
+Escenario 3: Prevención de duplicados
+
+Dado que el usuario intenta crear un nuevo Product Backlog.
+
+Cuando ya existe un backlog con el mismo nombre en el mismo proyecto.
+
+Entonces el sistema debe bloquear la creación y mostrar un mensaje indicando que el nombre ya está en uso.
+
+Escenario 4: Restricción por permisos
+
+Dado que un usuario sin permisos de gestión en el proyecto intenta crear un Product Backlog.
+
+Cuando accede a la opción de creación.
+
+Entonces el sistema debe impedir la acción y mostrar un mensaje indicando que no tiene autorización.	EP007
+US110	Modificación de Product Backlog 	Como usuario, quiero modificar el product backlog  para reflejar cambios de prioridades o requerimientos.	Escenario 1: Modificación exitosa de un Product Backlog
+
+Dado que el usuario tiene permisos de gestión en el proyecto.
+
+Cuando accede a la sección de Product Backlog, selecciona uno existente y actualiza sus campos (nombre, descripción, prioridades).
+
+Entonces el sistema debe guardar los cambios y mostrar el backlog actualizado en la vista general.
+
+Escenario 2: Validación de campos obligatorios
+
+Dado que el usuario intenta modificar un Product Backlog.
+
+Cuando elimina o deja vacío un campo obligatorio como el nombre.
+
+Entonces el sistema debe mostrar un mensaje de error y no permitir guardar los cambios hasta que se completen los campos requeridos.
+
+Escenario 3: Prevención de duplicados
+
+Dado que el usuario modifica el nombre de un Product Backlog.
+
+Cuando introduce un nombre que ya existe en el mismo proyecto.
+
+Entonces el sistema debe mostrar un mensaje de advertencia y no permitir la modificación hasta que se elija un nombre único.
+
+Escenario 4: Restricción por permisos
+
+Dado que un usuario sin permisos de gestión en el proyecto intenta modificar un Product Backlog.
+
+Cuando accede a la opción de edición.
+
+Entonces el sistema debe impedir la acción y mostrar un mensaje indicando que no tiene autorización.	EP007
+US111	Eliminación de Product Backlog 	Como usuario, quiero eliminar un product backlog  para limpiar proyectos antiguos o ya completados.	Escenario 1: Eliminación exitosa de un Product Backlog
+
+Dado que el usuario tiene permisos de gestión en el proyecto.
+
+Cuando accede a la sección de Product Backlog, selecciona uno existente y confirma la acción de eliminar.
+
+Entonces el sistema debe eliminar el backlog y actualizar la lista, mostrando un mensaje de confirmación de la acción.
+
+Escenario 2: Confirmación de eliminación
+
+Dado que el usuario selecciona un Product Backlog para eliminar.
+
+Cuando confirma la acción mediante un cuadro de diálogo o ventana emergente.
+
+Entonces el sistema debe proceder con la eliminación.
+
+Escenario 3: Cancelación de eliminación
+
+Dado que el usuario selecciona un Product Backlog para eliminar.
+
+Cuando cancela la acción en la ventana de confirmación.
+
+Entonces el sistema debe mantener intacto el backlog y no realizar cambios.
+
+Escenario 4: Restricción por permisos
+
+Dado que un usuario sin permisos de gestión en el proyecto intenta eliminar un Product Backlog.
+
+Cuando accede a la opción de eliminación.
+
+Entonces el sistema debe impedir la acción y mostrar un mensaje indicando que no tiene autorización.	EP007
+US112	Asignación de ítems del Product Backlog 	Como usuario, quiero asignar ítems del product backlog  para distribuir responsabilidades entre los miembros del equipo.	Escenario 1: Asignación exitosa de un ítem del Product Backlog
+
+Dado que el usuario tiene permisos de gestión en el proyecto.
+
+Cuando accede a la lista de ítems del backlog, selecciona uno y lo asigna a un miembro del equipo.
+
+Entonces el sistema debe guardar la asignación y mostrar la actualización en la interfaz.
+
+Escenario 2: Confirmación de asignación
+
+Dado que el usuario asigna un ítem del backlog a un miembro.
+
+Cuando confirma la acción.
+
+Entonces el sistema debe mostrar un mensaje de confirmación de que la asignación fue realizada correctamente.
+
+Escenario 3: Restricción por permisos
+
+Dado que un usuario sin permisos de gestión en el proyecto intenta asignar un ítem del backlog.
+
+Cuando accede a la opción de asignar.
+
+Entonces el sistema debe impedir la acción y mostrar un mensaje indicando que no tiene autorización.	EP007
+US113	Modificación de ítems del Product Backlog 	Como usuario, quiero modificar ítems del product backlog para actualizar su contenido o ajustar prioridades.	Escenario 1: Modificación exitosa de un ítem del Product Backlog
+
+Dado que el usuario tiene permisos de gestión en el proyecto.
+
+Cuando accede a la lista de ítems, selecciona uno existente y modifica campos como título, descripción o prioridad.
+
+Entonces el sistema debe guardar los cambios y mostrar la información actualizada en la interfaz.
+
+Escenario 2: Confirmación de modificación
+
+Dado que el usuario edita un ítem del backlog.
+
+Cuando confirma los cambios.
+
+Entonces el sistema debe mostrar un mensaje de confirmación de que la modificación fue realizada correctamente.
+
+Escenario 3: Restricción por permisos
+
+Dado que un usuario sin permisos de gestión intenta modificar un ítem del backlog.
+
+Cuando accede a la opción de editar.
+
+Entonces el sistema debe impedir la acción y mostrar un mensaje indicando que no tiene autorización.
+
+Escenario 4: Validación de campos obligatorios
+
+Dado que el usuario modifica un ítem del backlog.
+
+Cuando deja campos obligatorios vacíos o introduce datos inválidos.
+
+Entonces el sistema debe impedir guardar los cambios y mostrar un mensaje de validación indicando los errores.	EP007
+US114	Eliminación de ítems del Product Backlog 	Como usuario, quiero eliminar ítems del product backlog  para descartar requisitos que ya no sean relevantes.	Escenario 1: Eliminación exitosa de un ítem
+
+Dado que el usuario tiene permisos de gestión en el proyecto.
+
+Cuando selecciona un ítem existente y confirma su eliminación.
+
+Entonces el sistema debe eliminar el ítem y mostrar un mensaje de confirmación.
+
+Escenario 2: Confirmación antes de eliminar
+
+Dado que el usuario selecciona un ítem para eliminar.
+
+Cuando activa la opción de eliminación.
+
+Entonces el sistema debe mostrar un cuadro de confirmación para evitar eliminaciones accidentales.
+
+Escenario 3: Restricción por permisos
+
+Dado que un usuario sin permisos de gestión intenta eliminar un ítem.
+
+Cuando accede a la opción de borrado.
+
+Entonces el sistema debe impedir la acción y mostrar un mensaje de falta de autorización.	EP007
+US115	Visualización de Product Backlog 	Como usuario, quiero visualizar el product backlog  para obtener una visión general de todas las funcionalidades planificadas.	Escenario 1: Visualización básica del backlog
+
+Dado que el usuario accede al módulo de Product Backlog.
+
+Cuando ingresa a la vista principal.
+
+Entonces el sistema debe mostrar la lista completa de ítems registrados en el backlog.
+
+Escenario 2: Visualización vacía
+
+Dado que el proyecto no tiene ítems registrados en el backlog.
+
+Cuando el usuario accede a la vista del backlog.
+
+Entonces el sistema debe mostrar un mensaje indicando que aún no existen ítems.
+
+Escenario 3: Visualización con paginación o scroll
+
+Dado que el backlog contiene una gran cantidad de ítems.
+
+Cuando el usuario navega por la lista.
+
+Entonces el sistema debe permitir la paginación o scroll infinito para facilitar la consulta.	EP007
+US116	Creación de Sprints 	Como usuario, quiero crear sprints para organizar el trabajo del equipo en ciclos de tiempo definidos.	Escenario 1: Creación exitosa de sprint
+
+Dado que el usuario accede al módulo de sprints.
+
+Cuando completa el formulario con nombre, fecha de inicio y fin, y capacidad del sprint.
+
+Entonces el sistema debe registrar el sprint y mostrarlo en la lista de sprints del proyecto.
+
+Escenario 2: Creación de sprint duplicado
+
+Dado que ya existe un sprint con el mismo nombre dentro del proyecto.
+
+Cuando el usuario intenta registrar otro sprint con el mismo nombre.
+
+Entonces el sistema debe mostrar un mensaje indicando que el nombre ya está en uso.
+
+Escenario 3: Validación de campos obligatorios
+
+Dado que el usuario intenta crear un sprint.
+
+Cuando no completa los campos requeridos (ejemplo: nombre o fechas).
+
+Entonces el sistema debe mostrar un mensaje de advertencia y no permitir la creación.
+
+Escenario 4: Permisos de creación
+
+Dado que un usuario sin permisos de gestión de sprints intenta crear uno.
+
+Cuando accede al formulario de creación.
+
+Entonces el sistema debe bloquear la acción y mostrar un mensaje de falta de permisos.	EP007
+US117	Modificación de Sprints 	Como usuario, quiero modificar sprints para ajustar objetivos o fechas según las necesidades del proyecto.	Escenario 1: Modificación exitosa de sprint
+
+Dado que el usuario accede a un sprint existente.
+
+Cuando edita datos como nombre, fechas o capacidad y guarda los cambios.
+
+Entonces el sistema debe actualizar el sprint y reflejar los cambios en la lista.
+
+Escenario 2: Validación de campos obligatorios
+
+Dado que el usuario intenta guardar la edición de un sprint.
+
+Cuando deja vacíos los campos obligatorios (ejemplo: nombre).
+
+Entonces el sistema debe mostrar un mensaje de advertencia y no guardar los cambios.
+
+Escenario 3: Sprint en curso
+
+Dado que el sprint ya está en curso.
+
+Cuando el usuario intenta modificar fechas de inicio ya pasadas.
+
+Entonces el sistema debe bloquear la acción y mostrar un mensaje indicando que esas fechas no son editables.
+
+Escenario 4: Permisos de modificación
+
+Dado que un usuario sin permisos de gestión de sprints accede al formulario de edición.
+
+Cuando intenta guardar los cambios.
+
+Entonces el sistema debe impedir la modificación y mostrar un mensaje de falta de permisos.	EP007
+US118	Eliminación de Sprints 	Como usuario, quiero eliminar sprints para mantener la planificación actualizada y libre de duplicados.	Escenario 1: Eliminación exitosa de sprint
+
+Dado que el usuario accede a la lista de sprints.
+
+Cuando selecciona un sprint y confirma su eliminación.
+
+Entonces el sistema debe eliminarlo de la base de datos y actualizar la lista.
+
+Escenario 2: Confirmación antes de eliminar
+
+Dado que el usuario solicita eliminar un sprint.
+
+Cuando presiona el botón de eliminar.
+
+Entonces el sistema debe mostrar un cuadro de confirmación antes de proceder.
+
+Escenario 3: Sprint con tareas asociadas
+
+Dado que el sprint contiene tareas o user stories vinculadas.
+
+Cuando el usuario intenta eliminarlo.
+
+Entonces el sistema debe mostrar un mensaje advirtiendo que el sprint tiene elementos asociados y solicitar confirmación adicional o bloquear la acción según reglas de negocio.
+
+Escenario 4: Permisos de eliminación
+
+Dado que un usuario sin permisos de gestión de sprints intenta eliminar uno.
+
+Cuando confirma la acción.
+
+Entonces el sistema debe rechazar la solicitud y mostrar un mensaje de falta de permisos.	EP007
+US119	Visualización de Sprints 	Como usuario, quiero visualizar los sprints para revisar el estado y progreso de las iteraciones.	Escenario 1: Visualización de lista de sprints
+
+Dado que el usuario accede al módulo de sprints.
+
+Cuando ingresa a la vista de sprints de un proyecto.
+
+Entonces el sistema debe mostrar una lista con todos los sprints creados, indicando nombre, estado y fechas.
+
+Escenario 2: Detalle de un sprint
+
+Dado que el usuario selecciona un sprint específico.
+
+Cuando accede a su detalle.
+
+Entonces el sistema debe mostrar las user stories, tareas y la capacidad asignada al sprint.
+
+Escenario 3: Sprint inexistente o eliminado
+
+Dado que el usuario intenta acceder a un sprint eliminado o inexistente.
+
+Cuando selecciona el sprint.
+
+Entonces el sistema debe mostrar un mensaje indicando que el sprint no está disponible.	EP007
+US120	Creación de reuniones	Como usuario, quiero crear reuniones para coordinar al equipo y revisar el estado del proyecto.	Escenario 1: Creación de reunión exitosa
+
+Dado que el usuario accede al módulo de reuniones.
+
+Cuando completa los campos requeridos (título, fecha, hora, participantes).
+
+Entonces el sistema debe registrar la reunión y mostrarla en la lista de reuniones programadas.
+
+Escenario 2: Campos obligatorios faltantes
+
+Dado que el usuario intenta crear una reunión.
+
+Cuando no completa todos los campos obligatorios (ej. título o fecha).
+
+Entonces el sistema debe impedir la creación y mostrar un mensaje indicando los campos faltantes.
+
+Escenario 3: Conflicto en el horario
+
+Dado que ya existe una reunión programada en el mismo horario con los mismos participantes.
+
+Cuando el usuario intenta registrar una nueva reunión.
+
+Entonces el sistema debe advertir sobre el conflicto y solicitar confirmación o reprogramación.
+
+Escenario 4: Permisos de creación
+
+Dado que un usuario sin rol de miembro del proyecto accede al módulo de reuniones.
+
+Cuando intenta crear una reunión.
+
+Entonces el sistema debe rechazar la acción y mostrar un mensaje indicando que no tiene permisos para crear reuniones.	EP007
+US121	Modificación de reuniones 	Como usuario, quiero modificar reuniones para actualizar detalles como fecha, hora o participantes.	Escenario 1: Modificación exitosa de detalles
+
+Dado que el usuario accede a una reunión ya programada.
+
+Cuando actualiza la información de la reunión (título, fecha, hora, participantes).
+
+Entonces el sistema debe guardar los cambios y reflejarlos en la reunión actualizada.
+
+Escenario 2: Validación de campos obligatorios
+
+Dado que el usuario intenta modificar una reunión.
+
+Cuando elimina o deja vacíos campos obligatorios como fecha o título.
+
+Entonces el sistema debe impedir guardar los cambios y mostrar un mensaje indicando qué campos deben completarse.
+
+Escenario 3: Permisos de modificación
+
+Dado que un usuario sin los permisos adecuados (ejemplo: no es organizador ni administrador).
+
+Cuando intenta modificar una reunión.
+
+Entonces el sistema debe bloquear la acción y mostrar un mensaje indicando que no tiene permisos para realizar cambios.	EP007
+US122	Eliminación de reuniones 	Como usuario, quiero eliminar reuniones para depurar el calendario y evitar duplicidades.	Escenario 1: Eliminación exitosa de reunión
+
+Dado que el usuario accede al detalle de una reunión existente.
+
+Cuando selecciona la opción de eliminar.
+
+Entonces el sistema debe borrar la reunión y quitarla de la lista de reuniones programadas.
+
+Escenario 2: Confirmación de eliminación
+
+Dado que el usuario selecciona la opción de eliminar una reunión.
+
+Cuando intenta proceder.
+
+Entonces el sistema debe mostrar un mensaje de confirmación para evitar eliminaciones accidentales.
+
+Escenario 3: Permisos de eliminación
+
+Dado que un usuario sin permisos adecuados (ejemplo: no es organizador o administrador).
+
+Cuando intenta eliminar una reunión.
+
+Entonces el sistema debe rechazar la acción y mostrar un mensaje indicando que no tiene permisos para eliminar reuniones.	EP007
+US123	Visualización de reuniones	Como usuario, quiero visualizar reuniones  para estar informado de los próximos encuentros y sus detalles.	Escenario 1: Lista de reuniones programadas
+
+Dado que el usuario accede al módulo de reuniones.
+
+Cuando existen reuniones registradas.
+
+Entonces el sistema debe mostrar una lista con las reuniones próximas y pasadas, organizadas por fecha y hora.
+
+Escenario 2: Visualización de detalles
+
+Dado que el usuario selecciona una reunión de la lista.
+
+Cuando accede a su detalle.
+
+Entonces el sistema debe mostrar información completa como título, fecha, hora, participantes, y notas asociadas.
+
+Escenario 3: No existen reuniones registradas
+
+Dado que el usuario accede al módulo de reuniones.
+
+Cuando no existen reuniones registradas en el sistema.
+
+Entonces el sistema debe mostrar un mensaje como “No hay reuniones disponibles” e invitar al usuario a registrar una nueva.	EP007
+US124	Registrar retrospectivas	Como usuario, quiero registrar retrospectivas para documentar aprendizajes y oportunidades de mejora tras cada sprint.	Escenario 1: Registro exitoso de retrospectiva
+
+Dado que el usuario accede al módulo de retrospectivas.
+
+Cuando completa los campos obligatorios (fecha, equipo, puntos positivos, aspectos a mejorar, acciones a tomar).
+
+Entonces el sistema debe guardar la retrospectiva correctamente y mostrar un mensaje de confirmación.
+
+Escenario 2: Validación de campos obligatorios
+
+Dado que el usuario intenta registrar una retrospectiva.
+
+Cuando omite un campo obligatorio.
+
+Entonces el sistema debe mostrar un mensaje de error indicando qué información falta
+
+Escenario 3: Edición de retrospectiva
+
+Dado que el usuario desea modificar una retrospectiva ya registrada.
+
+Cuando edita campos como aprendizajes o acciones.
+
+Entonces el sistema debe actualizar la retrospectiva y guardar los cambios.	EP007
+US125	Visualización de retrospectivas pasadas 	Como usuario, quiero visualizar retrospectivas pasadas para consultar acuerdos y mejoras implementadas anteriormente.	Escenario 1: Visualización de retrospectivas pasadas
+
+Dado que existen retrospectivas registradas en el sistema.
+
+Cuando el usuario accede al módulo de retrospectivas.
+
+Entonces el sistema debe mostrar una lista de retrospectivas anteriores organizadas por fecha.
+
+Escenario 2: Detalle de retrospectiva pasada
+
+Dado que el usuario selecciona una retrospectiva del listado.
+
+Cuando accede al detalle.
+
+Entonces el sistema debe mostrar la información completa (fecha, equipo, aprendizajes, aspectos a mejorar, acciones acordadas).
+
+Escenario 3: No existen retrospectivas pasadas
+
+Dado que el usuario accede al módulo de retrospectivas.
+
+Cuando no hay registros previos en el sistema.
+
+Entonces el sistema debe mostrar un mensaje como “No hay retrospectivas pasadas registradas”.	EP007
+TS126	Implementar Endpoint para Crear User Stories (POST)	Como desarrollador, necesito crear un endpoint para registrar nuevas user stories en el sistema para que los usuarios puedan agregar funcionalidades al proyecto.	Escenario 1: Creación exitosa de la user story
+
+Dado que el usuario envía una solicitud POST con datos válidos de la user story,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá registrar la nueva user story y devolver un 201 Created con los detalles de la user story creada.
+
+Escenario 2: Datos incompletos o inválidos
+
+Dado que el usuario envía una solicitud POST con campos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.
+
+Escenario 3: User story duplicada
+
+Dado que el usuario intenta crear una user story con un título que ya existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que la user story ya existe.	EP007
+TS127	Implementar Endpoint para Modificar User Stories (PUT)	Como desarrollador, necesito crear un endpoint para actualizar los datos de una user story existente para que los usuarios puedan mantener la información correcta y actualizada.	Escenario 1: Actualización exitosa de la user story
+
+Dado que el usuario envía una solicitud PUT con datos válidos para una user story existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá actualizar la user story y devolver un 200 OK con los datos actualizados.
+
+Escenario 2: User story no existente
+
+Dado que el usuario intenta actualizar una user story que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que la user story no fue encontrada.
+
+Escenario 3: Datos inválidos
+
+Dado que el usuario envía una solicitud PUT con datos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.	EP007
+TS128	Implementar Endpoint para Eliminar User Stories (DELETE)	Como desarrollador, necesito crear un endpoint para eliminar una user story para que los usuarios puedan retirar funcionalidades que ya no son necesarias.	Escenario 1: Eliminación exitosa de la user story
+
+Dado que el usuario envía una solicitud DELETE para una user story existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar la user story y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: User story no existente
+
+Dado que el usuario intenta eliminar una user story que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que la user story no fue encontrada.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que un usuario que no tiene permisos intenta eliminar una user story,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP007
+TS129	Implementar Endpoint para Visualizar User Stories (GET)	Como desarrollador, necesito crear un endpoint para consultar las user stories del proyecto para que los usuarios puedan revisar su contenido y estado.	Escenario 1: Consulta exitosa de user stories
+
+Dado que el usuario envía una solicitud GET para consultar las user stories del proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con la lista de user stories disponibles.
+
+Escenario 2: No existen user stories
+
+Dado que el usuario envía una solicitud GET y el proyecto no tiene user stories registradas,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con una lista vacía indicando que no hay user stories.	EP007
+TS130	Implementar Endpoint para Crear Épicas (POST)	Como desarrollador, necesito crear un endpoint para registrar nuevas épicas para que los usuarios puedan agrupar varias user stories bajo un objetivo común.	Escenario 1: Creación exitosa de la épica
+
+Dado que el usuario envía una solicitud POST con datos válidos de la épica,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá registrar la nueva épica y devolver un 201 Created con los detalles de la épica creada.
+
+Escenario 2: Datos incompletos o inválidos
+
+Dado que el usuario envía una solicitud POST con campos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.
+
+Escenario 3: Épica duplicada
+
+Dado que el usuario intenta crear una épica con un título que ya existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que la épica ya existe.	EP007
+TS131	Implementar Endpoint para Modificar Épicas (PUT)	Como desarrollador, necesito crear un endpoint para actualizar los datos de una épica existente para mantener la información organizada y correcta.	Escenario 1: Actualización exitosa de la épica
+
+Dado que el usuario envía una solicitud PUT con datos válidos para una épica existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá actualizar la épica y devolver un 200 OK con los datos actualizados.
+
+Escenario 2: Épica no existente
+
+Dado que el usuario intenta actualizar una épica que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que la épica no fue encontrada.
+
+Escenario 3: Datos inválidos
+
+Dado que el usuario envía una solicitud PUT con datos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.	EP007
+TS132	Implementar Endpoint para Eliminar Épicas (DELETE)	Como desarrollador, necesito crear un endpoint para eliminar una épica para que los usuarios puedan retirar objetivos que ya no aplican.	Escenario 1: Eliminación exitosa de la épica
+
+Dado que el usuario envía una solicitud DELETE para una épica existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar la épica y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: Épica no existente
+
+Dado que el usuario intenta eliminar una épica que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que la épica no fue encontrada.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que un usuario que no tiene permisos intenta eliminar una épica,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP007
+TS133	Implementar Endpoint para Visualizar Épicas (GET)	Como desarrollador, necesito crear un endpoint para consultar las épicas del proyecto para que los usuarios puedan revisar su contenido y las user stories asociadas.	Escenario 1: Consulta exitosa de épicas
+
+Dado que el usuario envía una solicitud GET para consultar las épicas del proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con la lista de épicas disponibles.
+
+Escenario 2: No existen épicas
+
+Dado que el usuario envía una solicitud GET y el proyecto no tiene épicas registradas,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con una lista vacía indicando que no hay épicas.	EP007
+TS134	Implementar Endpoint para Crear Tareas (POST)	Como desarrollador, necesito crear un endpoint para registrar nuevas tareas para que los usuarios puedan organizar el trabajo necesario para completar las user stories.	Escenario 1: Creación exitosa de la tarea
+
+Dado que el usuario envía una solicitud POST con datos válidos de la tarea,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá registrar la nueva tarea y devolver un 201 Created con los detalles de la tarea creada.
+
+Escenario 2: Datos incompletos o inválidos
+
+Dado que el usuario envía una solicitud POST con campos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.
+
+Escenario 3: Tarea duplicada
+
+Dado que el usuario intenta crear una tarea con un nombre que ya existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que la tarea ya existe.	EP007
+TS135	Implementar Endpoint para Modificar Tareas (PUT)	Como desarrollador, necesito crear un endpoint para actualizar los datos de una tarea para que los usuarios puedan reflejar cambios en el trabajo planificado o su estado.	scenario 1: Actualización exitosa de la tarea
+
+Dado que el usuario envía una solicitud PUT con datos válidos para una tarea existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá actualizar la tarea y devolver un 200 OK con los datos actualizados.
+
+Escenario 2: Tarea no existente
+
+Dado que el usuario intenta actualizar una tarea que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que la tarea no fue encontrada.
+
+Escenario 3: Datos inválidos
+
+Dado que el usuario envía una solicitud PUT con datos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.	EP007
+TS136	Implementar Endpoint para Eliminar Tareas (DELETE)	Como desarrollador, necesito crear un endpoint para eliminar tareas para que los usuarios puedan retirar aquellas que ya no son necesarias.	Escenario 1: Eliminación exitosa de la tarea
+
+Dado que el usuario envía una solicitud DELETE para una tarea existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar la tarea y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: Tarea no existente
+
+Dado que el usuario intenta eliminar una tarea que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que la tarea no fue encontrada.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que un usuario que no tiene permisos intenta eliminar una tarea,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP007
+TS137	Implementar Endpoint para Visualizar Tareas (GET)	Como desarrollador, necesito crear un endpoint para consultar las tareas del proyecto para que los usuarios puedan revisar su contenido y su estado de avance.	Escenario 1: Consulta exitosa de tareas
+
+Dado que el usuario envía una solicitud GET para consultar las tareas del proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con la lista de tareas disponibles.
+
+Escenario 2: No existen tareas
+
+Dado que el usuario envía una solicitud GET y el proyecto no tiene tareas registradas,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con una lista vacía indicando que no hay tareas.	EP007
+TS138	Implementar Endpoint para Crear Product Backlog (POST)	Como desarrollador, necesito crear un endpoint para registrar un Product Backlog para que los usuarios puedan organizar todas las user stories y tareas pendientes del proyecto.	scenario 1: Creación exitosa del Product Backlog
+
+Dado que el usuario envía una solicitud POST con datos válidos para crear un Product Backlog,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá registrar el Product Backlog y devolver un 201 Created con los detalles del backlog creado.
+
+Escenario 2: Datos incompletos o inválidos
+
+Dado que el usuario envía una solicitud POST con campos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.
+
+Escenario 3: Product Backlog duplicado
+
+Dado que el usuario intenta crear un Product Backlog que ya existe para el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que el backlog ya existe.	EP007
+TS139	Implementar Endpoint para Modificar Product Backlog (PUT)	Como desarrollador, necesito crear un endpoint para actualizar el Product Backlog para mantenerlo ordenado y reflejar cambios en prioridades o ítems.	Escenario 1: Actualización exitosa del Product Backlog
+
+Dado que el usuario envía una solicitud PUT con datos válidos para un Product Backlog existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá actualizar el backlog y devolver un 200 OK con los datos actualizados.
+
+Escenario 2: Product Backlog no existente
+
+Dado que el usuario intenta actualizar un Product Backlog que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el backlog no fue encontrado.
+
+Escenario 3: Datos inválidos
+
+Dado que el usuario envía una solicitud PUT con datos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.	EP007
+TS140	Implementar Endpoint para Eliminar Product Backlog (DELETE)	Como desarrollador, necesito crear un endpoint para eliminar un Product Backlog para retirar elementos que ya no son relevantes.	Escenario 1: Eliminación exitosa del Product Backlog
+
+Dado que el usuario envía una solicitud DELETE para un Product Backlog existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar el backlog y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: Product Backlog no existente
+
+Dado que el usuario intenta eliminar un Product Backlog que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el backlog no fue encontrado.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que un usuario que no tiene permisos intenta eliminar un Product Backlog,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP007
+TS141	Implementar Endpoint para Asignar Ítems del Product Backlog (POST)	Como desarrollador, necesito crear un endpoint para asignar ítems del Product Backlog a miembros del equipo para distribuir responsabilidades de manera organizada.	Escenario 1: Asignación exitosa de ítems
+
+Dado que el usuario envía una solicitud POST con ítems válidos del Product Backlog y miembros del equipo,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá asignar los ítems a los miembros correspondientes y devolver un 201 Created con los detalles de la asignación.
+
+Escenario 2: Ítems o miembros inválidos
+
+Dado que el usuario envía una solicitud POST con ítems o miembros inexistentes o incorrectos,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.
+
+Escenario 3: Ítems ya asignados
+
+Dado que el usuario intenta asignar ítems que ya están asignados a los mismos miembros,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que la asignación ya existe.	EP007
+TS142	Implementar Endpoint para Modificar Ítems del Product Backlog (PUT)	Como desarrollador, necesito crear un endpoint para actualizar los ítems del Product Backlog para mantener la información correcta y priorizada.	Escenario 1: Actualización exitosa de ítems del Product Backlog
+
+Dado que el usuario envía una solicitud PUT con datos válidos para actualizar ítems existentes,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá actualizar los ítems y devolver un 200 OK con los datos actualizados.
+
+Escenario 2: Ítem no existente
+
+Dado que el usuario intenta actualizar un ítem que no existe en el Product Backlog,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el ítem no fue encontrado.
+
+Escenario 3: Datos inválidos
+
+Dado que el usuario envía una solicitud PUT con datos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.	EP007
+TS143	Implementar Endpoint para Eliminar Ítems del Product Backlog (DELETE)	Como desarrollador, necesito crear un endpoint para eliminar ítems del Product Backlog para retirar elementos que ya no son necesarios.	Escenario 1: Eliminación exitosa de ítems del Product Backlog
+
+Dado que el usuario envía una solicitud DELETE para un ítem existente del Product Backlog,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar el ítem y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: Ítem no existente
+
+Dado que el usuario intenta eliminar un ítem que no existe en el Product Backlog,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el ítem no fue encontrado.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que un usuario que no tiene permisos intenta eliminar un ítem,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP007
+TS144	Implementar Endpoint para Visualizar Product Backlog (GET)	Como desarrollador, necesito crear un endpoint para consultar el Product Backlog para que los usuarios puedan revisar los ítems, prioridades y estado del proyecto.	Escenario 1: Consulta exitosa del Product Backlog
+
+Dado que el usuario envía una solicitud GET para consultar los ítems del Product Backlog,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con la lista de ítems disponibles.
+
+Escenario 2: No existen ítems en el backlog
+
+Dado que el usuario envía una solicitud GET y el Product Backlog no tiene ítems registrados,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con una lista vacía indicando que no hay ítems.	EP007
+TS145	Implementar Endpoint para Crear Sprints (POST)	Como desarrollador, necesito crear un endpoint para registrar un Sprint para que los usuarios puedan organizar las tareas y user stories en ciclos de trabajo.	Escenario 1: Creación exitosa del sprint
+
+Dado que el usuario envía una solicitud POST con datos válidos para un sprint,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá registrar el sprint y devolver un 201 Created con los detalles del sprint creado.
+
+Escenario 2: Datos incompletos o inválidos
+
+Dado que el usuario envía una solicitud POST con campos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.
+
+Escenario 3: Sprint duplicado
+
+Dado que el usuario intenta crear un sprint con un nombre o rango de fechas que ya existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que el sprint ya existe.	EP007
+S146	Implementar Endpoint para Modificar Sprints (PUT)	Como desarrollador, necesito crear un endpoint para actualizar un Sprint para reflejar cambios en fechas, duración o ítems incluidos.	Escenario 1: Actualización exitosa del sprint
+
+Dado que el usuario envía una solicitud PUT con datos válidos para un sprint existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá actualizar el sprint y devolver un 200 OK con los datos actualizados.
+
+Escenario 2: Sprint no existente
+
+Dado que el usuario intenta actualizar un sprint que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el sprint no fue encontrado.
+
+Escenario 3: Datos inválidos
+
+Dado que el usuario envía una solicitud PUT con datos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.	EP007
+TS147	Implementar Endpoint para Eliminar Sprints (DELETE)	Como desarrollador, necesito crear un endpoint para eliminar un Sprint para retirar ciclos de trabajo que ya no aplican.	Escenario 1: Eliminación exitosa del sprint
+
+Dado que el usuario envía una solicitud DELETE para un sprint existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar el sprint y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: Sprint no existente
+
+Dado que el usuario intenta eliminar un sprint que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que el sprint no fue encontrado.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que un usuario que no tiene permisos intenta eliminar un sprint,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP007
+S148	Implementar Endpoint para Visualizar Sprints (GET)	Como desarrollador, necesito crear un endpoint para consultar los Sprints del proyecto para revisar su contenido y estado de avance.	Escenario 1: Consulta exitosa de sprints
+
+Dado que el usuario envía una solicitud GET para consultar los sprints del proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con la lista de sprints disponibles.
+
+Escenario 2: No existen sprints
+
+Dado que el usuario envía una solicitud GET y el proyecto no tiene sprints registrados,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con una lista vacía indicando que no hay sprints.	EP007
+TS149	Implementar Endpoint para Crear Reuniones (POST)	Como desarrollador, necesito crear un endpoint para programar reuniones del equipo para coordinar y organizar actividades del proyecto.	Escenario 1: Consulta exitosa de sprints
+
+Dado que el usuario envía una solicitud GET para consultar los sprints del proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con la lista de sprints disponibles.
+
+Escenario 2: No existen sprints
+
+Dado que el usuario envía una solicitud GET y el proyecto no tiene sprints registrados,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con una lista vacía indicando que no hay sprints.	EP007
+S150	Implementar Endpoint para Modificar Reuniones (PUT)	Como desarrollador, necesito crear un endpoint para actualizar reuniones programadas para reflejar cambios de horario, asistentes o temas.	Escenario 1: Actualización exitosa de la reunión
+
+Dado que el usuario envía una solicitud PUT con datos válidos para una reunión existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá actualizar la reunión y devolver un 200 OK con los datos actualizados.
+
+Escenario 2: Reunión no existente
+
+Dado que el usuario intenta actualizar una reunión que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que la reunión no fue encontrada.
+
+Escenario 3: Datos inválidos
+
+Dado que el usuario envía una solicitud PUT con datos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.	EP007
+TS151	Implementar Endpoint para Eliminar Reuniones (DELETE)	Como desarrollador, necesito crear un endpoint para eliminar reuniones para retirar aquellas que ya no son necesarias.	Escenario 1: Eliminación exitosa de la reunión
+
+Dado que el usuario envía una solicitud DELETE para una reunión existente,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá eliminar la reunión y devolver un 200 OK o 204 No Content indicando que la operación fue exitosa.
+
+Escenario 2: Reunión no existente
+
+Dado que el usuario intenta eliminar una reunión que no existe en el proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 404 Not Found indicando que la reunión no fue encontrada.
+
+Escenario 3: Eliminación sin permisos
+
+Dado que un usuario que no tiene permisos intenta eliminar una reunión,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 403 Forbidden indicando que no tiene autorización para realizar la operación.	EP007
+S152	Implementar Endpoint para Visualizar Reuniones (GET)	Como desarrollador, necesito crear un endpoint para consultar las reuniones programadas para revisar fechas, participantes y temas.	Escenario 1: Consulta exitosa de reuniones
+
+Dado que el usuario envía una solicitud GET para consultar las reuniones del proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con la lista de reuniones disponibles.
+
+Escenario 2: No existen reuniones
+
+Dado que el usuario envía una solicitud GET y el proyecto no tiene reuniones registradas,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con una lista vacía indicando que no hay reuniones.	EP007
+TS153	Implementar Endpoint para Registrar Retrospectivas (POST)	Como desarrollador, necesito crear un endpoint para registrar retrospectivas del equipo para documentar aprendizajes y mejoras del proyecto.	Escenario 1: Registro exitoso de la retrospectiva
+
+Dado que el usuario envía una solicitud POST con datos válidos de la retrospectiva,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá registrar la retrospectiva y devolver un 201 Created con los detalles de la retrospectiva registrada.
+
+Escenario 2: Datos incompletos o inválidos
+
+Dado que el usuario envía una solicitud POST con campos incompletos o en formato incorrecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 400 Bad Request indicando los errores de validación.
+
+Escenario 3: Retrospectiva duplicada
+
+Dado que el usuario intenta registrar una retrospectiva que ya existe para el mismo sprint o proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 409 Conflict indicando que la retrospectiva ya está registrada.	EP007
+TS154	Implementar Endpoint para Visualizar Retrospectivas Pasadas (GET)	Como desarrollador, necesito crear un endpoint para consultar retrospectivas anteriores para analizar el progreso y los aprendizajes del equipo.	Escenario 1: Consulta exitosa de retrospectivas
+
+Dado que el usuario envía una solicitud GET para consultar las retrospectivas pasadas del proyecto,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con la lista de retrospectivas disponibles.
+
+Escenario 2: No existen retrospectivas
+
+Dado que el usuario envía una solicitud GET y el proyecto no tiene retrospectivas registradas,
+Cuando la API procesa la solicitud,
+Entonces el sistema deberá devolver un 200 OK con una lista vacía indicando que no hay retrospectivas.	EP007

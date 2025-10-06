@@ -9,14 +9,11 @@ namespace c4_model_design
 
         // Components del Project Service
         public Component ProjectController { get; private set; }
-        public Component EpicController { get; private set; }
-        public Component UserStoryController { get; private set; }
-        public Component TaskController { get; private set; }
+        public Component OKRController { get; private set; }
         public Component ProjectManagementService { get; private set; }
         public Component ReportingService { get; private set; }
-        public Component EstimationService { get; private set; }
+        public Component OKRService { get; private set; }
         public Component ProjectRepository { get; private set; }
-        public Component BacklogRepository { get; private set; }
 
         public ProjectComponents(C4 c4)
         {
@@ -44,21 +41,9 @@ namespace c4_model_design
                 "Spring Boot Controller"
             );
 
-            EpicController = projectService.AddComponent(
-                "Epic Controller",
-                "Gestión de épicas",
-                "Spring Boot Controller"
-            );
-
-            UserStoryController = projectService.AddComponent(
-                "User Story Controller",
-                "Gestión de historias de usuario",
-                "Spring Boot Controller"
-            );
-
-            TaskController = projectService.AddComponent(
-                "Task Controller",
-                "Gestión de tareas",
+            OKRController = projectService.AddComponent(
+                "OKR Controller",
+                "Gestión de OKRs (Objectives and Key Results)",
                 "Spring Boot Controller"
             );
 
@@ -74,21 +59,15 @@ namespace c4_model_design
                 "Spring Service"
             );
 
-            EstimationService = projectService.AddComponent(
-                "Estimation Service",
-                "Gestión de story points y estimaciones",
+            OKRService = projectService.AddComponent(
+                "OKR Service",
+                "Lógica de negocio para la gestión de OKRs",
                 "Spring Service"
             );
 
             ProjectRepository = projectService.AddComponent(
                 "Project Repository",
                 "Acceso a datos de proyectos en BD centralizada",
-                "Spring Data JPA"
-            );
-
-            BacklogRepository = projectService.AddComponent(
-                "Backlog Repository",
-                "Acceso a datos de backlog básico en BD centralizada",
                 "Spring Data JPA"
             );
         }
@@ -108,53 +87,38 @@ namespace c4_model_design
             // Relaciones entre componentes del Project Service
             // Controllers -> Services
             ProjectController.Uses(ProjectManagementService, "Ejecuta lógica de negocio para proyectos");
-            EpicController.Uses(ProjectManagementService, "Ejecuta lógica de negocio para épicas");
-            UserStoryController.Uses(ProjectManagementService, "Ejecuta lógica de negocio para user stories");
-            TaskController.Uses(ProjectManagementService, "Ejecuta lógica de negocio para tareas");
-
-            // Controllers -> Repositories
-            ProjectController.Uses(ProjectRepository, "CRUD de proyectos");
-            EpicController.Uses(BacklogRepository, "Gestión de épicas");
-            UserStoryController.Uses(BacklogRepository, "Gestión de historias de usuario");
-            TaskController.Uses(BacklogRepository, "Gestión de tareas");
+            OKRController.Uses(OKRService, "Ejecuta lógica de negocio para OKRs");
 
             // Services -> Repositories
             ProjectManagementService.Uses(ProjectRepository, "Acceso a datos de proyectos");
-            ProjectManagementService.Uses(BacklogRepository, "Acceso a datos de backlog");
             ReportingService.Uses(ProjectRepository, "Genera reportes de proyectos");
-            ReportingService.Uses(BacklogRepository, "Genera reportes de backlog");
-            EstimationService.Uses(BacklogRepository, "Gestiona estimaciones");
+            OKRService.Uses(ProjectRepository, "Acceso a datos de OKRs");
 
             // Services internos
             ProjectManagementService.Uses(ReportingService, "Genera reportes automáticos");
-            ProjectManagementService.Uses(EstimationService, "Calcula estimaciones");
-            EstimationService.Uses(ProjectManagementService, "Actualiza métricas de proyecto");
+            ProjectManagementService.Uses(OKRService, "Gestiona OKRs del proyecto");
 
             // Relación con la base de datos
-            ProjectRepository.Uses(centralDatabase, "Lee y escribe datos de proyectos", "JDBC");
-            BacklogRepository.Uses(centralDatabase, "Lee y escribe datos de backlog", "JDBC");
+            ProjectRepository.Uses(centralDatabase, "Lee y escribe datos de proyectos y OKRs", "JDBC");
 
             // Relación con el API Gateway
             apiGateway.Uses(ProjectController, "Envía solicitudes de gestión de proyectos", "HTTP/REST");
-            apiGateway.Uses(EpicController, "Envía solicitudes de gestión de épicas", "HTTP/REST");
-            apiGateway.Uses(UserStoryController, "Envía solicitudes de gestión de user stories", "HTTP/REST");
-            apiGateway.Uses(TaskController, "Envía solicitudes de gestión de tareas", "HTTP/REST");
+            apiGateway.Uses(OKRController, "Envía solicitudes de gestión de OKRs", "HTTP/REST");
 
             // Relación con Message Queue
             ProjectController.Uses(messageQueue, "Publica eventos de proyecto", "JMS");
             ProjectManagementService.Uses(messageQueue, "Publica eventos de cambios importantes", "JMS");
+            OKRService.Uses(messageQueue, "Publica eventos de actualización de OKRs", "JMS");
 
             // Relaciones con otros servicios
-            ProjectController.Uses(aiService, "Solicita generación de contenido automático", "HTTP/REST");
-            ProjectManagementService.Uses(aiService, "Solicita priorización automática", "HTTP/REST");
-            ProjectController.Uses(subscriptionService, "Valida límites de plan", "HTTP/REST");
+            ProjectManagementService.Uses(aiService, "Solicita priorización automática de proyectos", "HTTP/REST");
+            ProjectController.Uses(subscriptionService, "Valida límites de plan para creación de proyectos", "HTTP/REST");
             ProjectController.Uses(scrumArtifactsService, "Consulta artefactos Scrum relacionados", "HTTP/REST");
 
             // Relación con sistema externo
             ProjectController.Uses(googleMeet, "Crea reuniones para ceremonias", "Google Meet API");
 
             // Relaciones adicionales para flujos completos
-            EstimationService.Uses(ProjectController, "Notifica cambios en estimaciones");
             ReportingService.Uses(ProjectController, "Entrega reportes generados");
         }
 
@@ -179,10 +143,10 @@ namespace c4_model_design
                 Shape = Shape.Component 
             });
             
-            styles.Add(new ElementStyle("Estimation") { 
-                Background = "#8e24aa", 
-                Color = "#ffffff",
-                Shape = Shape.Component 
+            styles.Add(new ElementStyle("OKR Management") {
+                Background = "#fbc02d",
+                Color = "#000000",
+                Shape = Shape.Component
             });
         }
 
@@ -196,11 +160,10 @@ namespace c4_model_design
                 "ProjectComponents",
                 "Componentes del servicio de Project Management"
             );
-
-            // Agregar todos los componentes del Project Service
-            componentView.AddAllComponents();
             
-            // Agregar elementos externos relacionados
+            componentView.AddAllComponents();
+
+            // Obtener contenedores y sistemas externos para la vista
             var centralDatabase = scrumPlatform.Containers.First(c => c.Name == "Centralized Database");
             var apiGateway = scrumPlatform.Containers.First(c => c.Name == "API Gateway");
             var messageQueue = scrumPlatform.Containers.First(c => c.Name == "Message Queue");
@@ -208,7 +171,7 @@ namespace c4_model_design
             var scrumArtifactsService = scrumPlatform.Containers.First(c => c.Name == "Scrum Artifacts Service");
             var subscriptionService = scrumPlatform.Containers.First(c => c.Name == "Subscription Service");
             var googleMeet = c4.Model.SoftwareSystems.First(s => s.Name == "Google Meet");
-            
+
             componentView.Add(centralDatabase);
             componentView.Add(apiGateway);
             componentView.Add(messageQueue);
@@ -217,7 +180,11 @@ namespace c4_model_design
             componentView.Add(subscriptionService);
             componentView.Add(googleMeet);
 
-
+            // Aplicar tags para estilos
+            ProjectManagementService.AddTags("Project Management");
+            ReportingService.AddTags("Reporting");
+            OKRService.AddTags("OKR Management");
+            OKRController.AddTags("OKR Management");
         }
     }
 }
