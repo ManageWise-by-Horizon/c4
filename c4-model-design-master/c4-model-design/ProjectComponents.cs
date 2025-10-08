@@ -7,13 +7,11 @@ namespace c4_model_design
     {
         private readonly C4 c4;
 
-        // Components del Project Service
-        public Component ProjectController { get; private set; }
-        public Component OKRController { get; private set; }
-        public Component ProjectManagementService { get; private set; }
-        public Component ReportingService { get; private set; }
-        public Component OKRService { get; private set; }
-        public Component ProjectRepository { get; private set; }
+        // Project Management Layers
+        public Component ProjectManagementInterfaceLayer { get; private set; }
+        public Component ProjectManagementApplicationLayer { get; private set; }
+        public Component ProjectManagementDomainLayer { get; private set; }
+        public Component ProjectManagementInfrastructureLayer { get; private set; }
 
         public ProjectComponents(C4 c4)
         {
@@ -30,44 +28,34 @@ namespace c4_model_design
 
         private void AddElements()
         {
-            // Buscar el contenedor Project Service
             var scrumPlatform = c4.Model.SoftwareSystems.First(s => s.Name == "ManageWise");
             var projectService = scrumPlatform.Containers.First(c => c.Name == "Project Management Service");
 
-            // Crear componentes del Project Service
-            ProjectController = projectService.AddComponent(
-                "Project Controller",
-                "CRUD de proyectos y equipos",
-                "Spring Boot Controller"
+            // Interface Layer
+            ProjectManagementInterfaceLayer = projectService.AddComponent(
+                "Project Management Interface Layer",
+                "Controladores REST que exponen endpoints para la gestión de proyectos, equipos y OKRs.",
+                "Spring Boot Controllers"
             );
 
-            OKRController = projectService.AddComponent(
-                "OKR Controller",
-                "Gestión de OKRs (Objectives and Key Results)",
-                "Spring Boot Controller"
+            // Application Layer
+            ProjectManagementApplicationLayer = projectService.AddComponent(
+                "Project Management Application Layer",
+                "Servicios de aplicación que orquestan los casos de uso de negocio.",
+                "Spring Services"
             );
 
-            ProjectManagementService = projectService.AddComponent(
-                "Project Management Service",
-                "Lógica de negocio para gestión de proyectos",
-                "Spring Service"
+            // Domain Layer
+            ProjectManagementDomainLayer = projectService.AddComponent(
+                "Project Management Domain Layer",
+                "Modelo de dominio con entidades, agregados y lógica de negocio pura.",
+                "Domain Model"
             );
 
-            ReportingService = projectService.AddComponent(
-                "Reporting Service",
-                "Generación de reportes básicos de proyecto",
-                "Spring Service"
-            );
-
-            OKRService = projectService.AddComponent(
-                "OKR Service",
-                "Lógica de negocio para la gestión de OKRs",
-                "Spring Service"
-            );
-
-            ProjectRepository = projectService.AddComponent(
-                "Project Repository",
-                "Acceso a datos de proyectos en BD centralizada",
+            // Infrastructure Layer
+            ProjectManagementInfrastructureLayer = projectService.AddComponent(
+                "Project Management Infrastructure Layer",
+                "Repositorios y adaptadores para persistencia y comunicación externa.",
                 "Spring Data JPA"
             );
         }
@@ -82,44 +70,20 @@ namespace c4_model_design
             var aiService = scrumPlatform.Containers.First(c => c.Name == "AI Integration Service");
             var scrumArtifactsService = scrumPlatform.Containers.First(c => c.Name == "Scrum Artifacts Service");
             var subscriptionService = scrumPlatform.Containers.First(c => c.Name == "Subscription Service");
-            var googleMeet = c4.Model.SoftwareSystems.First(s => s.Name == "Google Meet");
 
-            // Relaciones entre componentes del Project Service
-            // Controllers -> Services
-            ProjectController.Uses(ProjectManagementService, "Ejecuta lógica de negocio para proyectos");
-            OKRController.Uses(OKRService, "Ejecuta lógica de negocio para OKRs");
+            // Relaciones entre capas arquitectónicas
+            apiGateway.Uses(ProjectManagementInterfaceLayer, "Envía solicitudes HTTP", "HTTP/REST");
+            ProjectManagementInterfaceLayer.Uses(ProjectManagementApplicationLayer, "Delega casos de uso");
+            ProjectManagementApplicationLayer.Uses(ProjectManagementDomainLayer, "Utiliza lógica de negocio");
+            ProjectManagementApplicationLayer.Uses(ProjectManagementInfrastructureLayer, "Solicita persistencia");
+            ProjectManagementInfrastructureLayer.Uses(ProjectManagementDomainLayer, "Reconstruye agregados");
+            ProjectManagementInfrastructureLayer.Uses(centralDatabase, "Persiste datos", "JDBC");
 
-            // Services -> Repositories
-            ProjectManagementService.Uses(ProjectRepository, "Acceso a datos de proyectos");
-            ReportingService.Uses(ProjectRepository, "Genera reportes de proyectos");
-            OKRService.Uses(ProjectRepository, "Acceso a datos de OKRs");
-
-            // Services internos
-            ProjectManagementService.Uses(ReportingService, "Genera reportes automáticos");
-            ProjectManagementService.Uses(OKRService, "Gestiona OKRs del proyecto");
-
-            // Relación con la base de datos
-            ProjectRepository.Uses(centralDatabase, "Lee y escribe datos de proyectos y OKRs", "JDBC");
-
-            // Relación con el API Gateway
-            apiGateway.Uses(ProjectController, "Envía solicitudes de gestión de proyectos", "HTTP/REST");
-            apiGateway.Uses(OKRController, "Envía solicitudes de gestión de OKRs", "HTTP/REST");
-
-            // Relación con Message Queue
-            ProjectController.Uses(messageQueue, "Publica eventos de proyecto", "JMS");
-            ProjectManagementService.Uses(messageQueue, "Publica eventos de cambios importantes", "JMS");
-            OKRService.Uses(messageQueue, "Publica eventos de actualización de OKRs", "JMS");
-
-            // Relaciones con otros servicios
-            ProjectManagementService.Uses(aiService, "Solicita priorización automática de proyectos", "HTTP/REST");
-            ProjectController.Uses(subscriptionService, "Valida límites de plan para creación de proyectos", "HTTP/REST");
-            ProjectController.Uses(scrumArtifactsService, "Consulta artefactos Scrum relacionados", "HTTP/REST");
-
-            // Relación con sistema externo
-            ProjectController.Uses(googleMeet, "Crea reuniones para ceremonias", "Google Meet API");
-
-            // Relaciones adicionales para flujos completos
-            ReportingService.Uses(ProjectController, "Entrega reportes generados");
+            // Relaciones con otros bounded contexts
+            ProjectManagementApplicationLayer.Uses(aiService, "Solicita servicios de IA", "HTTP/REST");
+            ProjectManagementApplicationLayer.Uses(subscriptionService, "Valida límites de plan", "HTTP/REST");
+            ProjectManagementApplicationLayer.Uses(scrumArtifactsService, "Consulta artefactos Scrum", "HTTP/REST");
+            ProjectManagementApplicationLayer.Uses(messageQueue, "Publica eventos de dominio", "JMS");
         }
 
         private void ApplyStyles()
@@ -130,21 +94,27 @@ namespace c4_model_design
             // Los estilos básicos (Component, Spring Boot Controller, Spring Service, Spring Data JPA)
             // ya están definidos en otros diagramas de componentes
 
-            // Estilos específicos para funcionalidades de proyecto (únicos de este servicio)
-            styles.Add(new ElementStyle("Project Management") { 
-                Background = "#3949ab", 
-                Color = "#ffffff",
+            // Estilos para las capas arquitectónicas
+            styles.Add(new ElementStyle("Interface Layer") { 
+                Background = "#1976D2", 
+                Color = "#000000",
+                Shape = Shape.Component 
+            });
+
+            styles.Add(new ElementStyle("Application Layer") {
+                Background = "#1976D2",
+                Color = "#000000",
+                Shape = Shape.Component
+            });
+            
+            styles.Add(new ElementStyle("Domain Layer") { 
+                Background = "#1976D2", 
+                Color = "#000000",
                 Shape = Shape.Component 
             });
             
-            styles.Add(new ElementStyle("Reporting") { 
-                Background = "#43a047", 
-                Color = "#ffffff",
-                Shape = Shape.Component 
-            });
-            
-            styles.Add(new ElementStyle("OKR Management") {
-                Background = "#fbc02d",
+            styles.Add(new ElementStyle("Infrastructure Layer") {
+                Background = "#1976D2",
                 Color = "#000000",
                 Shape = Shape.Component
             });
@@ -158,7 +128,7 @@ namespace c4_model_design
             var componentView = c4.ViewSet.CreateComponentView(
                 projectService,
                 "ProjectComponents",
-                "Componentes del servicio de Project Management"
+                "Componentes del servicio de Project Management (Enfoque DDD)"
             );
             
             componentView.AddAllComponents();
@@ -170,7 +140,6 @@ namespace c4_model_design
             var aiService = scrumPlatform.Containers.First(c => c.Name == "AI Integration Service");
             var scrumArtifactsService = scrumPlatform.Containers.First(c => c.Name == "Scrum Artifacts Service");
             var subscriptionService = scrumPlatform.Containers.First(c => c.Name == "Subscription Service");
-            var googleMeet = c4.Model.SoftwareSystems.First(s => s.Name == "Google Meet");
 
             componentView.Add(centralDatabase);
             componentView.Add(apiGateway);
@@ -178,13 +147,12 @@ namespace c4_model_design
             componentView.Add(aiService);
             componentView.Add(scrumArtifactsService);
             componentView.Add(subscriptionService);
-            componentView.Add(googleMeet);
 
-            // Aplicar tags para estilos
-            ProjectManagementService.AddTags("Project Management");
-            ReportingService.AddTags("Reporting");
-            OKRService.AddTags("OKR Management");
-            OKRController.AddTags("OKR Management");
+            // Aplicar tags para estilos de capas
+            ProjectManagementInterfaceLayer.AddTags("Interface Layer");
+            ProjectManagementApplicationLayer.AddTags("Application Layer");
+            ProjectManagementDomainLayer.AddTags("Domain Layer");
+            ProjectManagementInfrastructureLayer.AddTags("Infrastructure Layer");
         }
     }
 }

@@ -1,0 +1,175 @@
+@startuml ProjectManagement_ApplicationLayer
+title Project Management - Application Layer
+
+' ======= CONFIGURACIÓN VISUAL GENERAL =======
+left to right direction
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 80
+skinparam minlen 2
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+!theme plain
+
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #B0BEC5
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #607D8B
+}
+skinparam interface {
+  BackgroundColor #E3F2FD
+  BorderColor #1976D2
+}
+
+' ================================================================
+' =================== COMMANDS ===================================
+' ================================================================
+package "Commands" <<Rectangle>> {
+  class CreateProjectCommand {
+    + name: string
+    + description: string
+    + ownerId: string
+  }
+
+  class AddMemberCommand {
+    + projectId: string
+    + userId: string
+    + role: string
+  }
+
+  class CreateOkrCommand {
+    + projectId: string
+    + objective: string
+    + description: string
+  }
+}
+
+' ================================================================
+' =================== COMMAND HANDLERS ===========================
+' ================================================================
+package "Command Handlers" <<Rectangle>> {
+  class CreateProjectCommandHandler {
+    - _projectRepository: IProjectRepository
+    - _projectFactory: ProjectFactory
+    + handle(command: CreateProjectCommand): void
+  }
+
+  class AddMemberCommandHandler {
+    - _projectRepository: IProjectRepository
+    - _memberFactory: ProjectMemberFactory
+    + handle(command: AddMemberCommand): void
+  }
+
+  class CreateOkrCommandHandler {
+    - _projectRepository: IProjectRepository
+    - _okrFactory: OKRFactory
+    + handle(command: CreateOkrCommand): void
+  }
+}
+
+' ================================================================
+' =================== QUERIES & DTOs =============================
+' ================================================================
+package "Queries & Read Models" <<Rectangle>> {
+  class GetProjectByIdQuery {
+    + projectId: string
+  }
+
+  class GetOkrsForProjectQuery {
+    + projectId: string
+  }
+
+  class ProjectResponse {
+     ' DTO for read operations
+  }
+
+  class OkrResponse {
+     ' DTO for read operations
+  }
+}
+
+' ================================================================
+' =================== QUERY HANDLERS =============================
+' ================================================================
+package "Query Handlers" <<Rectangle>> {
+  class GetProjectByIdQueryHandler {
+    - _projectRepository: IProjectRepository
+    + handle(query: GetProjectByIdQuery): ProjectResponse
+  }
+
+  class GetOkrsForProjectQueryHandler {
+    - _okrRepository: IOKRRepository
+    + handle(query: GetOkrsForProjectQuery): List<OkrResponse>
+  }
+}
+
+' ================================================================
+' =================== DOMAIN EVENTS & HANDLERS ===================
+' ================================================================
+package "Events & Handlers" <<Rectangle>> {
+  class ProjectCreatedEvent {
+    + projectId: string
+  }
+
+  class MemberAddedEvent {
+    + projectId: string
+    + userId: string
+  }
+
+  class SendWelcomeEmailOnMemberAddedHandler {
+    - _emailService: IEmailService
+    + handle(event: MemberAddedEvent): void
+  }
+}
+
+' ================================================================
+' =================== ABSTRACTIONS (Dependencies) ================
+' ================================================================
+package "Abstractions" <<Rectangle>> {
+  interface IProjectRepository
+  interface IOKRRepository
+  interface IEmailService
+  class ProjectFactory
+  class ProjectMemberFactory
+  class OKRFactory
+}
+
+' ================================================================
+' =================== DEPENDENCIES ===============================
+' ================================================================
+
+' Command flow
+CreateProjectCommandHandler ..> CreateProjectCommand : handles
+AddMemberCommandHandler ..> AddMemberCommand : handles
+CreateOkrCommandHandler ..> CreateOkrCommand : handles
+
+' Query flow
+GetProjectByIdQueryHandler ..> GetProjectByIdQuery : handles
+GetOkrsForProjectQueryHandler ..> GetOkrsForProjectQuery : handles
+
+' Handler dependencies on Domain/Infrastructure abstractions
+CreateProjectCommandHandler --> IProjectRepository
+CreateProjectCommandHandler --> ProjectFactory
+AddMemberCommandHandler --> IProjectRepository
+AddMemberCommandHandler --> ProjectMemberFactory
+CreateOkrCommandHandler --> IProjectRepository
+CreateOkrCommandHandler --> OKRFactory
+
+GetProjectByIdQueryHandler --> IProjectRepository
+GetOkrsForProjectQueryHandler --> IOKRRepository
+
+' Query Handlers return DTOs
+GetProjectByIdQueryHandler ..> ProjectResponse : returns
+GetOkrsForProjectQueryHandler ..> OkrResponse : returns
+
+' Events flow
+CreateProjectCommandHandler .[#red].> ProjectCreatedEvent : raises
+AddMemberCommandHandler .[#red].> MemberAddedEvent : raises
+SendWelcomeEmailOnMemberAddedHandler ..> MemberAddedEvent : handles
+SendWelcomeEmailOnMemberAddedHandler --> IEmailService
+
+@enduml

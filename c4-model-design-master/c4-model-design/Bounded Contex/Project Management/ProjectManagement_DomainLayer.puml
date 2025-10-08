@@ -1,0 +1,288 @@
+@startuml ProjectManagement_DomainLayer
+title Project Management - Domain Layer
+
+' ======= CONFIGURACIÓN VISUAL GENERAL =======
+left to right direction
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 80
+skinparam minlen 2
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+!theme plain
+
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #B0BEC5
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #607D8B
+}
+skinparam interface {
+  BackgroundColor #E3F2FD
+  BorderColor #1976D2
+}
+
+' ================================================================
+' =================== VALUE OBJECTS ===============================
+' ================================================================
+package "Value Objects" <<Rectangle>> {
+  class ProjectStatus {
+    - value: string
+    --
+    {static} + DRAFT: ProjectStatus
+    {static} + ACTIVE: ProjectStatus
+    {static} + ON_HOLD: ProjectStatus
+    {static} + COMPLETED: ProjectStatus
+    {static} + ARCHIVED: ProjectStatus
+  }
+
+  class DateRange {
+    - startDate: DateTime
+    - endDate: DateTime
+    --
+    + validate(): void
+    + isActive(): boolean
+    + getDuration(): number
+  }
+
+  class UserId {
+    - value: string
+    --
+    + equals(other): boolean
+  }
+
+  class ProjectMemberId {
+    - value: string
+    --
+    + equals(other): boolean
+  }
+
+  class MemberRole {
+    - value: string
+    --
+    {static} + OWNER: MemberRole
+    {static} + ADMIN: MemberRole
+    {static} + MEMBER: MemberRole
+    {static} + VIEWER: MemberRole
+  }
+
+  class Permission {
+    - value: string
+    --
+    {static} + MANAGE_MEMBERS: Permission
+    {static} + MANAGE_TASKS: Permission
+    {static} + MANAGE_OKRS: Permission
+    {static} + VIEW_ONLY: Permission
+    {static} + DELETE_PROJECT: Permission
+  }
+
+  class OKRId {
+    - value: string
+    --
+    + equals(other): boolean
+  }
+}
+
+' ================================================================
+' =================== ENTITIES ===================================
+' ================================================================
+package "Entities" <<Rectangle>> {
+  class ProjectMember {
+    - id: ProjectMemberId
+    - userId: UserId
+    - projectId: string
+    - role: MemberRole
+    - permissions: List<Permission>
+    - joinedAt: DateTime
+    --
+    + assignRole(role): void
+    + grantPermission(permission): void
+    + revokePermission(permission): void
+    + hasPermission(permission): boolean
+    + canManageTasks(): boolean
+    + canInviteMembers(): boolean
+  }
+
+  class OKR {
+    - id: OKRId
+    - objective: string
+    - description: string
+    - currentValue: number
+    - targetValue: number
+    - unit: string
+    - projectId: string
+    - progress: number
+    - targetDate: DateTime
+    - createdAt: DateTime
+    --
+    + updateProgress(progress): void
+    + calculateProgress(): number
+    + isCompleted(): boolean
+  }
+}
+
+' ================================================================
+' =================== AGGREGATES =================================
+' ================================================================
+package "Aggregates" <<Rectangle>> {
+  class Project <<Aggregate Root>> {
+    - id: string
+    - name: string
+    - description: string
+    - status: ProjectStatus
+    - dateRange: DateRange
+    - ownerId: UserId
+    - members: List<ProjectMember>
+    - okrs: List<OKR>
+    - createdAt: DateTime
+    - updatedAt: DateTime
+    --
+    + create(name, description, owner): Project
+    + updateDetails(name, description): void
+    + changeStatus(status): void
+    + addMember(member): void
+    + removeMember(memberId): void
+    + addOKR(okr): void
+    + updateOKR(okrId, progress): void
+    + canUserModify(userId): boolean
+    + isOwner(userId): boolean
+  }
+}
+
+' ================================================================
+' =================== DOMAIN SERVICES =============================
+' ================================================================
+package "Domain Services" <<Rectangle>> {
+  class ProjectMemberService {
+    --
+    + canInviteMember(project, inviter): boolean
+    + canRemoveMember(project, remover, targetMember): boolean
+    + canModifyPermissions(project, modifier, targetMember): boolean
+    + assignDefaultPermissions(role): List<Permission>
+  }
+
+  class OKRService {
+    --
+    + canCreateOKR(project, creator): boolean
+    + canUpdateOKR(okr, updater): boolean
+    + canDeleteOKR(okr, deleter): boolean
+    + validateOKRTargets(okr): ValidationResult
+    + calculateProjectProgress(project): number
+    + validateOKRDates(okr): ValidationResult
+  }
+
+  class ProjectValidationService {
+    --
+    + canCreateProject(creator): boolean
+    + canModifyProject(project, modifier): boolean
+    + canDeleteProject(project, deleter): boolean
+    + validateProjectDates(dateRange): ValidationResult
+    + validateProjectName(name): ValidationResult
+    + validateProjectDescription(description): ValidationResult
+  }
+
+  class ProjectAccessService {
+    --
+    + hasViewAccess(project, user): boolean
+    + hasEditAccess(project, user): boolean
+    + hasAdminAccess(project, user): boolean
+    + canInviteToProject(project, inviter): boolean
+    + canManageOKRs(project, user): boolean
+    + canManageMembers(project, user): boolean
+  }
+}
+
+' ================================================================
+' =================== FACTORIES ==================================
+' ================================================================
+package "Factories" <<Rectangle>> {
+  class ProjectFactory {
+    --
+    + createProject(name, description, owner): Project
+    + createWithDefaults(name, owner): Project
+    + createFromTemplate(template, owner): Project
+  }
+
+  class ProjectMemberFactory {
+    --
+    + createMember(userId, projectId, role): ProjectMember
+    + createOwner(userId, projectId): ProjectMember
+    + createWithPermissions(userId, projectId, role, permissions): ProjectMember
+    + createFromInvitation(invitation): ProjectMember
+  }
+
+  class OKRFactory {
+    --
+    + createOKR(objective, targetValue, unit, assignedTo): OKR
+    + createWithDescription(objective, description, targetValue, unit, assignedTo): OKR
+    + createQuarterly(objective, targetValue, unit, assignedTo): OKR
+    + createFromTemplate(template, assignedTo): OKR
+  }
+}
+
+' ================================================================
+' =================== REPOSITORIES ================================
+' ================================================================
+package "Repository Interfaces" <<Rectangle>> {
+  interface IProjectRepository {
+    + findById(id): Project
+    + findByOwnerId(ownerId): List<Project>
+    + findByMemberId(memberId): List<Project>
+    + save(project): void
+    + delete(id): void
+    + search(criteria): List<Project>
+  }
+
+  interface IProjectMemberRepository {
+    + findByProjectId(projectId): List<ProjectMember>
+    + findByUserId(userId): List<ProjectMember>
+    + save(member): void
+    + delete(id): void
+  }
+
+  interface IOKRRepository {
+    + findById(id): OKR
+    + findByProjectId(projectId): List<OKR>
+    + save(okr): void
+    + delete(id): void
+  }
+}
+
+' ================================================================
+' =================== RELATIONSHIPS ===============================
+' ================================================================
+Project "1" *-- "0..*" ProjectMember : contains
+Project "1" *-- "0..*" OKR : contains
+
+Project *-- ProjectStatus
+Project *-- DateRange
+Project *-- UserId
+
+ProjectMember *-- ProjectMemberId
+ProjectMember *-- UserId
+ProjectMember *-- MemberRole
+ProjectMember *-- Permission
+
+OKR *-- OKRId
+
+ProjectFactory ..> Project : creates
+ProjectMemberFactory ..> ProjectMember : creates
+ProjectMemberFactory ..> MemberRole : uses
+ProjectMemberFactory ..> Permission : assigns
+OKRFactory ..> OKR : creates
+OKRFactory ..> OKRId : generates
+
+ProjectMemberService ..> Project : uses
+ProjectMemberService ..> ProjectMember : uses
+OKRService ..> Project : uses
+ProjectValidationService ..> Project : validates
+ProjectAccessService ..> Project : uses
+
+IProjectRepository ..> Project : manages
+IProjectMemberRepository ..> ProjectMember : manages
+IOKRRepository ..> OKR : manages
+
+@enduml

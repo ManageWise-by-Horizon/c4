@@ -1,0 +1,75 @@
+@startuml ProjectManagement_DatabaseDiagram
+title Project Management - Database Schema
+
+' --- Configuración Visual ---
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+!define table(x) class x << (T, #Database) >>
+
+
+
+' --- Definición de Tablas ---
+
+table(projects) {
+  + **id**: UUID <<PK>>
+  --
+  name: VARCHAR(255)
+  description: TEXT
+  status: VARCHAR(50)
+  start_date: TIMESTAMP
+  end_date: TIMESTAMP
+  owner_id: UUID <<FK>>
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+table(project_members) {
+  + **id**: UUID <<PK>>
+  --
+  project_id: UUID <<FK>>
+  user_id: UUID <<FK>>
+  role: VARCHAR(50)
+  joined_at: TIMESTAMP
+}
+
+table(project_member_permissions) {
+  + **project_member_id**: UUID <<PK>> <<FK>>
+  + **permission**: VARCHAR(50) <<PK>>
+}
+
+table(okrs) {
+  + **id**: UUID <<PK>>
+  --
+  project_id: UUID <<FK>>
+  objective: VARCHAR(255)
+  description: TEXT
+  current_value: NUMERIC
+  target_value: NUMERIC
+  unit: VARCHAR(50)
+  target_date: TIMESTAMP
+  created_at: TIMESTAMP
+}
+
+' --- Relaciones entre Tablas ---
+
+' Un proyecto tiene muchos miembros y muchos OKRs
+projects "1" -- "0..*" project_members : contains
+projects "1" -- "0..*" okrs : contains
+
+' Un miembro tiene muchos permisos (tabla de unión)
+project_members "1" -- "0..*" project_member_permissions : has
+
+' --- Notas ---
+note as UsersContextNote
+  La columna `user_id` en `project_members`
+  y `owner_id` en `projects` hacen referencia
+  a una tabla `users` que probablemente
+  reside en el Bounded Context de IAM.
+end note
+
+projects .. UsersContextNote
+project_members .. UsersContextNote
+
+@enduml

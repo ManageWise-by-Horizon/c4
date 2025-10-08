@@ -1,0 +1,106 @@
+@startuml ProjectManagement_InterfaceLayer
+title Project Management - Interface Layer
+
+' ======= CONFIGURACIÓN VISUAL GENERAL =======
+left to right direction
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 80
+skinparam minlen 2
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+!theme plain
+
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #B0BEC5
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #607D8B
+}
+skinparam interface {
+  BackgroundColor #E3F2FD
+  BorderColor #1976D2
+}
+
+' ================================================================
+' =================== DTOs (Data Transfer Objects) ===============
+' ================================================================
+package "Data Transfer Objects" <<Rectangle>> {
+  class CreateProjectRequest {
+    + name: string
+    + description: string
+    + ownerId: string
+  }
+
+  class AddMemberRequest {
+    + userId: string
+    + role: string
+  }
+
+  class CreateOkrRequest {
+    + objective: string
+    + description: string
+  }
+
+  class ProjectResponse {
+    + id: string
+    + name: string
+    + description: string
+    + status: string
+  }
+
+  class OkrResponse {
+    + id: string
+    + objective: string
+    + progress: float
+  }
+}
+
+' ================================================================
+' =================== CONTROLLERS ================================
+' ================================================================
+package "Controllers" <<Rectangle>> {
+  class ProjectsController {
+    + {method} POST /projects(req: CreateProjectRequest): ProjectResponse
+    + {method} GET /projects/{id}: ProjectResponse
+    + {method} PUT /projects/{id}(...): void
+    + {method} DELETE /projects/{id}: void
+  }
+
+  class ProjectMembersController {
+    + {method} POST /projects/{id}/members(req: AddMemberRequest): void
+    + {method} DELETE /projects/{id}/members/{userId}: void
+  }
+
+  class OKRsController {
+    + {method} POST /projects/{id}/okrs(req: CreateOkrRequest): OkrResponse
+    + {method} GET /projects/{id}/okrs: List<OkrResponse>
+  }
+}
+
+' ================================================================
+' =================== APPLICATION SERVICES (Boundary) ============
+' ================================================================
+package "Application Services" <<Rectangle>> {
+  interface IProjectApplicationService
+  interface IMemberApplicationService
+  interface IOkrApplicationService
+}
+
+' ================================================================
+' =================== DEPENDENCIAS ===============================
+' ================================================================
+ProjectsController ..> IProjectApplicationService
+ProjectMembersController ..> IMemberApplicationService
+OKRsController ..> IOkrApplicationService
+
+ProjectsController --> CreateProjectRequest
+ProjectsController --> ProjectResponse
+ProjectMembersController --> AddMemberRequest
+OKRsController --> CreateOkrRequest
+OKRsController --> OkrResponse
+
+@enduml

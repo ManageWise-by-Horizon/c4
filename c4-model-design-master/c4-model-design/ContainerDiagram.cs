@@ -193,7 +193,7 @@ namespace c4_model_design
             NotificationService.Uses(MessageQueue, "Consume eventos para notificaciones", "JMS");
 
             // Relationships - Services to external systems
-            ProjectService.Uses(googleMeet, "Crea reuniones para ceremonias", "Google Meet API");
+            ScrumArtifactsService.Uses(googleMeet, "Crea reuniones para ceremonias", "Google Meet API");
             NotificationService.Uses(firebase, "Envía notificaciones push", "Firebase API");
             AiService.Uses(grokAI, "Consulta modelos de IA", "HTTPS/REST");
             IamService.Uses(emailProvider, "Envía correo de restablecimiento de contraseña", "SMTP/REST");

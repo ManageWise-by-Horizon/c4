@@ -1,0 +1,58 @@
+@startuml ProjectManagement_DomainLayer_Simplified
+title Project Management - Class Diagram
+
+' ======= CONFIGURACIÓN VISUAL GENERAL =======
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+!theme plain
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #607D8B
+}
+
+' ================================================================
+' =================== AGGREGATE & ENTITIES =======================
+' ================================================================
+
+class "Project"  {
+  - id: string
+  - name: string
+  - description: string
+  - status: ProjectStatus
+  - ownerId: UserId
+  --
+  + {static} create(name, description, owner): Project
+  + changeStatus(status: ProjectStatus): void
+  + addMember(member: ProjectMember): void
+  + removeMember(memberId: ProjectMemberId): void
+  + addOKR(okr: OKR): void
+}
+
+class "ProjectMember" {
+  - id: ProjectMemberId
+  - userId: UserId
+  - role: MemberRole
+  - joinedAt: DateTime
+  --
+  + assignRole(role: MemberRole): void
+}
+
+class "OKR" {
+  - id: OKRId
+  - objective: string
+  - description: string
+  - progress: float
+  --
+  + updateProgress(progress: float): void
+}
+
+' ================================================================
+' =================== RELATIONSHIPS ===============================
+' ================================================================
+Project "1" *-- "0..*" ProjectMember : contains >
+Project "1" *-- "0..*" OKR : contains >
+
+@enduml

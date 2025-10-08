@@ -1,0 +1,99 @@
+@startuml ProjectManagement_InfrastructureLayer
+title Project Management - Infrastructure Layer
+
+' ======= CONFIGURACIÓN VISUAL GENERAL =======
+left to right direction
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 100
+skinparam ranksep 80
+skinparam minlen 2
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+!theme plain
+
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #B0BEC5
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #607D8B
+}
+skinparam interface {
+  BackgroundColor #E3F2FD
+  BorderColor #1976D2
+}
+
+' ================================================================
+' =================== INTERFACES (from other layers) =============
+' ================================================================
+package "Abstractions (from Domain/Application)" <<Rectangle>> {
+  interface IProjectRepository {
+    + findById(id): Project
+    + save(project): void
+  }
+
+  interface IOKRRepository {
+    + findById(id): OKR
+    + save(okr): void
+  }
+
+  interface IEmailService {
+    + sendEmail(to, subject, body): void
+  }
+}
+
+' ================================================================
+' =================== PERSISTENCE (PostgreSQL) ===================
+' ================================================================
+package "Persistence" <<Rectangle>> {
+  class ProjectManagementDbContext {
+    + Projects: DbSet<Project>
+    + OKRs: DbSet<OKR>
+    --
+    # onModelCreating(modelBuilder): void
+  }
+
+  class ProjectRepository {
+    - _context: ProjectManagementDbContext
+    --
+    + findById(id): Project
+    + save(project): void
+  }
+
+  class OKRRepository {
+    - _context: ProjectManagementDbContext
+    --
+    + findById(id): OKR
+    + save(okr): void
+  }
+}
+
+' ================================================================
+' =================== EXTERNAL SERVICES ==========================
+' ================================================================
+package "External Service Adapters" <<Rectangle>> {
+  class SendGridEmailService {
+    - _sendGridClient: SendGridClient
+    --
+    + sendEmail(to, subject, body): void
+  }
+}
+
+' ================================================================
+' =================== DEPENDENCIES ===============================
+' ================================================================
+
+' Repository Implementations
+ProjectRepository .u.|> IProjectRepository
+OKRRepository .u.|> IOKRRepository
+
+' Repositories use DbContext
+ProjectRepository --> ProjectManagementDbContext
+OKRRepository --> ProjectManagementDbContext
+
+' External Service Implementations
+SendGridEmailService .u.|> IEmailService
+
+@enduml
