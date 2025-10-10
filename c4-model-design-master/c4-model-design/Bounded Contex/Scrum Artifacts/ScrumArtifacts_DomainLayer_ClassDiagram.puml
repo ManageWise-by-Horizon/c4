@@ -1,0 +1,119 @@
+@startuml ScrumArtifacts_DatabaseDiagram
+title Scrum Artifacts - Database Diagram 
+
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+left to right direction
+
+entity "Sprint" as sprint {
+  * id : UUID <<PK>>
+  --
+  name : varchar(100)
+  start_date : date
+  end_date : date
+  status : varchar(20)
+  capacity : int
+}
+
+entity "UserStory" as user_story {
+  * id : UUID <<PK>>
+  --
+  sprint_id : UUID <<FK>>
+  epic_id : UUID <<FK>>
+  backlog_id : UUID <<FK>>
+  title : varchar(150)
+  description : text
+  priority : int
+  state : varchar(20)
+  assigned_to : UUID
+}
+
+entity "Task" as task {
+  * id : UUID <<PK>>
+  --
+  user_story_id : UUID <<FK>>
+  sprint_id : UUID <<FK>>
+  name : varchar(150)
+  description : text
+  state : varchar(20)
+  assigned_to : UUID
+  due_date : date
+}
+
+entity "Epic" as epic {
+  * id : UUID <<PK>>
+  --
+  title : varchar(150)
+  description : text
+  priority : int
+}
+
+entity "ProductBacklog" as backlog {
+  * id : UUID <<PK>>
+  --
+  name : varchar(100)
+}
+
+entity "BacklogItem" as backlog_item {
+  * id : UUID <<PK>>
+  --
+  backlog_id : UUID <<FK>>
+  type : varchar(50)
+  priority : int
+}
+
+entity "Meeting" as meeting {
+  * id : UUID <<PK>>
+  --
+  sprint_id : UUID <<FK>>
+  title : varchar(100)
+  meeting_date : date
+  meeting_time : time
+  meeting_link : varchar(255)
+}
+
+entity "MeetingAttendee" as meeting_attendee {
+  * id : UUID <<PK>>
+  --
+  meeting_id : UUID <<FK>>
+  member_id : UUID
+}
+
+entity "Retrospective" as retrospective {
+  * id : UUID <<PK>>
+  --
+  sprint_id : UUID <<FK>>
+  date : date
+  team_id : UUID
+  what_went_well : text
+  what_could_be_improved : text
+}
+
+entity "ActionItem" as action_item {
+  * id : UUID <<PK>>
+  --
+  retrospective_id : UUID <<FK>>
+  description : text
+  is_completed : boolean
+}
+
+' ===================== RELACIONES =====================
+' Sprint y sus artefactos
+sprint ||--o{ user_story : "1..* contains"
+sprint ||--o{ task : "1..* contains"
+sprint ||--o{ meeting : "1..* coordinates"
+sprint ||--|| retrospective : "1..1 closes with"
+
+' Relaciones adicionales
+user_story ||--o{ task : "1..* breaks down"
+epic ||--o{ user_story : "1..* groups"
+backlog ||--o{ user_story : "1..* originates"
+backlog ||--o{ backlog_item : "1..* includes"
+retrospective ||--o{ action_item : "1..* defines"
+meeting ||--o{ meeting_attendee : "1..* attendees"
+
+@enduml

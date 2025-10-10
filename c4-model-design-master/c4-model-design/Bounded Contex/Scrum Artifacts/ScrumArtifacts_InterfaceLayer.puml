@@ -1,0 +1,100 @@
+@startuml ScrumArtifacts_InterfaceLayer
+title Scrum Artifacts - Interface Layer
+
+!theme plain
+skinparam monochrome true
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+
+' ===================== CONTROLLERS =====================
+package "Controllers" {
+    class SprintController {
+        + createSprint(req): Response
+        + startSprint(req): Response
+        + completeSprint(req): Response
+        + getSprintById(sprintId): Response
+    }
+
+    class UserStoryController {
+        + createUserStory(req): Response
+        + assignToSprint(storyId, sprintId): Response
+        + updateStoryState(storyId, newState): Response
+    }
+
+    class TaskController {
+        + createTask(req): Response
+        + updateTaskState(taskId, newState): Response
+        + assignTask(taskId, memberId): Response
+    }
+
+    class BacklogController {
+        + getProductBacklog(): Response
+        + addBacklogItem(req): Response
+        + reorderBacklogItem(itemId, newPosition): Response
+    }
+
+    class RetrospectiveController {
+        + createRetrospective(req): Response
+        + addActionItem(retrospectiveId, action): Response
+        + summarizeFeedback(retrospectiveId): Response
+    }
+
+    class MeetingController {
+        + scheduleMeeting(req): Response
+        + notifyAttendees(meetingId): Response
+    }
+}
+
+' ===================== CONSUMERS (EVENT / MESSAGE HANDLERS) =====================
+package "Consumers" {
+    class SprintEventConsumer {
+        + onSprintStarted(event): void
+        + onSprintCompleted(event): void
+    }
+
+    class StoryEventConsumer {
+        + onStoryAssigned(event): void
+        + onStoryCompleted(event): void
+    }
+
+    class MeetingEventConsumer {
+        + onMeetingScheduled(event): void
+    }
+}
+
+' ===================== APPLICATION SERVICES =====================
+package "Application Services" {
+    class SprintApplicationService {
+        + handleCreateSprint(command): void
+        + handleStartSprint(command): void
+        + handleCompleteSprint(command): void
+    }
+
+    class BacklogApplicationService {
+        + handleAddBacklogItem(command): void
+        + handleReorderBacklog(command): void
+    }
+
+    class MeetingApplicationService {
+        + handleScheduleMeeting(command): void
+    }
+}
+
+' ===================== RELACIONES =====================
+SprintController --> SprintApplicationService
+UserStoryController --> SprintApplicationService
+TaskController --> SprintApplicationService
+BacklogController --> BacklogApplicationService
+RetrospectiveController --> SprintApplicationService
+MeetingController --> MeetingApplicationService
+
+SprintEventConsumer --> SprintApplicationService : uses >
+StoryEventConsumer --> SprintApplicationService
+MeetingEventConsumer --> MeetingApplicationService
+
+@enduml

@@ -1,0 +1,263 @@
+@startuml ScrumArtifacts_DomainLayer
+!theme plain
+skinparam monochrome true
+title Scrum Artifacts - Domain Layer
+
+' ===================== CONFIGURACIÓN VISUAL =====================
+!theme plain
+left to right direction
+skinparam monochrome true
+skinparam linetype ortho
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+
+' ===================== ENTITIES =====================
+package "Entities" {
+    class UserStory {
+        - id: string
+        - title: string
+        - description: string
+        - priority: Priority
+        - state: UserStoryState
+        - assignedTo: MemberId
+        --
+        + updateTitle(newTitle): void
+        + updateDescription(newDesc): void
+        + assignTo(memberId): void
+        + changeState(newState): void
+    }
+
+    class Epic {
+        - id: string
+        - title: string
+        - description: string
+        - priority: Priority
+        --
+        + addStory(storyId): void
+        + removeStory(storyId): void
+        + updateTitle(newTitle): void
+        + updateDescription(newDesc): void
+    }
+
+    class Task {
+        - id: string
+        - name: string
+        - description: string
+        - state: TaskState
+        - assignedTo: MemberId
+        - dueDate: Date
+        --
+        + assignTo(memberId): void
+        + updateState(newState): void
+        + updateDueDate(newDate): void
+    }
+
+    class ProductBacklog {
+        - id: string
+        - name: string
+        - items: list<BacklogItem>
+        --
+        + addItem(item): void
+        + removeItem(itemId): void
+        + reorderItem(itemId, newPosition): void
+    }
+
+    class Retrospective {
+        - id: string
+        - date: Date
+        - team: TeamId
+        - whatWentWell: string
+        - whatCouldBeImproved: string
+        - actionItems: list<string>
+        --
+        + addActionItem(item): void
+    }
+
+    class Meeting {
+        - id: string
+        - title: string
+        - date: Date
+        - time: Time
+        - attendees: list<MemberId>
+        - meetingLink: MeetingLink
+        --
+        + addAttendee(memberId): void
+        + updateDateTime(newDate, newTime): void
+    }
+}
+
+' ===================== VALUE OBJECTS =====================
+package "Value Objects" {
+    class Priority <<(V,green)>> {
+        - value: int
+        --
+        + isHigh(): boolean
+        + isLow(): boolean
+    }
+
+    class BacklogItem <<(V,green)>> {
+        - id: string
+        - type: string
+        - priority: int
+    }
+
+    class MeetingLink <<(V,green)>> {
+        - url: string
+        --
+        + getHost(): string
+    }
+}
+
+' ===================== AGGREGATE ROOT =====================
+package "Aggregate Root" {
+    class Sprint <<(A,#ADD1B2)>> {
+        - id: string
+        - name: string
+        - startDate: Date
+        - endDate: Date
+        - status: SprintStatus
+        - capacity: number
+        - userStories: list<UserStory>
+        - tasks: list<Task>
+        - meetings: list<Meeting>
+        - retrospective: Retrospective
+        --
+        + addStory(storyId): void
+        + removeStory(storyId): void
+        + addTask(taskId): void
+        + startSprint(): void
+        + completeSprint(): void
+    }
+}
+
+' ===================== FACTORIES =====================
+package "Factories" {
+    class SprintFactory <<(F,#BFD8E5)>> {
+        + create(name, startDate, endDate, capacity): Sprint
+    }
+
+    class UserStoryFactory <<(F,#BFD8E5)>> {
+        + create(title, description, priority): UserStory
+    }
+
+    class TaskFactory <<(F,#BFD8E5)>> {
+        + create(name, description, assignedTo, dueDate): Task
+    }
+
+    class EpicFactory <<(F,#BFD8E5)>> {
+        + create(title, description, priority): Epic
+    }
+
+    class ProductBacklogFactory <<(F,#BFD8E5)>> {
+        + create(name): ProductBacklog
+    }
+
+    class RetrospectiveFactory <<(F,#BFD8E5)>> {
+        + create(date, team): Retrospective
+    }
+
+    class MeetingFactory <<(F,#BFD8E5)>> {
+        + create(title, date, time): Meeting
+    }
+}
+
+' ===================== DOMAIN SERVICES =====================
+package "Domain Services" {
+    class SprintPlanningService <<(S,#E2C6A3)>> {
+        + assignStoriesToSprint(sprintId, stories): void
+        + validateSprintCapacity(sprintId): boolean
+    }
+
+    class BacklogManagementService <<(S,#E2C6A3)>> {
+        + prioritizeItems(backlogId): void
+        + estimateEffort(storyId): void
+    }
+
+    class RetrospectiveAnalysisService <<(S,#E2C6A3)>> {
+        + summarizeFeedback(retrospectiveId): string
+        + suggestActionItems(retrospectiveId): list<string>
+    }
+
+    class MeetingSchedulerService <<(S,#E2C6A3)>> {
+        + scheduleMeeting(meeting): void
+        + notifyAttendees(meetingId): void
+    }
+}
+
+' ===================== EXTERNAL SERVICES =====================
+package "External Services" {
+    interface IVideoConferenceService {
+        + createMeeting(title, date, time): MeetingLink
+    }
+
+    class GoogleMeetAdapter <<(E,#C7E9B0)>> {
+        + createMeeting(title, date, time): MeetingLink
+    }
+}
+
+' ===================== REPOSITORIES =====================
+package "Repositories (Interfaces)" {
+    interface ISprintRepository {
+        + findById(sprintId): Sprint
+        + save(sprint: Sprint): void
+    }
+
+    interface IUserStoryRepository {
+        + findById(storyId): UserStory
+        + save(story: UserStory): void
+    }
+
+    interface ITaskRepository {
+        + findById(taskId): Task
+        + save(task: Task): void
+    }
+
+    interface IEpicRepository {
+        + findById(epicId): Epic
+        + save(epic: Epic): void
+    }
+
+    interface IProductBacklogRepository {
+        + findById(backlogId): ProductBacklog
+        + save(backlog: ProductBacklog): void
+    }
+}
+
+' ===================== RELACIONES =====================
+Sprint "1" -- "0..*" UserStory : contains >
+Sprint "1" -- "0..*" Task : contains >
+Sprint "1" -- "0..*" Meeting : coordinates >
+Sprint "1" -- "1" Retrospective : closes with >
+
+Epic "1" -- "0..*" UserStory : groups >
+UserStory "1" -- "0..*" Task : breaks down >
+ProductBacklog "1" -- "0..*" UserStory : originates >
+
+ISprintRepository "1" ..> Sprint : retrieves/stores
+IUserStoryRepository "1" ..> UserStory : retrieves/stores
+ITaskRepository "1" ..> Task : retrieves/stores
+IEpicRepository "1" ..> Epic : retrieves/stores
+IProductBacklogRepository "1" ..> ProductBacklog : retrieves/stores
+
+SprintFactory ..> Sprint
+UserStoryFactory ..> UserStory
+TaskFactory ..> Task
+EpicFactory ..> Epic
+ProductBacklogFactory ..> ProductBacklog
+RetrospectiveFactory ..> Retrospective
+MeetingFactory ..> Meeting
+
+SprintPlanningService ..> Sprint
+BacklogManagementService ..> ProductBacklog
+RetrospectiveAnalysisService ..> Retrospective
+MeetingSchedulerService ..> Meeting
+
+' integración con Google Meet
+MeetingSchedulerService ..> IVideoConferenceService : uses >
+IVideoConferenceService <|.. GoogleMeetAdapter
+GoogleMeetAdapter ..> MeetingLink : returns >
+
+@enduml

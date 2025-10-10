@@ -1,0 +1,114 @@
+@startuml ScrumArtifacts_InfrastructureLayer
+title Scrum Artifacts - Infrastructure Layer
+
+!theme plain
+skinparam monochrome true
+skinparam linetype ortho
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+left to right direction
+
+' ===================== DATABASE ADAPTERS =====================
+package "Persistence (Repositories Implementations)" {
+    class SprintRepositoryImpl {
+        - dbConnection: DatabaseConnection
+        + findById(id): Sprint
+        + save(sprint: Sprint): void
+    }
+
+    class UserStoryRepositoryImpl {
+        - dbConnection: DatabaseConnection
+        + findById(id): UserStory
+        + save(story: UserStory): void
+    }
+
+    class TaskRepositoryImpl {
+        - dbConnection: DatabaseConnection
+        + findById(id): Task
+        + save(task: Task): void
+    }
+
+    class EpicRepositoryImpl {
+        - dbConnection: DatabaseConnection
+        + findById(id): Epic
+        + save(epic: Epic): void
+    }
+
+    class ProductBacklogRepositoryImpl {
+        - dbConnection: DatabaseConnection
+        + findById(id): ProductBacklog
+        + save(backlog: ProductBacklog): void
+    }
+}
+
+' ===================== DATABASE CONNECTION =====================
+package "Database" {
+    class DatabaseConnection {
+        + connect(): void
+        + executeQuery(query): ResultSet
+        + close(): void
+    }
+
+    class ORMAdapter {
+        + mapToEntity(row): object
+        + mapToTable(entity): dict
+    }
+}
+
+' ===================== EXTERNAL SERVICES =====================
+package "External Integrations" {
+    class GoogleMeetAdapter {
+        - apiKey: string
+        + createMeeting(title, date, time): string
+        + getMeetingLink(meetingId): string
+    }
+
+    class EmailNotificationService {
+        + sendEmail(to, subject, body): void
+    }
+
+    class MessagingBrokerAdapter {
+        - brokerConnection: BrokerConnection
+        + publish(event): void
+        + subscribe(eventType): void
+    }
+
+    class BrokerConnection {
+        + connect(): void
+        + close(): void
+    }
+}
+
+' ===================== INTERFACES FROM DOMAIN =====================
+interface ISprintRepository
+interface IUserStoryRepository
+interface ITaskRepository
+interface IEpicRepository
+interface IProductBacklogRepository
+
+' ===================== RELACIONES =====================
+' Implementaciones de repositorios
+SprintRepositoryImpl -up-|> ISprintRepository
+UserStoryRepositoryImpl -up-|> IUserStoryRepository
+TaskRepositoryImpl -up-|> ITaskRepository
+EpicRepositoryImpl -up-|> IEpicRepository
+ProductBacklogRepositoryImpl -up-|> IProductBacklogRepository
+
+' Repositorios usan la conexión a la base de datos
+SprintRepositoryImpl --> DatabaseConnection
+UserStoryRepositoryImpl --> DatabaseConnection
+TaskRepositoryImpl --> DatabaseConnection
+EpicRepositoryImpl --> DatabaseConnection
+ProductBacklogRepositoryImpl --> DatabaseConnection
+
+' ORM Adapter conecta con repositorios
+DatabaseConnection --> ORMAdapter
+
+' Servicios externos
+GoogleMeetAdapter --> "Google Meet API"
+EmailNotificationService --> "SMTP Server"
+MessagingBrokerAdapter --> BrokerConnection
+
+@enduml

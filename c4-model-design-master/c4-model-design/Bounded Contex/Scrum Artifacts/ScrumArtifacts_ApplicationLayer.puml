@@ -1,0 +1,171 @@
+@startuml ScrumArtifacts_ApplicationLayer
+title Scrum Artifacts - Application Layer
+
+!theme plain
+skinparam monochrome true
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+
+' ===================== COMMANDS =====================
+package "Commands" {
+    class CreateSprintCommand {
+        - name: string
+        - startDate: Date
+        - endDate: Date
+        - capacity: number
+    }
+
+    class CompleteSprintCommand {
+        - sprintId: string
+    }
+
+    class AddUserStoryCommand {
+        - sprintId: string
+        - title: string
+        - description: string
+        - priority: int
+    }
+
+    class ScheduleMeetingCommand {
+        - sprintId: string
+        - title: string
+        - date: Date
+        - time: Time
+    }
+
+    class CreateRetrospectiveCommand {
+        - sprintId: string
+        - team: TeamId
+        - date: Date
+    }
+}
+
+' ===================== EVENTS =====================
+package "Events" {
+    class SprintStartedEvent {
+        - sprintId: string
+        - startDate: Date
+    }
+
+    class SprintCompletedEvent {
+        - sprintId: string
+        - endDate: Date
+    }
+
+    class StoryAddedToSprintEvent {
+        - sprintId: string
+        - storyId: string
+    }
+
+    class MeetingScheduledEvent {
+        - meetingId: string
+        - sprintId: string
+    }
+
+    class RetrospectiveCreatedEvent {
+        - retrospectiveId: string
+        - sprintId: string
+    }
+}
+
+' ===================== COMMAND HANDLERS =====================
+package "Command Handlers" {
+    class CreateSprintHandler {
+        + handle(command: CreateSprintCommand): void
+    }
+
+    class CompleteSprintHandler {
+        + handle(command: CompleteSprintCommand): void
+    }
+
+    class AddUserStoryHandler {
+        + handle(command: AddUserStoryCommand): void
+    }
+
+    class ScheduleMeetingHandler {
+        + handle(command: ScheduleMeetingCommand): void
+    }
+
+    class CreateRetrospectiveHandler {
+        + handle(command: CreateRetrospectiveCommand): void
+    }
+}
+
+' ===================== EVENT HANDLERS =====================
+package "Event Handlers" {
+    class SprintStartedHandler {
+        + on(event: SprintStartedEvent): void
+    }
+
+    class SprintCompletedHandler {
+        + on(event: SprintCompletedEvent): void
+    }
+
+    class StoryAddedToSprintHandler {
+        + on(event: StoryAddedToSprintEvent): void
+    }
+
+    class MeetingScheduledHandler {
+        + on(event: MeetingScheduledEvent): void
+    }
+
+    class RetrospectiveCreatedHandler {
+        + on(event: RetrospectiveCreatedEvent): void
+    }
+}
+
+' ===================== APPLICATION SERVICES =====================
+package "Application Services" {
+    class SprintApplicationService {
+        + createSprint(command): void
+        + completeSprint(command): void
+        + addStory(command): void
+        + handleEvents(event): void
+    }
+
+    class MeetingApplicationService {
+        + scheduleMeeting(command): void
+        + onMeetingScheduled(event): void
+    }
+
+    class RetrospectiveApplicationService {
+        + createRetrospective(command): void
+        + onRetrospectiveCreated(event): void
+    }
+}
+
+' ===================== RELACIONES =====================
+' Commands y sus handlers
+CreateSprintCommand --> CreateSprintHandler
+CompleteSprintCommand --> CompleteSprintHandler
+AddUserStoryCommand --> AddUserStoryHandler
+ScheduleMeetingCommand --> ScheduleMeetingHandler
+CreateRetrospectiveCommand --> CreateRetrospectiveHandler
+
+' Handlers usan Application Services
+CreateSprintHandler --> SprintApplicationService
+CompleteSprintHandler --> SprintApplicationService
+AddUserStoryHandler --> SprintApplicationService
+ScheduleMeetingHandler --> MeetingApplicationService
+CreateRetrospectiveHandler --> RetrospectiveApplicationService
+
+' Eventos y sus handlers
+SprintStartedEvent --> SprintStartedHandler
+SprintCompletedEvent --> SprintCompletedHandler
+StoryAddedToSprintEvent --> StoryAddedToSprintHandler
+MeetingScheduledEvent --> MeetingScheduledHandler
+RetrospectiveCreatedEvent --> RetrospectiveCreatedHandler
+
+' Event Handlers usan Application Services
+SprintStartedHandler --> SprintApplicationService
+SprintCompletedHandler --> SprintApplicationService
+StoryAddedToSprintHandler --> SprintApplicationService
+MeetingScheduledHandler --> MeetingApplicationService
+RetrospectiveCreatedHandler --> RetrospectiveApplicationService
+
+@enduml
